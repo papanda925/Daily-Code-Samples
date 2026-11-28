@@ -1,55 +1,43 @@
 # 選んだ画像のサイズを送信前に見る｜File API
 
-画像を送る前に、利用者へ容量と見た目を知らせると選び直しやすくなります。ブラウザーでファイルを選び、画像と容量を確認します。
-
-## 最初に知っておく用語
-
-- **File**は、ブラウザーが扱うファイル情報です。
-- **オブジェクトURL**は、手元のデータを表示するため一時的に発行したURLです。
-
-## 処理のフローチャートで考える
-
-左から右に読みます。「ファイル情報」が変わると「プレビュー」にどう影響するかを予想します。
-
-```mermaid
-flowchart LR
-    A["画像の選択"] --> B["ファイル情報"] --> C["プレビュー"]
-```
+画像を送る前に、ファイル名・バイト数・プレビューを確認する教材です。ブラウザー標準の File API と Blob URL を使い、画像をサーバーへアップロードせずページ内で表示します。
 
 ## ライブデモ
 
-[公開用ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/file-image-preview/#live) ／ [実装HTML](../../docs/demos/file-image-preview/index.html) ／ [共通JavaScript](../../docs/demos/browser-library-labs/daily.js)
+[画像の選択とサイズ表示を試す](https://papanda925.github.io/Daily-Code-Samples/demos/file-image-preview/#live)
 
-1. 現行のブラウザーでデモを開く。Mermaidの描画や一部のライブラリーに外部通信を使用する。
-2. 「実行」を押す。下記の値や画面内の操作欄を試す。
+## 操作
 
-別々のダミー画像を選ぶ。バイト数と表示を比べる。
+1. ページで「実行」を押すとファイル選択欄が表示されます。
+2. 端末にある画像を1つ選びます。ファイル名とバイト数、プレビューが表示されます。
+3. 別の画像を選び直して表示を比較します。
+4. 実装を確認する場合は [デモHTML](../../docs/demos/file-image-preview/index.html) と [共通ランナー](../../docs/demos/browser-library-labs/daily.js) を開きます。
 
-### 結果の見方
+## 何を観察するか
 
-選び直すと名前と容量と画像が切り替わる。
+- bytesはファイルの正確なサイズです。KB/MB表示へ変換する場合も元値を保持し、閾値判定はバイト数で行います。
+- 容量と画像の幅・高さは別の値です。この教材はFile.sizeを表示し、寸法のデコードや制限判定はしません。
+- file input のaccept="image/*"は選択画面へのヒントであり、ファイルの真正性や安全性を保証しません。
 
-容量と画像の縦横の大きさは別の情報だ。送信制限に使うならバイト数を確認する。画素数の制限は画像の読み取り後に測る。
+## 実装の要点
 
-## コードの要点
+選択欄のfiles[0]からFileを取得し、File.sizeとFile.nameを表示します。URL.createObjectURL(file)で一時的なローカルURLを作り、img.srcへ設定します。再選択時とデモ終了時にURL.revokeObjectURL()を呼び、不要なURL参照を解放します。空欄では古いプレビューを消します。
 
-input.files の最初の File から size と name を読み、必要ならオブジェクトURLでプレビューする。
+## 安全とプライバシー
 
-実装はデモ画面の「実装コード」で確認できます。
+このデモはファイルを送信しません。個人写真や機密画像を使う必要はありません。実務では画像の種類・寸法・容量をクライアントでも案内できますが、信頼できない入力です。サーバー側でサイズ、形式、デコード可能性、認可を再検証し、必要な保存・マルウェア対策を行ってください。大きな画像を選ぶと端末メモリーを使います。
 
-## 仕事で使うとき
+## 検証状況
 
-数値の単位を明記する。入力制限は送信先でも検証する。
+ソースの静的照合で確認: HTMLの#live/#input/#run、設定ID 51、runnerのfile入力、image/*、File.name/size、Blob URLの作成と再選択/終了時のrevoke処理が対応しています。HTMLに実機動作の自動テストはありません。
 
-## 参考資料
+未確認: GitHub Pagesでのブラウザー実操作、ブラウザー別の画像デコード、支援技術による操作、通信キャプチャ。Pagesの反映状態は本環境から取得できませんでした。コードは個人ファイルを送信しません。Mermaidの図表示には外部CDN通信が発生します。
 
-- [File APIの参照資料](https://developer.mozilla.org/en-US/docs/Web/API/File_API)
-- [Mermaidの図の書き方](https://mermaid.js.org/intro/syntax-reference.html)
+## 参照資料
 
-本文はAIを利用して作成しました。
-
-## 実行環境と検証
-
-JavaScriptの構文とファイル間の対応を確認した。 Pagesでの各機能の実行とMermaidの描画は検証範囲に含まれていない。
-
-図が表示されない場合は、本文の読み方とMermaidソースを参照する。デモ欄に取得エラーが出る場合は通信条件を確認する。検証用の架空データを使う。
+- [MDN: File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API)
+- [MDN: Blob.size](https://developer.mozilla.org/en-US/docs/Web/API/Blob/size)
+- [MDN: URL.createObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static)
+- [MDN: URL.revokeObjectURL()](https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static)
+- [WHATWG File API](https://w3c.github.io/FileAPI/)
+- [Mermaid 11.12.2 MIT License](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.12.2/LICENSE)

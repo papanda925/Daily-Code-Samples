@@ -74,6 +74,7 @@ Node.jsのURLSearchParamsを使った文字列往復検査とHTML静的検査を
 - [MDN: URLSearchParams.get()](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/get)
 - [MDN: Referer header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referer)
 - [Mermaid 11.12.2 LICENSE](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.12.2/LICENSE)
+- [Mermaid 11.12.2 LICENSE](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.12.2/LICENSE)
 
 ## ブログとの対応
 

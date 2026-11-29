@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スクロールアンカリング比較</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#182637;background:#f5f8fb}h1{font-size:1.6rem}button,select{font:inherit;padding:8px;margin:4px}button:focus-visible,select:focus-visible,.pane:focus-visible{outline:3px solid #285ab6}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pane{height:240px;overflow-y:auto;border:1px solid #789;background:white}.entry{height:48px;padding:12px;border-bottom:1px solid #ddd;overflow:hidden;white-space:nowrap}#auto{overflow-anchor:auto}#none{overflow-anchor:none}#result{background:white;padding:12px;overflow-wrap:anywhere}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<main><h1>読んでいる位置を守るCSS</h1><p>左右の一覧に同じ行を追加し、表示位置とスクロール量を比較する。</p>
+<p id="support"></p><label for="amount">追加する行数</label><select id="amount"><option value="1">1行</option><option value="3" selected>3行</option><option value="5">5行</option></select>
+<button id="add" type="button">上に追加</button><button id="reset" type="button">初期位置に戻す</button>
+<div class="grid"><section><h2>auto（自動補正）</h2><div id="auto" class="pane" tabindex="0" aria-label="自動補正の一覧"></div></section><section><h2>none（補正なし）</h2><div id="none" class="pane" tabindex="0" aria-label="補正なしの一覧"></div></section></div>
+<p id="result" role="status"></p><p>数値はこの画面で取得した実測値。対応や条件により補正されないことがある。</p></main>
+<script src="app.js"></script></html>

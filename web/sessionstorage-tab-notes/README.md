@@ -1,61 +1,40 @@
 # 一時入力の保存範囲を再読み込みと別タブで確認する｜sessionStorage
 
-作業中の入力を再読み込み後も残したい場合があります。タブを開き直す場合や別タブの場合と比べ、どこまで引き継がれるか確かめます。
-
-## 最初に知っておく用語
-
-- **セッション**は、この例ではタブに関連付く作業期間です。
-- **オリジン**は、方式とホスト名とポートの組み合わせです。
-
-## シーケンス図で考える
-
-どのタブがどの保存領域にアクセスするかを示します。独立した別タブと再読み込みを比べます。
-
-```mermaid
-sequenceDiagram
-    participant A as 元のタブ
-    participant S as 元のタブの保存領域
-    participant B as 独立の別タブ
-    A->>S: メモを保存
-    A->>S: 再読み込み後に取得
-    S-->>A: メモを返す
-    Note over B: 独立した保存領域で開始
-```
+同じブラウザーでページを再読み込みしたとき、入力が残るかを確認し、別タブと保存範囲を比べる教材です。ブラウザー標準のWeb Storage APIを使います。
 
 ## ライブデモ
 
-[公開用ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/sessionstorage-tab-notes/#live) ／ [実装HTML](../../docs/demos/sessionstorage-tab-notes/index.html) ／ [共通JavaScript](../../docs/demos/browser-library-labs/daily.js)
+[sessionStorageの保存範囲を試す](https://papanda925.github.io/Daily-Code-Samples/demos/sessionstorage-tab-notes/#live)
 
-1. 現行のブラウザーでデモを開く。Mermaidの描画や一部のライブラリーに外部通信を使用する。
-2. 「実行」を押す。下記の値や画面内の操作欄を試す。
+## 操作手順
 
-メモを保存して再読み込みする。アドレスを別のタブに直接入力する。
+1. デモを開き、「実行」を押します。結果欄に「保存した値はありません。」と表示されます。
+2. 「実験する値」を「再読み込み後も確認するメモ」などへ変更し、「保存」を押します。
+3. ページを再読み込みします。入力欄は初期値に戻りますが、もう一度「実行」を押すと、保存した値が結果欄に表示されます。このデモはStorageから値を読みますが、入力欄へ自動復元する処理はありません。
+4. 新しいタブを開き、アドレス欄にライブデモのURLを直接入力します。「実行」を押すと、新しい独立セッションでは通常「保存した値はありません。」になります。
+5. 元タブへ戻り、「削除」を押してデモ用のキーを消します。
 
-### 結果の見方
+タブ複製やリンクからの新規タブでは、openerからsessionStorageの初期コピーを受け取る場合があります。比較ではタブ複製を使わず、新規タブのアドレス欄へURLを入力してください。
 
-再読み込みでは残る。独立した別タブでは通常引き継がれない。
+## 仕組み
 
-タブを複製した場合は初期値を引き継ぐことがある。比較用のタブは新しく開き、アドレスを直接入力する。
+デモは固定キー `DailyCode52` に `input.value` を保存します。読み込み時にそのキーを `getItem()` で読み、保存ボタンで `setItem()`、削除ボタンで `removeItem()` を呼びます。データは同じオリジンかつ同じトップレベル閲覧コンテキストのページで使われ、再読み込みやページ復元をまたいで残ります。タブを閉じるとそのページセッションは終了します。
 
-## コードの要点
+## 実務上の注意
 
-sessionStorage に保存して再読込し、アドレスを直接入力した別タブでも同じ値があるか確認する。
+- sessionStorageは長期保存やバックアップではありません。必要な情報は明示的に別の仕組みへ保存してください。
+- JavaScriptから読めるため、認証情報や機密情報を置かないでください。同一オリジンで動くスクリプトもアクセスできます。
+- 保存が禁止されている環境では取得時にSecurityError、容量やブラウザー設定によりsetItem()が失敗する場合があります。
+- このサンプルは教材用の架空メモだけを保存します。第三者へ送信しません。Mermaid図の描画ではCDN通信を使います。
 
-実装はデモ画面の「実装コード」で確認できます。
+## 実装と公式資料
 
-## 仕事で使うとき
+- [デモHTML](../../docs/demos/sessionstorage-tab-notes/index.html)
+- [共通JavaScript](../../docs/demos/browser-library-labs/daily.js)
+- [MDN: Window.sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage)
+- [WHATWG HTML Standard: Web storage](https://html.spec.whatwg.org/multipage/webstorage.html)
+- [Mermaid 11.12.2 MIT License](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.12.2/LICENSE)
 
-機密情報や長期保存が必要なデータの置き場にはしない。
+## 検証範囲
 
-## 参考資料
-
-- [sessionStorageの参照資料](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage)
-- [Mermaidの図の書き方](https://mermaid.js.org/intro/syntax-reference.html)
-
-本文はAIを利用して作成しました。
-
-## 実行環境と検証
-
-JavaScriptの構文とファイル間の対応を確認した。 Pagesでの各機能の実行とMermaidの描画は検証範囲に含まれていない。
-
-図が表示されない場合は、本文の読み方とMermaidソースを参照する。デモ欄に取得エラーが出る場合は通信条件を確認する。検証用の架空データを使う。
+HTMLの#live/#input/#runとsettings ID 52、共通ランナーのgetItem/setItem/removeItem、実験欄との値の流れをソースで静的確認しました。JavaScript構文とHTML構造の検査を実行します。ライブPagesでの保存、再読込、新規タブ、opener動作、ブラウザー別挙動、Mermaid描画はこのREADME改訂では未検証です。

@@ -1,63 +1,65 @@
-# ぼけた画像でOCRが読み違える箇所を探す｜Tesseract.js
+# 画像を縮小するとOCRはどう変わる？｜Tesseract.js
 
-帳票を小さい画像にすると、数字を読み違えることがあります。元の画像と縮小画像を同じOCRエンジンに渡して、どこから誤りが出るか見ます。
-
-## 最初に知っておく用語
-
-- **OCR**は、画像内の文字を読み取る処理です。
-- **認識モデル**は、読み取りに使う学習済みデータです。
-
-## 象限図で考える
-
-二つの軸で見直す箇所を探します。点の座標は考え方を示す例です。
-
-```mermaid
-quadrantChart
-    title OCRで確認する優先度の例
-    x-axis 小さい文字 --> 大きい文字
-    y-axis 低いコントラスト --> 高いコントラスト
-    quadrant-1 条件を維持
-    quadrant-2 大きさを確認
-    quadrant-3 優先して見直す
-    quadrant-4 明暗を確認
-    縮小した灰色文字: [0.2, 0.25]
-    元の黒文字: [0.78, 0.88]
-```
+ブラウザー上で架空の英語ラベルを作り、縮小率を変えた画像と元画像のOCR結果を比べる教材です。画像をぼかす処理やアップロードは行いません。JavaScriptライブラリーの使い方と、OCR結果の読み方を学びます。
 
 ## ライブデモ
 
-[公開用ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/tesseract-image-quality/#live) ／ [実装HTML](../../docs/demos/tesseract-image-quality/index.html) ／ [共通JavaScript](../../docs/demos/browser-library-labs/daily.js)
+[縮小率を変えてOCR結果を比較する](https://papanda925.github.io/Daily-Code-Samples/demos/tesseract-image-quality/#live)
 
-1. 現行のブラウザーでデモを開く。Mermaidの描画や一部のライブラリーに外部通信を使用する。
-2. 「実行」を押す。下記の値や画面内の操作欄を試す。
+## まず試す
 
-100 と 25 で実行する。表示された画像と認識結果を比較する。
+1. デモを開き、初期値の **25** のまま「実行」を押します。
+2. 画面の原画像と縮小画像、結果欄の「元画像」「縮小画像」を見比べます。原画像に描く文字は **ORDER 1058 / TOTAL 42** です。
+3. 入力を **100** に変えて再実行します。同じ寸法どうしになるため、縮小の差がない基準です。
+4. 差が見えなければ **12** を試します。認識結果はブラウザーやフォント、モデルのロード状態によって変わり得るため、特定の誤読文字を正解として決めません。
 
-### 結果の見方
+縮小率は8〜100%に制限されます。0、空欄、数値でない値は既定の25%になり、範囲外の数値は範囲内に丸められます。Canvasの幅・高さは整数になるため、設定した率から計算する理論値と1ピクセル程度ずれる場合があります。
 
-縮小すると文字の輪郭が弱くなる。差が出なければ 12 も試す。
+## 実装ファイル
 
-結果が空になっても画像の文字が消えたとは限らない。元画像の結果が正しく読める条件から、一項目ずつ下げる。
+- 公開ページ：[index.html](../../docs/demos/tesseract-image-quality/index.html)
+- 共通ランナー：[daily.js](../../docs/demos/browser-library-labs/daily.js)
+- 教材ID：Daily Code 04
+- 対応記事：Blog-Ideas 20261129-68-90
 
-## コードの要点
+## 仕組み
 
-英語モデルのワーカーで両方を recognize し、取得した文字列を原文と並べる。
+デモはCanvasに白地・黒字の360×85ピクセル画像を描きます。指定された率で別のCanvasへdrawImage()し、原画像と縮小画像を同じ英語ワーカーへ順に渡してrecognize()を呼びます。2つの文字列を結果欄に出した後、finallyでワーカーをterminate()します。
 
-実装はデモ画面の「実装コード」で確認できます。
+### 1か所変えて比べる
 
-## 仕事で使うとき
+25%、100%、12%と順に変え、縮小率だけが違う状態を比べます。文字の高さ、コントラスト、傾きも同時に変えると、差が生じた理由を切り分けられません。
 
-誤読の検証では向きと明るさを固定する。認識結果は原画像と照合する。
+## うまく動かないとき
 
-## 参考資料
+- **「実行できませんでした」と出る**：外部CDNへの通信が必要です。ブラウザーの開発者ツールで esm.sh と cdn.jsdelivr.net の失敗を確認してください。社内プロキシや拡張機能が通信を遮断する場合があります。
+- **元画像も読めない**：描画フォントと英語モデルの組み合わせによる結果です。100%を比較基準にし、認識結果を固定の正解と見なさないでください。
+- **25%と100%で同じ結果になる**：両方の画像をモデルが読めた状態です。12%まで縮めるか、画面上の画像寸法を比較します。
+- **図が表示されない**：Mermaidの描画はOCRとは別の処理です。画面の「図のソースを見る」から流れを確認できます。
 
-- [Tesseract.jsの参照資料](https://github.com/naptha/tesseract.js)
-- [Mermaidの図の書き方](https://mermaid.js.org/intro/syntax-reference.html)
+## 仕事で使うなら
 
-本文はAIを利用して作成しました。
+帳票をOCRにかける前に縮小率を変えた代表画像を比べると、保存や転送で文字が小さくなりすぎていないかを調べられます。実務では解像度だけでなく、傾き、明るさ、圧縮、フォント、認識言語も影響します。条件は一つずつ変更し、重要な金額や番号は元画像や別の確認方法と照合してください。OCR結果だけを根拠に支払額や本人情報を自動確定する用途には使えません。
 
-## 実行環境と検証
+## 実行環境・外部通信・プライバシー
 
-JavaScriptの構文とファイル間の対応を確認した。 Pagesでの各機能の実行とMermaidの描画は検証範囲に含まれていない。
+Tesseract.js本体はesm.sh、ワーカーは6.0.1固定のjsDelivrから読み込みます。公式のブラウザー向け手順によると、Web WorkerがWebAssemblyのOCRコアと言語データもCDNから取得します。初回はネットワークが必要です。言語データのキャッシュ設定は既定で有効です。Tesseract.jsのライセンスはApache License 2.0です。
 
-図が表示されない場合は、本文の読み方とMermaidソースを参照する。デモ欄に取得エラーが出る場合は通信条件を確認する。検証用の架空データを使う。
+このデモはページ内で架空文字画像を生成します。画像選択、ファイル入力、カメラ、サーバーへの画像送信はありません。一方、外部CDNから取得したJavaScript・WASM・英語言語データをブラウザーで実行します。ページの全通信先とブラウザー内の保存データは監査していません。機密画像を扱う場合は、組織の承認済み環境で検証してください。
+
+## 公式資料
+
+- [Tesseract.js 6.0.1 API：createWorker / recognize / terminate](https://github.com/naptha/tesseract.js/blob/v6.0.1/docs/api.md)
+- [Tesseract.js 6.0.1 画像入力形式](https://github.com/naptha/tesseract.js/blob/v6.0.1/docs/image-format.md)
+- [Tesseract.js 6.0.1 ブラウザーでのCDN構成](https://github.com/naptha/tesseract.js/blob/v6.0.1/docs/local-installation.md)
+- [Tesseract.js 6.0.1 FAQ：PDFなど](https://github.com/naptha/tesseract.js/blob/v6.0.1/docs/faq.md)
+- [Tesseract.js 6.0.1 package.json：版・ライセンス](https://github.com/naptha/tesseract.js/blob/v6.0.1/package.json)
+- [Tesseract.js 6.0.1 LICENSE：Apache-2.0](https://github.com/naptha/tesseract.js/blob/v6.0.1/LICENSE.md)
+
+## ブログ記事との対応
+
+Blog-Ideasの20261129-68-90では、縮小率を変える観察、Tesseract.jsのワーカー、実務上の誤読確認を解説します。このREADMEと公開HTMLが操作方法と教材の完全版です。記事は最小コードと原理を示します。
+
+## 検証
+
+HTMLの操作名・入力欄・設定ID（4）・デモURLを実装と照合し、Mermaid設定JSONとOCR関数の構文を静的確認しました。OCR実行、Tesseract.js・CDNの実ロード、Mermaid描画、GitHub Pages上の実画面・ブラウザー操作は未確認です。公開個別URLをこのブラウザーで開くと403「Forbidden. Calls to this URL are not allowed.」が返りました。これはこの実行環境での結果であり、GitHub Pages全体の稼働状態を示すものではありません。

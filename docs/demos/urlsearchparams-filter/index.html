@@ -8,7 +8,7 @@
 <div class="diagram" id="figure" role="img" aria-label="処理のフローチャート。左から右に読みます。「共有URL」が変わると「復元した画面」にどう影響するかを予想します。">図を読み込み中</div>
 <details><summary>Mermaidのソースを見る</summary><pre><code>flowchart LR
     A[&quot;部署の条件&quot;] --&gt; B[&quot;共有URL&quot;] --&gt; C[&quot;復元した画面&quot;]</code></pre></details></section>
-<section id="live" class="lab" aria-labelledby="lab-title"><h2 id="lab-title">ライブデモ</h2><p>公開データや検証用のファイルで試してください。</p><p>総務 &amp; 経理 と入力する。</p><p>生成したリンクを開く。</p>
+<section id="live" class="lab" aria-labelledby="lab-title"><h2 id="lab-title">ライブデモ</h2><p>入力文字列をURLのクエリへ保存し、再読込後に入力欄へ戻す例です。実際の一覧データは扱いません。機密情報は入力しないでください。</p><p>「総務 &amp; 経理」を入力して「実行」を押します。</p><p>生成された「この条件で開く」をクリックし、再読込後に値が復元されることを確認します。</p>
 <label for="input">実験する値</label><textarea id="input" rows="3"></textarea><button type="button" id="run">実行</button>
 <div id="scene"></div><pre id="result" role="status" aria-live="polite"></pre>
 <details><summary>実装コード</summary><pre><code>v=&gt;{const u=new URL(location.href);u.searchParams.set(&#x27;department&#x27;,v);const a=el(&#x27;a&#x27;,scene,&#x27;この条件で開く&#x27;);a.href=u.href;say(u.search)}</code></pre></details></section>

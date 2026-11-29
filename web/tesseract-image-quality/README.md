@@ -20,7 +20,7 @@
 - 公開ページ：[index.html](../../docs/demos/tesseract-image-quality/index.html)
 - 共通ランナー：[daily.js](../../docs/demos/browser-library-labs/daily.js)
 - 教材ID：Daily Code 04
-- 対応記事：Blog-Ideas 20261129-68-90
+- 対応記事：Blog-Ideas 20261129-69-90
 
 ## 仕組み
 
@@ -58,7 +58,7 @@ Tesseract.js本体はesm.sh、ワーカーは6.0.1固定のjsDelivrから読み�
 
 ## ブログ記事との対応
 
-Blog-Ideasの20261129-68-90では、縮小率を変える観察、Tesseract.jsのワーカー、実務上の誤読確認を解説します。このREADMEと公開HTMLが操作方法と教材の完全版です。記事は最小コードと原理を示します。
+Blog-Ideasの20261129-69-90では、縮小率を変える観察、Tesseract.jsのワーカー、実務上の誤読確認を解説します。このREADMEと公開HTMLが操作方法と教材の完全版です。記事は最小コードと原理を示します。
 
 ## 検証
 

@@ -1,60 +1,34 @@
 # ブラウザーの備品メモを部署で絞る｜Dexie.js
 
-ブラウザーに置いた備品台帳から、部署に合う行を取り出します。データを保存する機能と、項目を絞り込む機能を一緒に試します。
+ブラウザーのIndexedDBへ架空の端末データを保存し、部署名の完全一致で検索する教材です。Dexie.js 4.0.11を使用します。
 
-## 最初に知っておく用語
+## 実行方法
 
-- **索引**は、指定した項目を探しやすくする仕組みです。
-- **IndexedDB**は、ブラウザー内のデータベースです。
+- [GitHub Pagesライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/dexie-inventory-filter/#live)
+- 公開HTML: [docs/demos/dexie-inventory-filter/index.html](../../docs/demos/dexie-inventory-filter/index.html)
+- 共通デモ実装: [docs/demos/browser-library-labs/daily.js](../../docs/demos/browser-library-labs/daily.js)
 
-## ER図で考える
+Pagesを開いて「実行」を押します。初期値「総務」では端末A、入力を「経理」に変えると端末Bが返ります。存在しない部署名なら空配列です。再読み込み後に再実行し、初回実行で保存されたデータを再び検索できます。
 
-部署と端末の対応を見る図です。部署に複数の端末が所属できます。Dexieのデモでは端末表に部署名を記録します。
+## 仕組み
 
-```mermaid
-erDiagram
-    DEPARTMENT ||--o{ EQUIPMENT : "所属"
-    EQUIPMENT {
-      int id PK
-      string department
-      string name
-    }
-```
+- `db.version(1).stores({ items: "id,department" })` は、`id`を主キー、`department`を検索用インデックスとして定義します。`++id`ではないため、データには番号を明示します。
+- 最初の実行時だけ `bulkPut()` でサンプル2件を登録します。レコードがある場合は再投入しません。
+- `where("department").equals(value).toArray()` で、インデックス上の完全一致を検索します。文字列は大文字・小文字を区別し、部分一致ではありません。
+- `finally` でDexieの接続を閉じます。
 
-## ライブデモ
+## 検証と制約
 
-[公開用ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/dexie-inventory-filter/#live) ／ [実装HTML](../../docs/demos/dexie-inventory-filter/index.html) ／ [共通JavaScript](../../docs/demos/browser-library-labs/daily.js)
+JavaScriptの構文、HTML内の設定・操作名・コード片、READMEとの整合を静的に確認しました。GitHub Pagesはブラウザー環境から403となったため、画面表示・DexieのIndexedDB実行・再読み込み後の実機操作は未確認です。実行にはJavaScript、IndexedDB、Dexie.js CDN（esm.sh）への接続が必要です。Mermaid図の描画にも外部接続が必要です。
 
-1. 現行のブラウザーでデモを開く。Mermaidの描画や一部のライブラリーに外部通信を使用する。
-2. 「実行」を押す。下記の値や画面内の操作欄を試す。
+保存データはブラウザーとサイトのオリジンに属し、他の端末とは同期しません。ブラウザーのサイトデータ削除、プライベートモード、容量制限等で消えることがあります。教材の入力は架空データに限定してください。実際の社員・資産台帳や機密情報は入力しないでください。
 
-総務で検索する。次に経理を入れる。再読み込みして同じ検索を試す。
+## 公式資料
 
-### 結果の見方
+- [Dexie.js Table Schema](https://dexie.org/docs/TableSchema)
+- [Dexie.js Table.where()](https://dexie.org/docs/Table/where())
+- [Dexie.js WhereClause.equals()](https://dexie.org/docs/WhereClause/equals())
+- [IndexedDBの用語と制約（MDN）](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Basic_Terminology)
+- [Dexie.js 4.0.11 package.json](https://github.com/dexie/Dexie.js/blob/v4.0.11/package.json)（Apache-2.0）
 
-部署に一致する端末が返る。
-
-一覧を全部取り出さず、索引から対象部署を検索できる。このデモの初期データは起動時に同じ内容で書き込む。任意の編集が永続化するかの実験には、初期データの投入を分ける。
-
-## コードの要点
-
-テーブルを '++id,department' で定義し、where('department').equals('総務').toArray() を実行する。
-
-実装はデモ画面の「実装コード」で確認できます。
-
-## 仕事で使うとき
-
-ブラウザーごとに保存先が分かれる。共有台帳にするなら別途データの共有が必要になる。
-
-## 参考資料
-
-- [Dexie.jsの参照資料](https://github.com/dexie/Dexie.js)
-- [Mermaidの図の書き方](https://mermaid.js.org/intro/syntax-reference.html)
-
-本文はAIを利用して作成しました。
-
-## 実行環境と検証
-
-JavaScriptの構文とファイル間の対応を確認した。 Pagesでの各機能の実行とMermaidの描画は検証範囲に含まれていない。
-
-図が表示されない場合は、本文の読み方とMermaidソースを参照する。デモ欄に取得エラーが出る場合は通信条件を確認する。検証用の架空データを使う。
+Dexie.js 4.0.11はApache-2.0ライセンスです.

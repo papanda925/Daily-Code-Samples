@@ -1,55 +1,49 @@
 # Markdownの見出しがどのHTMLになるか見る｜marked
 
-同じ「見出し」という文でも、先頭の記号でページ内の階層が変わります。変換後のHTMLを観察し、編集した箇所を確かめます。
-
-## 最初に知っておく用語
-
-- **Markdown**は、見出しや箇条書きを記号で書く形式です。
-- **HTML**は、ページ構造を表す形式です。
-
-## 処理のフローチャートで考える
-
-左から右に読みます。「変換後のHTML」が変わると「表示先」にどう影響するかを予想します。
-
-```mermaid
-flowchart LR
-    A["Markdown"] --> B["変換後のHTML"] --> C["表示先"]
-```
+Markdownの先頭に付ける `#` の数で、markedが出力する見出しタグ（`<h1>`〜`<h6>`）がどう変わるかを確かめる教材です。Markdownを書き始めた人や、CMS・手順書のHTML構造を確認したい人向けです。
 
 ## ライブデモ
 
-[公開用ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/marked-heading-html/#live) ／ [実装HTML](../../docs/demos/marked-heading-html/index.html) ／ [共通JavaScript](../../docs/demos/browser-library-labs/daily.js)
+[見出し記号を変えてHTMLを確認する](https://papanda925.github.io/Daily-Code-Samples/demos/marked-heading-html/#live)
 
-1. 現行のブラウザーでデモを開く。Mermaidの描画や一部のライブラリーに外部通信を使用する。
-2. 「実行」を押す。下記の値や画面内の操作欄を試す。
+## 操作手順
 
-# を ## に変える。出力タグを見比べる。
+1. 現行のブラウザーでデモを開き、「実行」を押します。
+2. 初期値 `# 見出し\n\n- 手順` に対し、結果欄に `<h1>見出し</h1>` と `<ul>` / `<li>` のHTMLが文字として表示されることを見ます。
+3. `# 見出し` を `## 見出し` に変えて再実行し、先頭のタグが `<h1>` から `<h2>` に変わることを比べます。
+4. `###` まで変え、見出しレベルが出力に反映されることも試します。
 
-### 結果の見方
+### ファイル
 
-h1 が h2 に変わる。
+- 公開ページ: `docs/demos/marked-heading-html/index.html`
+- 実験を実行する共通スクリプト: `docs/demos/browser-library-labs/daily.js`
+- Markedの配布ライセンス: `docs/demos/browser-library-labs/vendor/marked-LICENSE.md`
 
-見出しの順番を変えると、ページの構造にも反映される。HTMLを文字として出すことで、生成結果を一つずつ読み取れる。
+## 仕組みと安全上の注意
 
-## コードの要点
+デモは `marked@17.0.5` の `marked.parse(value)` でMarkdownをHTML文字列へ変換します。共通の `say()` は結果を `textContent` にセットするため、HTMLはタグとして実行・描画されず、ソース文字列として読めます。画面内の「実装コード」はこの処理を短く抜き出しています。
 
-marked.parse の出力をプレビュー欄の textContent に入れる。
+この教材はMarkdownをHTMLとして安全に表示する方法を示すものではありません。Marked公式READMEは生成HTMLをそのまま信頼せず、DOMへHTMLとして挿入する前にサニタイズするよう注意しています。実際のプレビューで `innerHTML` を使う場合は、DOMPurifyなどのサニタイザーと安全な挿入方法を検討してください。見出しレベルを変える実験では、実データや機密の文書を入力しないでください。
 
-実装はデモ画面の「実装コード」で確認できます。
+Markedのモジュール本体はリポジトリ内の固定版を読み込みます。Mermaid図の描画には共通スクリプトから外部CDNへの通信が必要です。通信できない場合でも、図の説明とソースを確認できます。公開ページの実表示・ブラウザー操作・CDNの実通信は、この納品では未確認です。
 
-## 仕事で使うとき
+## 期待結果と切り分け
 
-ユーザーが書いた文をHTMLとして表示する場合は、危険なタグや属性を除く処理を設ける。
+| 入力 | 結果欄で見る出力 |
+|---|---|
+| `# 見出し` | `<h1>見出し</h1>` |
+| `## 見出し` | `<h2>見出し</h2>` |
+| `### 見出し` | `<h3>見出し</h3>` |
 
-## 参考資料
+「実行できませんでした」と表示された場合は、ブラウザーのConsoleでJavaScriptエラーを確認し、ページが同じフォルダーにある `daily.js` と `vendor/marked.mjs` を読み込めているか調べます。図だけ表示されない場合は、Mermaid用CDNへの通信を確認します。HTMLタグが画面上で文字として見えるのは意図した動作です。
 
-- [markedの参照資料](https://github.com/markedjs/marked)
-- [Mermaidの図の書き方](https://mermaid.js.org/intro/syntax-reference.html)
+## 公式資料・ライセンス
 
-本文はAIを利用して作成しました。
+- [Marked 17.0.5 README](https://github.com/markedjs/marked/blob/v17.0.5/README.md) — APIとHTML出力を信頼しないための注意
+- [Marked 17.0.5 LICENSE](https://github.com/markedjs/marked/blob/v17.0.5/LICENSE.md) — MIT
+- [Mermaid ER diagram / syntax reference](https://mermaid.js.org/intro/syntax-reference.html)
+- [Mermaid 11.12.2 LICENSE](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.12.2/LICENSE) — MIT
 
-## 実行環境と検証
+## 検証状況
 
-Node.jsで実行処理を確認した。 Pagesでの各機能の実行とMermaidの描画は検証範囲に含まれていない。
-
-図が表示されない場合は、本文の読み方とMermaidソースを参照する。デモ欄に取得エラーが出る場合は通信条件を確認する。検証用の架空データを使う。
+Node.js 24.22.3にあるMarked 17.0.5で、`#`、`##`、`###` と初期のリスト入力の変換結果を確認しました。HTMLの初期値・実行ボタン・スクリプト参照・出力先が実装にあることも静的に確認しています。GitHub Pagesでの実表示、ブラウザー操作、Mermaid図の描画、CDN通信は未確認です。

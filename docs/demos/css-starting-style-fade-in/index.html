@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>初回表示の比較</title>
+<style>
+.notice { opacity:1; transform:translateY(0); transition:opacity .3s,transform .3s; padding:1rem; background:#cffafe; }
+@starting-style { .notice.animated { opacity:0; transform:translateY(-8px); } }
+@media(prefers-reduced-motion:reduce){.notice{transition:none;}}
+</style>
+<label><input id="animate" type="checkbox" checked> 開始値を使う</label>
+<button id="toggle" type="button">表示／リセット</button>
+<div id="card" class="notice" hidden role="status">保存しました（架空例）</div>
+<script>
+const card = document.querySelector('#card');
+document.querySelector('#toggle').addEventListener('click',()=>{
+  if (!card.hidden) { card.hidden=true; return; }
+  card.classList.toggle('animated',document.querySelector('#animate').checked);
+  card.hidden=false;
+});
+</script></html>

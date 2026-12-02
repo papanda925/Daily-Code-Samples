@@ -3,7 +3,7 @@
 人工的な山形の数値グリッドから、指定した高さの等値線を描く。
 
 ## ライブデモ
-https://papanda925.github.io/Daily-Code-Samples/demos/marchingsquares-contour-level/ （Pages・ブラウザー動作未確認）
+https://papanda925.github.io/Daily-Code-Samples/demos/marchingsquares-contour-level/ （ライセンス確認まで実行保留。Pages反映未確認）
 - [HTML](../../docs/demos/marchingsquares-contour-level/index.html)
 - [JavaScript](../../docs/demos/marchingsquares-contour-level/app.js)
 

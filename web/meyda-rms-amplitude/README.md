@@ -25,8 +25,10 @@ RMSは各サンプルの二乗の平均の平方根であり、符号の正負�
 音声特徴量の学習。実際の音量測定や健康評価に用いない。
 
 ## 検証・切り分け
-CDNとConsole、ファイル配置を確認する。通信制限を回避しない。期待結果は設計上の値で実測ではない。構文検査は node --check app.js。生成時の静的確認のみ。公式資料のAPI照合、依存ライセンス・配信版の最終確認、Node構文、実ライブラリ、CDN実ロード、Pages、スマホ、WordPressは最終審査で確認する。
+Node.js 22.16.0で固定app.js（Git blob SHA ea713593e27b25229d7923bfb9961550358b6f27）の構文検査と模擬DOM/API検査を実施した。振幅0→0.000、0.5→0.354、1→0.707の期待値に一致し、512点の描画命令を確認。再現するには node --check ../../docs/demos/meyda-rms-amplitude/app.js と node test.cjs を実行する。模擬RMS計算は実Meydaそのものではない。実Meyda・CDN実ロード・ブラウザー描画・Pages・スマートフォン・WordPressは未確認。公式v5.6.3のRMS実装・音声特徴量資料・package.jsonのMIT表記を確認済み。CDNとConsole、ファイル配置を確認し、通信制限を回避しない。
 
 ## 出典
-- https://github.com/meyda/meyda/blob/main/docs/audio-features.md
+- https://github.com/meyda/meyda/blob/v5.6.3/docs/audio-features.md
+- https://github.com/meyda/meyda/blob/v5.6.3/src/extractors/rms.ts
+- https://github.com/meyda/meyda/blob/v5.6.3/package.json
 依存URL：https://cdn.jsdelivr.net/npm/meyda@5.6.3/dist/web/meyda.min.js

@@ -1,0 +1,3 @@
+// 状態を文字で表示する。教材は入力データを外部へ送信しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v"),wave=document.querySelector("#wave");Meyda.bufferSize=512;Meyda.windowingFunction="rect";function draw(){const a=Number(v.value),signal=Float32Array.from({length:512},(_,i)=>a*Math.sin(2*Math.PI*4*i/512));const rms=Meyda.extract("rms",signal);wave.setAttribute("d",Array.from(signal,(n,i)=>(i?"L":"M")+(i*320/511)+" "+(70-60*n)).join(" "));out("振幅 "+a+" / RMS "+Number(rms).toFixed(3)+" / 理論値 "+(a/Math.sqrt(2)).toFixed(3));}v.oninput=draw;draw();})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

@@ -1,0 +1,4 @@
+import PhotoSwipe from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js";
+// 状態を文字で表示する。教材は入力データを外部へ送信しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const data=["#2376ab","#348455","#c87a23"].map((color,i)=>{const c=document.createElement("canvas");c.width=720;c.height=480;const ctx=c.getContext("2d");ctx.fillStyle=color;ctx.fillRect(0,0,720,480);ctx.fillStyle="white";ctx.font="100px sans-serif";ctx.fillText(String(i+1),330,270);return {src:c.toDataURL("image/png"),width:720,height:480,alt:"架空画像 "+(i+1)};});document.querySelectorAll("button[data-i]").forEach(button=>button.onclick=()=>{const pswp=new PhotoSwipe({dataSource:data,index:Number(button.dataset.i),showHideAnimationType:"none"});pswp.on("change",()=>out("表示 "+(pswp.currIndex+1)+" / 3"));pswp.on("destroy",()=>{out("閉じました");button.focus();});pswp.init();});out("画像を選択");})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

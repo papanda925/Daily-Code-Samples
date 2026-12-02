@@ -1,0 +1,3 @@
+// 状態を文字で表示する。教材は入力データを外部へ送信しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v"),shape=document.querySelector("#shape"),r=document.querySelector("#bounds");function draw(){const h=Number(v.value),p=new opentype.Path();p.moveTo(40,140);p.curveTo(75,h,225,h,260,140);p.lineTo(40,140);p.close();shape.setAttribute("d",p.toPathData(2));const b=p.getBoundingBox();for(const [k,n] of Object.entries({x:b.x1,y:b.y1,width:b.x2-b.x1,height:b.y2-b.y1}))r.setAttribute(k,n);out("外接矩形 "+(b.x2-b.x1).toFixed(1)+" × "+(b.y2-b.y1).toFixed(1));}v.oninput=draw;draw();})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

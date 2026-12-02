@@ -1,0 +1,3 @@
+// 状態を文字で表示する。教材は入力データを外部へ送信しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const el=document.querySelector("#scene"),v=document.querySelector("#v"),data=[{lat:0,lng:0,value:.12},{lat:25,lng:60,value:.24},{lat:-20,lng:-70,value:.18}];const globe=Globe()(el).width(Math.min(480,el.clientWidth)).height(280).backgroundColor("#eaf2f8").pointsData(data).pointColor(()=>"#ef9329").pointRadius(1.4).pointsTransitionDuration(0);globe.globeMaterial().color.set("#35698d");function draw(){const k=Number(v.value);globe.pointAltitude(d=>d.value*k);out("倍率 "+k+" / "+data.map(d=>(d.value*k).toFixed(2)).join(", "));}v.oninput=draw;draw();})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

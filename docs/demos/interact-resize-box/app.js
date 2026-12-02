@@ -1,0 +1,3 @@
+// 状態を文字で表示する。教材は入力データを外部へ送信しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const box=document.querySelector("#box");function show(w,h){box.style.width=w+"px";box.style.height=h+"px";out(Math.round(w)+" × "+Math.round(h)+" px");}interact(box).resizable({edges:{right:true,bottom:true},modifiers:[interact.modifiers.restrictSize({min:{width:70,height:60},max:{width:260,height:180}})],listeners:{move:e=>show(e.rect.width,e.rect.height)}});document.querySelector("#reset").onclick=()=>show(130,90);show(130,90);})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

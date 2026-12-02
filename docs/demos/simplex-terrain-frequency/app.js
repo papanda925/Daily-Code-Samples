@@ -1,0 +1,4 @@
+import {createNoise2D} from "https://cdn.jsdelivr.net/npm/simplex-noise@4.0.3/dist/esm/simplex-noise.js";
+// 操作結果を文字で表示し、古い状態や失敗を区別する。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){let seed=12345;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};const noise=createNoise2D(random),v=document.querySelector("#v"),ctx=document.querySelector("#c").getContext("2d");function draw(){const k=Number(v.value);let water=0;for(let y=0;y<40;y++)for(let x=0;x<60;x++){const n=noise(x*k/60,y*k/60);if(n<-.15)water++;ctx.fillStyle=n<-.15?"#4285b4":n<.35?"#74a86b":"#ccb68b";ctx.fillRect(x*5,y*5,5,5);}out("細かさ "+k+" / 青いマス "+water+" / 全2400マス");}v.oninput=draw;draw();})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

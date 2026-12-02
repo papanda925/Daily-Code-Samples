@@ -1,0 +1,3 @@
+// 操作結果を文字で表示し、古い状態や失敗を区別する。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v"),c=document.querySelector("#c"),ctx=c.getContext("2d");document.querySelector("#go").onclick=()=>{const seed=Number(v.value);if(!Number.isInteger(seed)||seed<1||seed>9999){out("1〜9999の整数を入力");return;}ROT.RNG.setSeed(seed);let floors=0;const map=new ROT.Map.Digger(30,20,{timeLimit:1000});map.create((x,y,value)=>{if(value===0)floors++;ctx.fillStyle=value===0?"#d5e8f1":"#344452";ctx.fillRect(x*10,y*10,10,10);});out("種 "+seed+" / 床 "+floors+"マス");};document.querySelector("#go").click();})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

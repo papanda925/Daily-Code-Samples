@@ -1,0 +1,3 @@
+// 操作結果を文字で表示し、古い状態や失敗を区別する。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v"),a=document.querySelector("#a"),b=document.querySelector("#b");const start=new Color("#0044ff");function draw(){const t=Number(v.value)/100;const s=start.mix("#ffcc00",t,{space:"srgb",outputSpace:"srgb"}).toString(),o=start.mix("#ffcc00",t,{space:"oklab",outputSpace:"srgb"}).toString();a.style.backgroundColor=s;b.style.backgroundColor=o;out(v.value+"% / sRGB: "+s+" / OKLab: "+o);}v.oninput=draw;draw();})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

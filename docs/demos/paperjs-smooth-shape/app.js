@@ -1,0 +1,3 @@
+// 操作結果を文字で表示し、古い状態や失敗を区別する。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){paper.setup(document.querySelector("#c"));const input=document.querySelector("#smooth");let path;const points=[[25,130],[95,45],[185,155],[275,65]];points.forEach(([x,y])=>{new paper.Path.Circle({center:[x,y],radius:4,fillColor:"#ce672a"});});function draw(){if(path)path.remove();path=new paper.Path({segments:points,strokeColor:"#1675ab",strokeWidth:3});if(input.checked)path.smooth();paper.view.update();out("頂点数 "+path.segments.length+" / "+(input.checked?"滑らかな曲線":"折れ線"));}input.onchange=draw;draw();})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

@@ -1,0 +1,3 @@
+// 画面の表示と内部状態を区別するため、操作結果を文字でも表示する。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const illo=new Zdog.Illustration({element:"#c",zoom:2});new Zdog.Box({addTo:illo,width:55,height:48,depth:42,stroke:false,color:"#86b7db",leftFace:"#e49a43",rightFace:"#3275a8",topFace:"#abd3ed"});new Zdog.Ellipse({addTo:illo,diameter:28,translate:{z:26},stroke:4,color:"#23435c"});const v=document.querySelector("#v");function draw(){illo.rotate.y=Number(v.value)*Math.PI/180;illo.updateRenderGraph();out("回転角 "+v.value+"度");}v.oninput=draw;draw();})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

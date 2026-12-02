@@ -1,0 +1,3 @@
+// 操作結果を文字でも表示する。入力は外部に送らない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const stage=new Konva.Stage({container:"stage",width:280,height:200});const layer=new Konva.Layer();stage.add(layer);const rect=new Konva.Rect({x:20,y:20,width:60,height:45,fill:"#1675ab",draggable:true,dragBoundFunc:p=>({x:Math.max(0,Math.min(220,p.x)),y:Math.max(0,Math.min(155,p.y))})});layer.add(rect);function show(){out("x="+Math.round(rect.x())+" / y="+Math.round(rect.y()));}rect.on("dragmove",show);document.querySelector("#reset").onclick=()=>{rect.position({x:20,y:20});layer.batchDraw();show();};show();})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

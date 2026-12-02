@@ -1,0 +1,3 @@
+// 操作結果を文字でも表示する。入力は外部に送らない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v");document.querySelector("#go").onclick=()=>{let seed=12345;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return String.fromCharCode(33+(seed>>>16)%94);};const text=v.value==="repeat"?"ABCD".repeat(1024):Array.from({length:4096},random).join("");const raw=fflate.strToU8(text),zip=fflate.gzipSync(raw),restored=fflate.strFromU8(fflate.gunzipSync(zip));out(raw.length+" → "+zip.length+" bytes / 比率 "+(100*zip.length/raw.length).toFixed(1)+"% / 復元一致 "+(restored===text));};})();}catch(error){out("読み込み・実行エラー："+error.message);console.error(error);}

@@ -1,0 +1,3 @@
+// 状態を文字で表示する。教材は個人情報や外部ファイルを取得しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v"),el=document.querySelector("#scene"),data=Array.from({length:400},(_,i)=>({position:[(i%20-9.5)*10,(Math.floor(i/20)-9.5)*10]}));const view=new deck.Deck({parent:el,views:new deck.OrthographicView({id:"plane"}),initialViewState:{target:[0,0,0],zoom:0},controller:false,layers:[]});function draw(){const radius=Number(v.value);view.setProps({layers:[new deck.ScatterplotLayer({id:"points",data,getPosition:d=>d.position,getRadius:radius,radiusUnits:"pixels",getFillColor:[25,111,170,160]})]});out(data.length+"点 / 半径 "+radius+" px");}v.oninput=draw;draw();})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

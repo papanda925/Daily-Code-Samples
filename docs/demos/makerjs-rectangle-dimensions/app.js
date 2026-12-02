@@ -1,0 +1,4 @@
+import makerjs from "https://cdn.jsdelivr.net/npm/makerjs@0.18.1/+esm";
+// 状態を文字で表示する。教材は個人情報や外部ファイルを取得しない。
+function out(value){document.querySelector("#out").textContent=value;}
+try{(function(){const v=document.querySelector("#v"),holder=document.querySelector("#drawing");function draw(){const w=Number(v.value),m=new makerjs.models.Rectangle(w,40),b=makerjs.measure.modelExtents(m),svg=makerjs.exporter.toSVG(m);const doc=new DOMParser().parseFromString(svg,"image/svg+xml");const node=doc.documentElement;if(node.localName!=="svg")throw Error("SVG生成失敗");node.setAttribute("width","100%");node.setAttribute("height","140");holder.replaceChildren(document.importNode(node,true));out("モデル寸法 "+(b.high[0]-b.low[0])+" × "+(b.high[1]-b.low[1]));}v.oninput=draw;draw();})();}catch(e){out("読み込み・実行エラー："+e.message);console.error(e);}

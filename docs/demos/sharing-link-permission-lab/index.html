@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>共有リンク：誰が開けるかと、何ができるかを分ける</title><style>
+body{max-width:44rem;margin:2rem auto;padding:0 1rem;font:1rem/1.6 system-ui}
+fieldset{margin:1rem 0}
+label{display:block;margin:.35rem 0}
+output{display:block;background:#eef2ff;padding:1rem;margin:1rem 0;color:#101733}
+</style></head>
+<body><h1>共有リンク：誰が開けるかと、何ができるかを分ける</h1>
+<p><strong>やってみる：</strong>井上を選んで対象を『指定した人』に変更し、青木に切り替えて閲覧と編集を比較します。</p><p><strong>見どころ：</strong>井上は指定外なら閲覧も不可。青木は編集を許されるときだけ編集可。</p>
+<form id="controls">
+  <fieldset>
+    <legend>リンクの対象</legend>
+    <label><input type="radio" name="scope" value="anyone" checked> リンクを持つ人</label>
+    <label><input type="radio" name="scope" value="specific"> 指定した人</label>
+  </fieldset>
+  <fieldset>
+    <legend>リンクで許可する操作</legend>
+    <label><input type="radio" name="permission" value="view" checked> 閲覧</label>
+    <label><input type="radio" name="permission" value="edit"> 編集</label>
+  </fieldset>
+  <fieldset>
+    <legend>試す人物と条件</legend>
+    <label>人物
+      <select name="identity">
+        <option value="member">青木（教材内で指定された人）</option>
+        <option value="other">井上（教材内で指定されていない人）</option>
+      </select>
+    </label>
+    <label><input type="checkbox" name="hasLink" checked> この人物がリンクを持っている</label>
+  </fieldset>
+</form>
+<output id="result" aria-live="polite"></output>
+<h2>職場で考えるなら</h2><p>架空の模擬判定です。実際のサービスでは別リンク・直接付与・組織設定なども確認します。</p><p>架空データのみ。入力を送信・保存しません。<a href="https://support.microsoft.com/en-us/onedrive/share-files-and-folders-in-microsoft-onedrive">参考資料</a></p><noscript>操作にはJavaScriptが必要です。</noscript>
+<script>
+(function (root) {
+  "use strict";
+  // 実サービスの認証・権限は扱わない。すべて教材専用データ。
+  function decide({ scope, permission, hasLink, allowedIdentity }) {
+    if (scope !== "anyone" && scope !== "specific") throw new TypeError("scope");
+    if (permission !== "view" && permission !== "edit") throw new TypeError("permission");
+    if (typeof hasLink !== "boolean" || typeof allowedIdentity !== "boolean") {
+      throw new TypeError("expected booleans");
+    }
+    const canView = hasLink && (scope === "anyone" || allowedIdentity);
+    return { canView, canEdit: canView && permission === "edit" };
+  }
+  root.sharingDemo = { decide };
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = root.sharingDemo;
+  }
+})(typeof globalThis === "object" ? globalThis : this);
+
+const form = document.getElementById("controls");
+const result = document.getElementById("result");
+function show() {
+  const input = new FormData(form);
+  const answer = sharingDemo.decide({
+    scope: input.get("scope"),
+    permission: input.get("permission"),
+    hasLink: input.has("hasLink"),
+    allowedIdentity: input.get("identity") === "member"
+  });
+  result.textContent = (answer.canView ? "閲覧：可" : "閲覧：不可") +
+    " ／ " + (answer.canEdit ? "編集：可" : "編集：不可");
+}
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("change", show);
+show();
+</script>
+</body></html>

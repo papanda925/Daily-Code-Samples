@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Undo・Redo：新しく編集すると未来はどうなる？</title><style>
+body{font-family:system-ui,sans-serif;line-height:1.7;margin:1.5rem auto;max-width:60rem;padding:0 1rem}
+section{border:1px solid #789;border-radius:.75rem;padding:1rem;margin:1.5rem 0}
+button,input,select{font:inherit;padding:.25rem .5rem;margin:.2rem 0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0755a5;outline-offset:3px}
+pre{white-space:pre-wrap;background:#edf5ff;color:#112333;padding:.75rem;border-radius:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.labels{margin-top:.5rem}.skip{display:block}
+</style></head>
+<body><h1>Undo・Redo：新しく編集すると未来はどうなる？</h1>
+<p><strong>やってみる：</strong>A→B→UndoでAに戻し、RedoでBに戻る。次はAに戻ってCへ編集します。</p><p><strong>見どころ：</strong>Cを選ぶと候補Bが消えます。同じ値Aを選んでも候補は消えません。</p>
+<section id="undo"><h2>操作して観察する</h2>
+<button type="button" data-text="A">Aに編集</button> <button type="button" data-text="B">Bに編集</button> <button type="button" data-text="C">Cに編集</button>
+<button type="button" data-action="undo">Undo</button> <button type="button" data-action="redo">Redo</button> <button type="button" data-action="reset">初期化</button>
+<pre aria-live="polite"></pre></section>
+<h2>職場で考えるなら</h2><p>過去・現在・やり直し候補を別々に扱うと、値が変わらない操作を履歴に入れるべきか判断できます。</p><p>架空データのみ。入力を送信・保存しません。<a href="https://doc.qt.io/qt-6/qundostack.html#push">参考資料</a></p><noscript>操作にはJavaScriptが必要です。</noscript>
+<script>
+"use strict";
+
+const core = (() => {
+  const initialHistory = (text) => ({ past: [], text, future: [] });
+  function historyStep(state, action) {
+    const { past, text, future } = state;
+    if (action.type === "edit") {
+      return action.text === text ? state : { past: [...past, text], text: action.text, future: [] };
+    }
+    if (action.type === "undo" && past.length) {
+      return { past: past.slice(0, -1), text: past.at(-1), future: [text, ...future] };
+    }
+    if (action.type === "redo" && future.length) {
+      return { past: [...past, text], text: future[0], future: future.slice(1) };
+    }
+    return state;
+  }
+
+  function ticketOrder(tickets, prioritize) {
+    return tickets.map((ticket, arrival) => ({ ...ticket, arrival }))
+      .sort((a, b) => (prioritize ? b.priority - a.priority : 0) || a.arrival - b.arrival)
+      .map(({ id }) => id);
+  }
+
+  const transitions = Object.freeze({
+    draft: Object.freeze({ submit: "submitted" }),
+    submitted: Object.freeze({ approve: "approved", return: "returned" }),
+    returned: Object.freeze({ edit: "draft" }),
+    approved: Object.freeze({})
+  });
+  function nextState(state, action) {
+    const options = Object.hasOwn(transitions, state) ? transitions[state] : {};
+    return Object.hasOwn(options, action) ? options[action] : null;
+  }
+
+  function encodeRuns(text) {
+    const runs = [];
+    for (const value of text) {
+      const current = runs.at(-1);
+      if (current && current[1] === value) current[0]++;
+      else runs.push([1, value]);
+    }
+    return runs;
+  }
+  const decodeRuns = (runs) => runs.map(([count, value]) => value.repeat(count)).join("");
+  const formatRuns = (runs) => runs.map(([count, value]) => count + value).join("");
+
+  const hashBucket = (key, size) => [...key].reduce((sum, ch) => sum + ch.codePointAt(0), 0) % size;
+  function createTable(size) {
+    if (!Number.isInteger(size) || size < 1) throw new RangeError("Invalid bucket count");
+    return Array.from({ length: size }, () => []);
+  }
+  function insert(table, key, value) {
+    const index = hashBucket(key, table.length);
+    const chain = table[index], existing = chain.find((x) => x.key === key);
+    if (existing) existing.value = value;
+    else chain.push({ key, value });
+    return index;
+  }
+  function lookup(table, key) {
+    const chain = table[hashBucket(key, table.length)];
+    return chain.find((x) => x.key === key)?.value;
+  }
+
+  const visualFocusOrder = (ids, swapped) => swapped ? [ids[0], ids[2], ids[1]] : [...ids];
+  return { initialHistory, historyStep, ticketOrder, nextState, encodeRuns, decodeRuns, formatRuns,
+    hashBucket, createTable, insert, lookup, visualFocusOrder };
+})();
+if (typeof module === "object" && module.exports) module.exports = core;
+
+"use strict";
+const $ = (s) => document.querySelector(s);
+const initial = "開始";
+const show = (id, text) => { $(id + " pre").textContent = text; };
+let historyState = core.initialHistory(initial);
+function drawHistory() {
+  show("#undo", "現在: " + historyState.text + "\n過去: " + historyState.past.join(" → ") +
+    "\nやり直し候補: " + (historyState.future.join(" → ") || "なし"));
+  $("#undo [data-action=undo]").disabled = historyState.past.length === 0;
+  $("#undo [data-action=redo]").disabled = historyState.future.length === 0;
+}
+$("#undo").addEventListener("click", (e) => {
+  if (e.target.dataset.text) historyState = core.historyStep(historyState, { type: "edit", text: e.target.dataset.text });
+  else if (e.target.dataset.action === "reset") historyState = core.initialHistory(initial);
+  else if (e.target.dataset.action) historyState = core.historyStep(historyState, { type: e.target.dataset.action });
+  drawHistory();
+});
+drawHistory();
+</script>
+</body></html>

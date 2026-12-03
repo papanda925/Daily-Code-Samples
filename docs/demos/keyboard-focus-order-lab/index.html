@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>キーボード操作：見える順番とTab順がずれると困る</title><style>
+body{font-family:system-ui,sans-serif;line-height:1.7;margin:1.5rem auto;max-width:60rem;padding:0 1rem}
+section{border:1px solid #789;border-radius:.75rem;padding:1rem;margin:1.5rem 0}
+button,input,select{font:inherit;padding:.25rem .5rem;margin:.2rem 0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0755a5;outline-offset:3px}
+pre{white-space:pre-wrap;background:#edf5ff;color:#112333;padding:.75rem;border-radius:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.labels{margin-top:.5rem}.skip{display:block}
+</style></head>
+<body><h1>キーボード操作：見える順番とTab順がずれると困る</h1>
+<p><strong>やってみる：</strong>開始点からTabを3回。見た目のBとCを交換して、もう一度Tab順を見ます。</p><p><strong>見どころ：</strong>見た目はA→C→BでもTab順はA→B→Cです。</p>
+<section id="focus"><h2>操作して観察する</h2>
+<p>見た目だけを変え、Tabの順序を観察する悪い例の再現。実際の画面では順序をそろえる。</p>
+<label><input id="swap" type="checkbox"> 見た目だけBとCを入れ替える</label>
+<p><button id="focus-start">開始点（ここからTab）</button></p>
+<div id="focus-items" class="row"><button id="focus-a">A 選択</button><button id="focus-b">B 確認</button><button id="focus-c">C 完了</button></div>
+<p id="focus-last" aria-live="polite">今のフォーカス: 未確認</p></section>
+<h2>職場で考えるなら</h2><p>悪い例の再現です。本番の画面では、見た目と文書上の順番をそろえてキーボードだけでも迷わないようにします。</p><p>架空データのみ。入力を送信・保存しません。<a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html">参考資料</a></p><noscript>操作にはJavaScriptが必要です。</noscript>
+<script>
+"use strict";
+
+const core = (() => {
+  const initialHistory = (text) => ({ past: [], text, future: [] });
+  function historyStep(state, action) {
+    const { past, text, future } = state;
+    if (action.type === "edit") {
+      return action.text === text ? state : { past: [...past, text], text: action.text, future: [] };
+    }
+    if (action.type === "undo" && past.length) {
+      return { past: past.slice(0, -1), text: past.at(-1), future: [text, ...future] };
+    }
+    if (action.type === "redo" && future.length) {
+      return { past: [...past, text], text: future[0], future: future.slice(1) };
+    }
+    return state;
+  }
+
+  function ticketOrder(tickets, prioritize) {
+    return tickets.map((ticket, arrival) => ({ ...ticket, arrival }))
+      .sort((a, b) => (prioritize ? b.priority - a.priority : 0) || a.arrival - b.arrival)
+      .map(({ id }) => id);
+  }
+
+  const transitions = Object.freeze({
+    draft: Object.freeze({ submit: "submitted" }),
+    submitted: Object.freeze({ approve: "approved", return: "returned" }),
+    returned: Object.freeze({ edit: "draft" }),
+    approved: Object.freeze({})
+  });
+  function nextState(state, action) {
+    const options = Object.hasOwn(transitions, state) ? transitions[state] : {};
+    return Object.hasOwn(options, action) ? options[action] : null;
+  }
+
+  function encodeRuns(text) {
+    const runs = [];
+    for (const value of text) {
+      const current = runs.at(-1);
+      if (current && current[1] === value) current[0]++;
+      else runs.push([1, value]);
+    }
+    return runs;
+  }
+  const decodeRuns = (runs) => runs.map(([count, value]) => value.repeat(count)).join("");
+  const formatRuns = (runs) => runs.map(([count, value]) => count + value).join("");
+
+  const hashBucket = (key, size) => [...key].reduce((sum, ch) => sum + ch.codePointAt(0), 0) % size;
+  function createTable(size) {
+    if (!Number.isInteger(size) || size < 1) throw new RangeError("Invalid bucket count");
+    return Array.from({ length: size }, () => []);
+  }
+  function insert(table, key, value) {
+    const index = hashBucket(key, table.length);
+    const chain = table[index], existing = chain.find((x) => x.key === key);
+    if (existing) existing.value = value;
+    else chain.push({ key, value });
+    return index;
+  }
+  function lookup(table, key) {
+    const chain = table[hashBucket(key, table.length)];
+    return chain.find((x) => x.key === key)?.value;
+  }
+
+  const visualFocusOrder = (ids, swapped) => swapped ? [ids[0], ids[2], ids[1]] : [...ids];
+  return { initialHistory, historyStep, ticketOrder, nextState, encodeRuns, decodeRuns, formatRuns,
+    hashBucket, createTable, insert, lookup, visualFocusOrder };
+})();
+if (typeof module === "object" && module.exports) module.exports = core;
+
+"use strict";
+const $ = (s) => document.querySelector(s);
+const initial = "開始";
+const show = (id, text) => { $(id + " pre").textContent = text; };
+$("#focus-start").addEventListener("click", (event) => event.currentTarget.focus());
+$("#swap").addEventListener("change", () => {
+  const order = core.visualFocusOrder(["focus-a", "focus-b", "focus-c"], $("#swap").checked);
+  order.forEach((id, i) => { $("#" + id).style.order = i; });
+});
+$("#focus-items").addEventListener("focusin", (e) => {
+  $("#focus-last").textContent = "今のフォーカス: " + e.target.textContent;
+});
+</script>
+</body></html>

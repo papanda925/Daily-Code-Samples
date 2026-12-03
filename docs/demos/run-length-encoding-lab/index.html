@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ランレングス圧縮：短くなる入力と長くなる入力</title><style>
+body{font-family:system-ui,sans-serif;line-height:1.7;margin:1.5rem auto;max-width:60rem;padding:0 1rem}
+section{border:1px solid #789;border-radius:.75rem;padding:1rem;margin:1.5rem 0}
+button,input,select{font:inherit;padding:.25rem .5rem;margin:.2rem 0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0755a5;outline-offset:3px}
+pre{white-space:pre-wrap;background:#edf5ff;color:#112333;padding:.75rem;border-radius:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.labels{margin-top:.5rem}.skip{display:block}
+</style></head>
+<body><h1>ランレングス圧縮：短くなる入力と長くなる入力</h1>
+<p><strong>やってみる：</strong>『連続の例』と『交互の例』を切り替えます。</p><p><strong>見どころ：</strong>AAAABBは6文字から4文字、ABABABは6文字から12文字。両方復元は一致します。</p>
+<section id="rle"><h2>操作して観察する</h2>
+<label>入力（AとB、最大30文字） <input value="AAAABB" maxlength="30"></label>
+<button data-example="AAAABB">連続の例</button> <button data-example="ABABAB">交互の例</button>
+<pre aria-live="polite"></pre></section>
+<h2>職場で考えるなら</h2><p>連続が少ないと、回数を付ける方が長くなります。ここで比べる文字数はファイルのバイト数ではありません。</p><p>架空データのみ。入力を送信・保存しません。<a href="https://www.w3.org/TR/PNG/">参考資料</a></p><noscript>操作にはJavaScriptが必要です。</noscript>
+<script>
+"use strict";
+
+const core = (() => {
+  const initialHistory = (text) => ({ past: [], text, future: [] });
+  function historyStep(state, action) {
+    const { past, text, future } = state;
+    if (action.type === "edit") {
+      return action.text === text ? state : { past: [...past, text], text: action.text, future: [] };
+    }
+    if (action.type === "undo" && past.length) {
+      return { past: past.slice(0, -1), text: past.at(-1), future: [text, ...future] };
+    }
+    if (action.type === "redo" && future.length) {
+      return { past: [...past, text], text: future[0], future: future.slice(1) };
+    }
+    return state;
+  }
+
+  function ticketOrder(tickets, prioritize) {
+    return tickets.map((ticket, arrival) => ({ ...ticket, arrival }))
+      .sort((a, b) => (prioritize ? b.priority - a.priority : 0) || a.arrival - b.arrival)
+      .map(({ id }) => id);
+  }
+
+  const transitions = Object.freeze({
+    draft: Object.freeze({ submit: "submitted" }),
+    submitted: Object.freeze({ approve: "approved", return: "returned" }),
+    returned: Object.freeze({ edit: "draft" }),
+    approved: Object.freeze({})
+  });
+  function nextState(state, action) {
+    const options = Object.hasOwn(transitions, state) ? transitions[state] : {};
+    return Object.hasOwn(options, action) ? options[action] : null;
+  }
+
+  function encodeRuns(text) {
+    const runs = [];
+    for (const value of text) {
+      const current = runs.at(-1);
+      if (current && current[1] === value) current[0]++;
+      else runs.push([1, value]);
+    }
+    return runs;
+  }
+  const decodeRuns = (runs) => runs.map(([count, value]) => value.repeat(count)).join("");
+  const formatRuns = (runs) => runs.map(([count, value]) => count + value).join("");
+
+  const hashBucket = (key, size) => [...key].reduce((sum, ch) => sum + ch.codePointAt(0), 0) % size;
+  function createTable(size) {
+    if (!Number.isInteger(size) || size < 1) throw new RangeError("Invalid bucket count");
+    return Array.from({ length: size }, () => []);
+  }
+  function insert(table, key, value) {
+    const index = hashBucket(key, table.length);
+    const chain = table[index], existing = chain.find((x) => x.key === key);
+    if (existing) existing.value = value;
+    else chain.push({ key, value });
+    return index;
+  }
+  function lookup(table, key) {
+    const chain = table[hashBucket(key, table.length)];
+    return chain.find((x) => x.key === key)?.value;
+  }
+
+  const visualFocusOrder = (ids, swapped) => swapped ? [ids[0], ids[2], ids[1]] : [...ids];
+  return { initialHistory, historyStep, ticketOrder, nextState, encodeRuns, decodeRuns, formatRuns,
+    hashBucket, createTable, insert, lookup, visualFocusOrder };
+})();
+if (typeof module === "object" && module.exports) module.exports = core;
+
+"use strict";
+const $ = (s) => document.querySelector(s);
+const initial = "開始";
+const show = (id, text) => { $(id + " pre").textContent = text; };
+function drawRuns() {
+  const text = $("#rle input").value;
+  if (!/^[AB]*$/.test(text)) { show("#rle", "AまたはBだけを入力してください。"); return; }
+  const runs = core.encodeRuns(text), encoded = core.formatRuns(runs);
+  show("#rle", "元: " + text + "（" + text.length + "文字）\n連長表記: " + encoded +
+    "（" + encoded.length + "文字）\n復元一致: " + (core.decodeRuns(runs) === text ? "はい" : "いいえ"));
+}
+$("#rle input").addEventListener("input", drawRuns);
+$("#rle").addEventListener("click", (e) => {
+  if (e.target.dataset.example) { $("#rle input").value = e.target.dataset.example; drawRuns(); }
+});
+drawRuns();
+</script>
+</body></html>

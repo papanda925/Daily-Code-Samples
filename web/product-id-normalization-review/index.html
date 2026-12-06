@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>品番を変えずに探す｜Daily Code</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;color:#132038;max-width:48rem;padding:0 1rem;margin:1rem auto}
+label{display:block;margin-top:.6rem}input,select,button{font:inherit;padding:.4rem;box-sizing:border-box;max-width:100%}
+button{margin:.7rem 0}#status{background:#eff5ff;border:1px solid #aabbd7;padding:.6rem}li{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>品番を変えずに探す</h1>
+<p>架空の台帳です。まず NFC、次に NFKC を選び、同じ検索語で「探す」を押してください。</p>
+<form id="searchForm">
+<label for="q">検索する品番</label>
+<input id="q" name="q" maxlength="80" autocomplete="off" value="ABC123">
+<label for="mode">比較方法</label>
+<select id="mode" name="mode"><option>NFC</option><option>NFKC</option></select>
+<div><button type="submit">探す</button></div>
+</form>
+<h2>該当候補</h2>
+<p id="status" role="status">実行には JavaScript が必要です。</p>
+<ul id="hits"></ul>
+<h2>元の台帳（架空）</h2>
+<ul><li>A01：ＡＢＣ１２３</li><li>B07：ABC123</li><li>C28：取引先①</li></ul>
+<p>商品を統合しません。検索語や台帳は送信・保存しません。使い終わったらこのタブを閉じてください。</p>
+<script>
+"use strict";
+const rows = Object.freeze([
+  Object.freeze({id: "A01", name: "ＡＢＣ１２３"}),
+  Object.freeze({id: "B07", name: "ABC123"}),
+  Object.freeze({id: "C28", name: "取引先①"})
+]);
+function candidates(input, form) {
+  if (!input.trim()) return [];
+  const key = input.normalize(form);
+  return rows.filter(row => row.name.normalize(form) === key);
+}
+const input = document.getElementById("q");
+const form = document.getElementById("mode");
+const status = document.getElementById("status");
+const list = document.getElementById("hits");
+function show() {
+  const query = input.value;
+  const hits = candidates(query, form.value);
+  list.replaceChildren();
+  for (const hit of hits) {
+    const li = document.createElement("li");
+    const reason = hit.name === query ? "原文も一致" : "正規化後に一致";
+    li.textContent = hit.id + "：" + hit.name + "（" + reason + "）";
+    list.append(li);
+  }
+  status.textContent = !query.trim() ? "検索語を入力してください。" :
+    hits.length > 1 ? hits.length + "件：別IDをまとめず元の品番を確認してください。" :
+    hits.length === 1 ? "1件：候補です。管理IDを確認してください。" : "0件：一致する候補がありません。";
+}
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  show();
+});
+show();
+</script>
+</body>
+</html>

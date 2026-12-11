@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSSの違いを3分で確認</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243a;font:1rem/1.6 system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}h1{font-size:clamp(1.5rem,5vw,2.25rem);line-height:1.25}h2{font-size:1.25rem;line-height:1.35;margin:0}.lab{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:1rem;margin:1rem 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}figure{margin:0;min-width:0}figcaption{font-weight:700;margin-bottom:.25rem}a{color:#164799}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}p{margin:.45rem 0 .8rem}.line{margin:0;padding:.4rem .5rem;border:1px solid #94a3b8;border-radius:6px;background:#eff6ff;white-space:nowrap;overflow:hidden}.dots{text-overflow:ellipsis}.thumb{display:block;width:100%;aspect-ratio:16/9;background:#e2e8f0;object-fit:contain;border:1px solid #94a3b8}.cover{object-fit:cover}input[type=range]{display:block;width:100%;margin:.5rem 0;accent-color:#1e40af}output{font-variant-numeric:tabular-nums}#sample{--scale:24px;font-size:clamp(16px,var(--scale),32px);font-weight:700;background:#eff6ff;padding:.4rem .6rem;margin-bottom:0}code{overflow-wrap:anywhere}details{margin-top:.7rem}summary{cursor:pointer}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b45309;outline-offset:3px}
+</style>
+<main><h1>CSSの違いを3分で確認</h1><p>長い見出し、文字の大きさ、画像の収まり方。見る場所は各例に一つだけ。</p>
+<nav aria-label="デモ一覧"><a href="#ellipsis">1. 末尾の「…」</a><a href="#clamp">2. 文字の大きさ</a><a href="#ratio">3. 画像の枠</a></nav>
+<section class="lab" id="ellipsis"><h2>1. 長い見出しの末尾に「…」を出す</h2><p>同じ一行です。右だけ、続きがあることを「…」で知らせます。</p><div class="pair">
+<figure><figcaption>そのまま切る</figcaption><p class="line">来月から変わる注文・配送・支払いの手続きと問い合わせ先のお知らせ</p></figure>
+<figure><figcaption>「…」で知らせる</figcaption><p class="line dots">来月から変わる注文・配送・支払いの手続きと問い合わせ先のお知らせ</p></figure></div>
+<details><summary>使ったCSS</summary><p>両方：幅を制限し、<code>white-space: nowrap; overflow: hidden;</code>。右だけ：<code>text-overflow: ellipsis;</code></p></details></section>
+<section class="lab" id="clamp"><h2>2. 文字が小さくなりすぎないようにする</h2><p>つまみを端から端まで動かしてください。端のほうでは文字がそれ以上縮んだり、大きくなったりしません。</p>
+<label for="width">画面幅をシミュレート（280〜960 px）</label><input type="range" id="width" min="280" max="960" value="600" step="10"><output for="width" id="result">想定幅 600 px ／ 文字 24 px</output><p id="sample">配送先の変更</p>
+<details><summary>使ったCSS</summary><p>デモでは想定幅の4%を中央の値に渡し、<code>clamp(16px, 中央の値, 32px)</code>で制限します。実際の画面幅を使う例は <code>clamp(1rem, 4vw, 2rem)</code> です。</p></details></section>
+<section class="lab" id="ratio"><h2>3. 同じ形の枠に画像を入れる</h2><p>枠はどちらも16:9です。「画像の上端・下端」が見えるかを比べてください。</p><div class="pair">
+<figure><figcaption>全体を見せる</figcaption><img class="thumb" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23dbeafe%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22376%22%20height%3D%22276%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%231e40af%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2248%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%23713f12%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%2317356b%22%20text-anchor%3D%22middle%22%20font-size%3D%2224%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22200%22%20y%3D%2246%22%3E%E7%94%BB%E5%83%8F%E3%81%AE%E4%B8%8A%E7%AB%AF%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22271%22%3E%E7%94%BB%E5%83%8F%E3%81%AE%E4%B8%8B%E7%AB%AF%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="上端と下端の文字が見えるサンプル画像"></figure>
+<figure><figcaption>枠いっぱいにする</figcaption><img class="thumb cover" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23dbeafe%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22376%22%20height%3D%22276%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%231e40af%22%20stroke-width%3D%225%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2248%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%23713f12%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%2317356b%22%20text-anchor%3D%22middle%22%20font-size%3D%2224%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%22200%22%20y%3D%2246%22%3E%E7%94%BB%E5%83%8F%E3%81%AE%E4%B8%8A%E7%AB%AF%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22271%22%3E%E7%94%BB%E5%83%8F%E3%81%AE%E4%B8%8B%E7%AB%AF%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="同じ画像。縦方向の端が切り取られる"></figure></div>
+<details><summary>使ったCSS</summary><p>枠の形は <code>aspect-ratio: 16 / 9</code>。画像の収め方は <code>object-fit</code> で、左が <code>contain</code>、右が <code>cover</code> です。</p></details></section>
+<p><a href="../css-scroll-padding-fixed-header/">別のデモ：固定ヘッダーで隠れる見出し</a></p>
+</main><script>const range = document.querySelector('#width');
+const sample = document.querySelector('#sample');
+const output = document.querySelector('#result');
+function render() {
+  const width = range.valueAsNumber;
+  sample.style.setProperty('--scale', (width * .04) + 'px');
+  const size = parseFloat(getComputedStyle(sample).fontSize);
+  output.textContent = '想定幅 ' + width + ' px ／ 文字 ' + size + ' px';
+}
+range.addEventListener('input',render);
+render();</script></html>

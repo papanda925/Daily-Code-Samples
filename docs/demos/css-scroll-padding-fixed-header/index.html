@@ -2,101 +2,105 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>固定ヘッダーで見出しが隠れる問題を防ぐ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同じ「配送」リンクでも、見出しが隠れる？</title>
 <style>
-:root{--header-height:8rem;--ink:#132943;--blue:#15559b;--paper:#f0f5fb;scroll-padding-top:var(--header-height)}
-:root[data-offset="off"]{scroll-padding-top:0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.6}
-.site-header{position:fixed;inset:0 0 auto;z-index:2;background:#fff;border-bottom:2px solid #c1d4e8;box-shadow:0 3px 12px #1329431a}
-.bar{display:flex;align-items:center;gap:.45rem .6rem;flex-wrap:wrap;padding:.55rem .85rem;max-width:54rem;margin:auto}
-.bar a, button{font:inherit;border:1px solid #7c9bbb;border-radius:.45rem;padding:.2rem .65rem;min-height:2.25rem;color:var(--ink);background:#fff;cursor:pointer}
-.bar a{display:inline-flex;align-items:center}
-button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
-:focus-visible{outline:3px solid #a13e03;outline-offset:2px}
-#measurement{margin:0 0 .5rem;padding:0 .85rem;max-width:54rem;margin-inline:auto;color:#254463;min-height:3.3em;font-size:.9rem}
-main{padding:calc(var(--header-height) + .8rem) .85rem 0;max-width:54rem;margin:auto}
-h1,h2,p{margin:0 0 .7rem}
-section{min-height:100vh}
-section h2{background:#ffe7ab;color:#472a00;border-radius:.4rem;padding:.35rem .7rem;margin-bottom:.6rem}
-section p{padding:0 .7rem}
-.intro{background:#fff;border:1px solid #c1d4e8;border-radius:.6rem;padding:1rem;margin-bottom:1.2rem}
-.intro ol{margin:.35rem 0 0;padding-left:1.4rem}
-@media(max-width:30rem){.bar{gap:.35rem;padding:.4rem .55rem}.bar a,button{padding:.13rem .4rem}main{padding-inline:.55rem}}
+body{margin:0;background:#f5f8fc;color:#182c45;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(54rem,100%);margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{font-size:clamp(1.35rem,4vw,2rem);line-height:1.3;margin:0 0 .6rem}
+h2,p{margin:0 0 .45rem}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+button{font:inherit;color:#183451;background:#fff;border:1px solid #72839b;border-radius:.45rem;padding:.45rem .9rem;cursor:pointer}
+button.primary{background:#175693;color:#fff;border-color:#175693;font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible{outline:3px solid #a74500;outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #a9b9cc;border-radius:.55rem;padding:.75rem}
+.card h2{font-size:1.1rem}
+.card p{color:#334d6a;font-size:.95rem}
+iframe{display:block;width:100%;height:184px;border:1px solid #8b9db3;border-radius:.25rem}
+.result{display:block;margin-top:.5rem;font-weight:700}
+.before .result{color:#8d2440}.after .result{color:#166446}
+.note{margin-top:1rem}
+code{color:#204f7a}
+@media(max-width:540px){.pair{grid-template-columns:minmax(0,1fr);gap:.65rem}.card{padding:.55rem}iframe{height:140px}}
 </style>
 </head>
 <body>
-<header class="site-header" id="fixed-header">
-  <nav class="bar" aria-label="補正の切替と目次">
-    <button type="button" id="off" aria-pressed="false">補正なし</button>
-    <button type="button" id="on" aria-pressed="true">補正あり</button>
-    <a href="#billing">料金</a>
-    <a href="#delivery">配送</a>
-  </nav>
-  <p id="measurement" role="status">補正あり。「配送」を押して見出しを確認。</p>
-</header>
 <main>
-  <div class="intro">
-    <h1>目次を押すと、見出しが隠れる？</h1>
-    <p>白い帯が固定ヘッダー、黄色い帯が移動先の見出しです。</p>
-    <ol>
-      <li>「補正なし」を選び、「配送」を押す。</li>
-      <li>「補正あり」に切り替え、もう一度「配送」を押す。</li>
-      <li>黄色い見出しが、白い帯の下に全部見えるか比べる。</li>
-    </ol>
-    <noscript><p>補正の切替と表示位置の計測にはJavaScriptが必要です。</p></noscript>
-  </div>
-  <section id="billing"><h2>料金</h2><p>これは練習用の料金案内です。</p></section>
-  <section id="delivery"><h2>配送</h2><p>これは練習用の配送案内です。この見出しを観察します。</p></section>
+<h1>目次で飛んだ先の見出し、読める？</h1>
+<p><strong>同じ「配送」へ移動。</strong> 違いは、固定ヘッダーの分だけスクロール位置をずらすかどうかです。</p>
+<div class="controls">
+<button id="jump" class="primary" type="button" disabled>両方で「配送」へ移動</button>
+<button id="reset" type="button" disabled>最初に戻す</button>
+</div>
+<div class="pair">
+<section class="card before">
+<h2>補正なし</h2>
+<p>「配送」の見出しが青いヘッダーに隠れる。</p>
+<iframe id="before" title="補正なしの案内ページ"></iframe>
+<output id="before-result" class="result" aria-live="polite">移動前</output>
+</section>
+<section class="card after">
+<h2>補正あり</h2>
+<p>「配送」の見出しが青いヘッダーの下に見える。</p>
+<iframe id="after" title="補正ありの案内ページ"></iframe>
+<output id="after-result" class="result" aria-live="polite">移動前</output>
+</section>
+</div>
+<p class="note">見るのは<strong>黄色い「配送」</strong>の見出し。補正ありの枠だけ、スクロールする <code>html</code> に <code>scroll-padding-top: 48px</code> を指定しています。</p>
+<noscript>この比較デモの操作にはJavaScriptが必要です。</noscript>
 </main>
 <script>
 "use strict";
-const page = document.documentElement;
-const header = document.querySelector("#fixed-header");
-const note = document.querySelector("#measurement");
-const off = document.querySelector("#off");
-const on = document.querySelector("#on");
-function setHeight() {
-  const height = Math.ceil(header.getBoundingClientRect().height);
-  page.style.setProperty("--header-height", height + "px");
+const jump = document.getElementById("jump");
+const reset = document.getElementById("reset");
+const frames = ["before", "after"].map(id => ({
+  id,
+  frame: document.getElementById(id),
+  result: document.getElementById(id + "-result")
+}));
+let loaded = 0;
+function example(offset) {
+  return `<!doctype html><html lang="ja"><meta charset="utf-8"><title>案内ページ</title>
+  <style>
+  html{scroll-padding-top:${offset}px}
+  body{margin:0;color:#182c45;font:15px/1.5 system-ui,sans-serif}
+  header{height:48px;position:fixed;inset:0 0 auto;z-index:2;display:flex;align-items:center;padding:0 12px;background:#194e83;color:#fff;box-sizing:border-box;font-weight:700}
+  main{padding-top:48px}section{min-height:230px}
+  h2{height:36px;line-height:36px;box-sizing:border-box;margin:0;padding:0 12px;background:#ffe5a3;font-size:18px;color:#412b06}
+  p{margin:8px 12px}
+  </style>
+  <header>固定ヘッダー（48 px）</header>
+  <main>
+    <section><h2>料金</h2><p>お支払い方法はこちら。</p></section>
+    <section id="delivery"><h2>配送</h2><p>配送方法はこちら。</p></section>
+  </main></html>`;
 }
-function setMode(mode) {
-  page.dataset.offset = mode;
-  off.setAttribute("aria-pressed", String(mode === "off"));
-  on.setAttribute("aria-pressed", String(mode === "on"));
-  note.textContent = (mode === "off" ? "補正なし" : "補正あり") + "。上の「配送」を押す。";
-  window.scrollTo(0, 0);
-}
-function measure(id) {
-  const target = document.getElementById(id);
-  const heading = target && target.querySelector("h2");
-  if (!heading) return;
-  const gap = heading.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
-  note.textContent = (gap < -1 ? "見出しがヘッダーに重なっています。" : "見出しはヘッダーより下です。") +
-    " 下端との差: " + Math.round(gap) + " px";
-}
-function measureAfterScroll() {
-  const id = location.hash.slice(1);
-  requestAnimationFrame(() => requestAnimationFrame(() => measure(id)));
-}
-off.addEventListener("click", () => setMode("off"));
-on.addEventListener("click", () => setMode("on"));
-for (const link of document.querySelectorAll(".bar a")) {
-  link.addEventListener("click", event => {
-    const hash = link.getAttribute("href");
-    if (hash === location.hash) {
-      event.preventDefault();
-      document.getElementById(hash.slice(1)).scrollIntoView();
-    }
-    requestAnimationFrame(measureAfterScroll);
+for (const item of frames) {
+  item.frame.addEventListener("load", () => {
+    if (!item.frame.contentDocument?.getElementById("delivery") || item.ready) return;
+    item.ready = true;
+    if (++loaded === frames.length) jump.disabled = reset.disabled = false;
   });
+  item.frame.srcdoc = example(item.id === "after" ? 48 : 0);
 }
-window.addEventListener("hashchange", measureAfterScroll);
-if ("ResizeObserver" in window) new ResizeObserver(setHeight).observe(header);
-else window.addEventListener("resize", setHeight);
-setHeight();
-if (location.hash) measureAfterScroll();
+jump.addEventListener("click", () => {
+  for (const item of frames) {
+    const doc = item.frame.contentDocument;
+    doc.getElementById("delivery").scrollIntoView({ block: "start" });
+    const heading = doc.querySelector("#delivery h2").getBoundingClientRect();
+    const header = doc.querySelector("header").getBoundingClientRect();
+    item.result.textContent = heading.top + 1 < header.bottom ? "結果：見出しが隠れた" : "結果：見出しが読める";
+  }
+});
+reset.addEventListener("click", () => {
+  for (const item of frames) {
+    item.frame.contentWindow.scrollTo(0, 0);
+    item.result.textContent = "移動前";
+  }
+});
 </script>
 </body>
 </html>

@@ -30,3 +30,5 @@ CDNとConsole、ファイル配置を確認する。通信制限を回避しな�
 ## 出典
 - https://rapier.rs/docs/user_guides/javascript/getting_started_js/
 依存URL：https://cdn.jsdelivr.net/npm/@dimforge/rapier2d-compat@0.17.2/+esm
+
+スライダーの値は「実行」を押したときに取り込む。実行中にスライダーを動かしても、その回の表示と設定は変えない。固定版の入力・表示・再初期化をNodeの代替環境で確認。実WASM、ブラウザー、公開ページの確認は未実施。

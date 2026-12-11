@@ -8,7 +8,7 @@ https://papanda925.github.io/Daily-Code-Samples/demos/globegl-point-altitude/ �
 - [JavaScript](../../docs/demos/globegl-point-altitude/app.js)
 
 ## 実行環境
-現代的なブラウザー。依存版 2.41.12 の外部CDN通信が必要。HTMLとapp.jsを同じフォルダーに置き、必要なら python3 -m http.server 8000 --bind 127.0.0.1 を実行して http://127.0.0.1:8000/ を開く。終了はCtrl+C。個人情報や権限は不要。
+現代的なブラウザー。依存版 2.46.2 の外部CDN通信が必要。HTMLとapp.jsを同じフォルダーに置き、必要なら python3 -m http.server 8000 --bind 127.0.0.1 を実行して http://127.0.0.1:8000/ を開く。終了はCtrl+C。個人情報や権限は不要。
 
 ## 操作
 地球儀をドラッグして回転し、高さ倍率を1、2、0へ変える。
@@ -29,4 +29,6 @@ CDNとConsole、ファイル配置を確認する。通信制限を回避しな�
 
 ## 出典
 - https://github.com/vasturiano/globe.gl
-依存URL：https://cdn.jsdelivr.net/npm/globe.gl@2.41.12/dist/globe.gl.min.js
+依存URL：https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js
+
+初期化はv2.46.2公式文書の `new Globe(element)` を使用。倍率1／2／0の入力と出力文字はNodeの代替描画で確認。CDN実ロード、WebGL、Pagesは未確認。公開ページは旧版のまま。

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>センサー1台を動かすと、つながりはどう変わる？</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172332;background:#edf4f5;line-height:1.65;color-scheme:light}
+body{margin:0}main{max-width:42rem;margin:0 auto;padding:1rem 1.1rem 2rem}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.25;margin:.4rem 0 .6rem}
+p{margin:.65rem 0}.panel{background:#fff;border:1px solid #becfd3;border-radius:12px;padding:1rem}
+button{background:#075761;color:#fff;font:inherit;font-weight:700;padding:.65rem .9rem;min-height:44px;border:0;border-radius:8px;cursor:pointer}
+button:focus-visible{outline:3px solid #a14413;outline-offset:4px}button:disabled{cursor:default;opacity:.65}
+svg{display:block;width:min(100%,33rem);height:auto;margin:.9rem auto 0;background:#f1faf9;border:1px solid #bdccd0;border-radius:8px}
+svg .outer{stroke:#526672;stroke-width:2}svg .diagonal{stroke:#963b0a;stroke-width:4;stroke-dasharray:8 6}
+svg .fixed{fill:#18566c}svg .moving{fill:#963b0a}svg text{fill:#182b33;font-size:16px;font-weight:700}
+#result{font-variant-numeric:tabular-nums;font-weight:700;min-height:2em}
+.note{font-size:.94rem;color:#384e59}
+</style>
+</head>
+<body><main>
+<p class="note">Papanda925 Daily Code · 架空の倉庫図</p>
+<h1>センサー1台を動かすと、つながりはどう変わる？</h1>
+<p>Dだけを下に動かします。図の破線と「対角線」の表示を比べてください。</p>
+<div class="panel">
+<button type="button" id="move" disabled>Dを下へ動かす</button>
+<svg viewBox="0 0 345 254" role="img" aria-label="4台のセンサーの配置図。破線は中央の対角線。内容は下の結果にも表示します" id="map"></svg>
+<p id="result" role="status" aria-live="polite">図を準備しています。</p>
+<p class="note">実線：四角形の外周。破線：三角形2個が共有する対角線。D以外の点は固定です。</p>
+<noscript><p>JavaScriptが無効です。練習の期待結果は、移動前がB–D、移動後がA–Cです。</p></noscript>
+</div>
+<p class="note">この図は座標だけを使います。温度、壁、通信状態は判定しません。</p>
+</main>
+<script src="vendor/delaunator-classic.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>

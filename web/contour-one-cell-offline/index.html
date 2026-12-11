@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高さ20・50・80の線は四角のどこを通る？</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:38rem;margin:2rem auto;padding:0 1rem;color:#0c304a;background:#f5faff;line-height:1.65}
+fieldset{border:1px solid #0369a1;border-radius:.6rem;margin:1rem 0}label{padding:.45rem;display:inline-block}
+svg{display:block;width:100%;max-width:360px;background:#e0f2fe;border-radius:.5rem}
+#vertical{stroke:#9f1239;stroke-width:4;stroke-dasharray:6 4}
+</style>
+<main><h1>高さ20・50・80の線は四角のどこを通る？</h1>
+<p>左の角は0、右の角は100です。指定した高さになる位置を、上下の辺で結びます。</p>
+<fieldset><legend>線で結ぶ高さ</legend>
+<label><input type="radio" name="height" value="20">20</label>
+<label><input type="radio" name="height" value="50" checked>50</label>
+<label><input type="radio" name="height" value="80">80</label>
+</fieldset>
+<svg viewBox="0 0 200 150" role="img" aria-labelledby="name summary"><title id="name">一つの区画を横切る等高線</title><desc id="summary"></desc>
+<rect x="28" y="24" width="144" height="102" fill="#fff" stroke="#0369a1"/>
+<line id="vertical" y1="24" y2="126"/>
+<text x="15" y="28">0</text><text x="173" y="28">100</text>
+<text x="15" y="128">0</text><text x="173" y="128">100</text>
+</svg>
+<p id="result" aria-live="polite"></p>
+<p>2点を結ぶ一つの例です。四隅の高低が交互になる区画や、複数の区画の接続は扱いません。</p></main>
+<script>
+"use strict";
+function lineAt(level) {
+  if (![20, 50, 80].includes(level)) throw new RangeError("20、50、80から選んでください");
+  const ratio = level / 100;
+  return { x: 28 + 144 * ratio, summary: "高さ" + level + "の線は左から" + level + "%です。" };
+}
+function show(level) {
+  const line = lineAt(level);
+  document.getElementById("vertical").setAttribute("x1", line.x);
+  document.getElementById("vertical").setAttribute("x2", line.x);
+  document.getElementById("summary").textContent = line.summary;
+  document.getElementById("result").textContent = line.summary;
+}
+document.querySelectorAll('input[name="height"]').forEach(input => {
+  input.addEventListener("change", () => {
+    if (input.checked) show(Number(input.value));
+  });
+});
+show(50);
+</script></html>

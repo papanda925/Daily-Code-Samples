@@ -87,13 +87,15 @@ for (const item of frames) {
   item.frame.srcdoc = example(item.id === "after" ? 48 : 0);
 }
 jump.addEventListener("click", () => {
+  const pageX = window.scrollX, pageY = window.scrollY;
   for (const item of frames) {
     const doc = item.frame.contentDocument;
-    doc.getElementById("delivery").scrollIntoView({ block: "start" });
+    doc.getElementById("delivery").scrollIntoView({ block: "start", container: "nearest" });
     const heading = doc.querySelector("#delivery h2").getBoundingClientRect();
     const header = doc.querySelector("header").getBoundingClientRect();
     item.result.textContent = heading.top + 1 < header.bottom ? "結果：見出しが隠れた" : "結果：見出しが読める";
   }
+  if (window.scrollX !== pageX || window.scrollY !== pageY) window.scrollTo(pageX, pageY);
 });
 reset.addEventListener("click", () => {
   for (const item of frames) {

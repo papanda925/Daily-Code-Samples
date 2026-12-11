@@ -8,7 +8,7 @@ https://papanda925.github.io/Daily-Code-Samples/demos/globegl-point-altitude/ �
 - [JavaScript](../../docs/demos/globegl-point-altitude/app.js)
 
 ## 実行環境
-現代的なブラウザー。依存版 2.41.12 の外部CDN通信が必要。HTMLとapp.jsを同じフォルダーに置き、必要なら python3 -m http.server 8000 --bind 127.0.0.1 を実行して http://127.0.0.1:8000/ を開く。終了はCtrl+C。個人情報や権限は不要。
+現代的なブラウザー。依存版 2.46.2 の外部CDN通信が必要。HTMLとapp.jsを同じフォルダーに置き、必要なら python3 -m http.server 8000 --bind 127.0.0.1 を実行して http://127.0.0.1:8000/ を開く。終了はCtrl+C。個人情報や権限は不要。
 
 ## 操作
 地球儀をドラッグして回転し、高さ倍率を1、2、0へ変える。
@@ -25,8 +25,11 @@ pointsDataで緯度経度と値を持つ配列を渡し、pointAltitudeで地球
 地理データの3D可視化の入口。実測値や標高を表すものではない。
 
 ## 検証・切り分け
-CDNとConsole、ファイル配置を確認する。通信制限を回避しない。期待結果は設計上の値で実測ではない。構文検査は node --check app.js。生成時の静的確認のみ。公式資料のAPI照合、依存ライセンス・配信版の最終確認、Node構文、実ライブラリ、CDN実ロード、Pages、スマホ、WordPressは最終審査で確認する。
+v2.46.2の公式資料に合わせ、`new Globe(element)` を使用。固定版のJavaScriptを代替のDOMと描画クラスで実行し、高さ倍率1→2→0→1の表示値、地点の座標が変わらないこと、初期化失敗時の案内を確認した。実ブラウザー、CDN実ロード、WebGL描画、公開Pagesへの反映は未確認。
+
+表示されないときは、HTMLとapp.jsの配置、CDNの取得、Consoleのエラーを確認する。通信制限は回避しない。外部CDNに通常の接続情報は伝わるが、架空の地点データはコードから外部に送信しない。
 
 ## 出典
-- https://github.com/vasturiano/globe.gl
-依存URL：https://cdn.jsdelivr.net/npm/globe.gl@2.41.12/dist/globe.gl.min.js
+- [Globe.GL v2.46.2公式資料](https://github.com/vasturiano/globe.gl/blob/v2.46.2/README.md)
+- [Globe.GL v2.46.2ライセンス](https://github.com/vasturiano/globe.gl/blob/v2.46.2/LICENSE)
+- [依存する配布ファイル](https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js)

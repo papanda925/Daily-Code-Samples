@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>館内イラストの一部をリンクにする｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#193d44;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.2}.tag{padding:.25rem .7rem;background:#d5e9e4;border-radius:1rem;font-weight:700}.panel{background:white;padding:clamp(.8rem,4vw,1.45rem);border-radius:1rem;box-shadow:0 .5rem 1.8rem #113d451b}.image{width:100%;max-width:400px;margin:.55rem 0}.image.compact{max-width:200px}.image img{width:100%;height:auto;display:block}.links{display:flex;gap:.65rem;flex-wrap:wrap}button,.links a{display:inline-grid;place-items:center;min-height:48px;padding:.45rem .7rem;border:2px solid #175361;border-radius:.65rem;background:white;color:#154750;font:inherit}button[aria-pressed=true]{background:#175361;color:white}button:focus-visible,a:focus-visible,img:focus-visible{outline:3px solid #ad451a;outline-offset:3px}.desc{background:#eaf4f1;padding:.55rem .75rem;margin:.65rem 0;border:2px solid transparent;border-radius:.65rem;scroll-margin-top:.5rem}.desc h2{margin:.1rem 0;font-size:1.18rem}.desc p{margin:.2rem 0}.desc:target{border-color:#175361}.desc:target h2::after{content:"（選択中）";font-size:.8em}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>館内イラストの一部をリンクにする</h1><p>受付と展示の四角を押して、ページ内の説明へ。画像を使いにくいときは同じ場所に進む文字リンクもあります。</p>
+<section class="panel" aria-label="架空の館内図と説明リンク">
+<button type="button" id="toggle" aria-pressed="false" hidden>画像を半分幅にする</button>
+<div id="frame" class="image"><img id="floor" width="400" height="240" alt="架空の案内図。左が①受付、右が②展示。下にそれぞれの説明リンクがあります。" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22240%22%20viewBox%3D%220%200%20400%20240%22%3E%3Crect%20width%3D%22400%22%20height%3D%22240%22%20rx%3D%2216%22%20fill%3D%22%23183b47%22%2F%3E%3Cpath%20d%3D%22M110%20126v34h180v-34M200%20160v47%22%20fill%3D%22none%22%20stroke%3D%22%23d7e6e4%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2232%22%20width%3D%22155%22%20height%3D%2294%22%20rx%3D%2212%22%20fill%3D%22%23ccebe4%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%2232%22%20width%3D%22155%22%20height%3D%2294%22%20rx%3D%2212%22%20fill%3D%22%23ffe2a5%22%2F%3E%3Cg%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%20font-size%3D%2223%22%20fill%3D%22%23183b47%22%3E%3Ctext%20x%3D%22102%22%20y%3D%2287%22%3E%E2%91%A0%20%E5%8F%97%E4%BB%98%3C%2Ftext%3E%3Ctext%20x%3D%22297%22%20y%3D%2287%22%3E%E2%91%A1%20%E5%B1%95%E7%A4%BA%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22225%22%20font-size%3D%2216%22%20fill%3D%22%23ffffff%22%3E%E5%85%A5%E5%8F%A3%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"></div>
+<map name="floor-rooms">
+ <area id="desk-area" shape="rect" coords="25,32,180,126" href="#desk" alt="①受付の説明">
+ <area id="gallery-area" shape="rect" coords="220,32,375,126" href="#gallery" alt="②展示の説明">
+</map>
+<p id="status">画像を押せない場合は、説明リンクをお使いください。</p>
+<nav class="links" aria-label="館内案内の文字リンク"><a href="#desk">①受付の説明</a><a href="#gallery">②展示の説明</a></nav>
+<section id="desk" class="desc" aria-labelledby="desk-title"><h2 id="desk-title">①受付</h2><p>来館カードの見本を受け取る場所です。</p></section>
+<section id="gallery" class="desc" aria-labelledby="gallery-title"><h2 id="gallery-title">②展示</h2><p>紙で作った架空の館内模型を眺める場所です。</p></section>
+</section></main>
+<script>
+"use strict";
+const baseW=400,baseH=240;
+const regions={"desk-area":[25,32,180,126],"gallery-area":[220,32,375,126]};
+function scaleRect(rect,width,height){
+ if(!(width>0&&height>0&&Number.isFinite(width)&&Number.isFinite(height)))return null;
+ return rect.map((v,i)=>Math.round(v*(i%2===0?width/baseW:height/baseH)));
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const img=$("floor"),frame=$("frame"),button=$("toggle"),status=$("status");
+ function sync(){
+   const box=img.getBoundingClientRect();
+   if(!img.naturalWidth||!scaleRect(regions["desk-area"],box.width,box.height)){
+     img.removeAttribute("usemap");return;
+   }
+   for(const [id,rect] of Object.entries(regions))$(id).coords=scaleRect(rect,box.width,box.height).join(",");
+   img.setAttribute("usemap","#floor-rooms");
+   status.textContent="表示幅："+Math.round(box.width)+" CSS px。画像か文字リンクから説明を選べます。";
+ }
+ if(typeof ResizeObserver==="function"){
+   new ResizeObserver(sync).observe(img);
+   img.addEventListener("load",sync);
+   img.addEventListener("error",()=>{
+     img.removeAttribute("usemap");
+     status.textContent="画像は読み込めませんでした。文字リンクから説明を選んでください。";
+   });
+   button.addEventListener("click",()=>{
+     const narrow=button.getAttribute("aria-pressed")!=="true";
+     button.setAttribute("aria-pressed",String(narrow));
+     frame.classList.toggle("compact",narrow);
+     sync();
+   });
+   button.hidden=false;sync();
+ }
+}
+</script></html>

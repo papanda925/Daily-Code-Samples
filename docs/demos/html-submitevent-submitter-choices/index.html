@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>下書きか確認かを見分ける｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:#18344b;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:45rem;margin:auto;padding:clamp(.8rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.2}.tag{padding:.3rem .7rem;border-radius:1rem;background:#d8e9f6;font-weight:700}.panel{background:white;padding:clamp(.85rem,4vw,1.5rem);border-radius:1.05rem;box-shadow:0 .5rem 1.8rem #193f5b1c}label{display:block;font-weight:700}input,button{font:inherit;min-height:48px;padding:.45rem .65rem;border:2px solid #2b5872;border-radius:.55rem;background:white;color:#164360}input{width:100%}button:disabled{border-color:#a4b3bd;color:#6a7f8c}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}input:focus-visible,button:focus-visible{outline:3px solid #a74218;outline-offset:3px}.result{margin-top:1rem;padding:.6rem .75rem;border-radius:.6rem;background:#e7f1fa}.result p{margin:.2rem 0}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>下書きと確認、どちらのボタンだった？</h1><p>一つの架空申請で、操作を始めたボタンだけを見分けます。入力の送信や保存はしません。</p>
+<section class="panel" aria-label="架空の申請フォーム">
+<form id="demo">
+ <label for="item">見本の申請名</label><input id="item" type="text" value="見本：筆記用具" autocomplete="off" disabled aria-describedby="help">
+ <p id="help">架空の例です。実際の情報は入力しないでください。</p>
+ <div class="actions"><button id="draft" type="submit" disabled>下書き（見本）</button><button id="review" type="submit" disabled>内容を確認（見本）</button></div>
+</form>
+<div class="result"><p id="status" role="status">操作はまだ受け取っていません。</p><p>ボタンを判別する教材で、保存も送信も行いません。</p></div>
+<p>Enterで試す場合は申請名の欄へ。キーボードやブラウザーの仕様によって動作が異なる場合があります。</p>
+<noscript><p>比較にはJavaScriptが必要です。この状態では操作ボタンは無効です。</p></noscript>
+</section></main>
+<script>
+"use strict";
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const form=$("demo"),draft=$("draft"),review=$("review"),item=$("item"),status=$("status");
+ form.addEventListener("submit",event=>{
+   event.preventDefault();
+   if(event.submitter===draft){
+     status.textContent="起点：下書きボタン。下書きの分岐を選びました（保存はしません）。";
+   }else if(event.submitter===review){
+     status.textContent="起点：内容を確認ボタン。確認の分岐を選びました（送信はしません）。";
+   }else{
+     status.textContent="起点：判別できません。下書きにも確認にも進めません。";
+   }
+ });
+ draft.disabled=false;review.disabled=false;item.disabled=false;
+}
+</script></html>

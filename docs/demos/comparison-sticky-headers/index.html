@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四つの備品を比較する｜項目名と機種名を残す</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#e9f2f5;color:#142f3b}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,62rem);margin:auto;padding:clamp(.6rem,2.8vw,1.4rem)}
+h1,p{margin:0}
+h1{font-size:clamp(1.45rem,4.3vw,2.4rem);line-height:1.22;margin:.25rem 0}
+p{line-height:1.6}
+.overline{font-weight:780;color:#24556b}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;margin:.8rem 0}
+.controls button,.control-toggle{background:#fff;border:1px solid #6990a1;border-radius:.5rem;padding:.3rem .56rem;min-height:44px;color:inherit;font:inherit}
+.controls button{cursor:pointer;font-weight:750}
+.control-toggle{display:flex;align-items:center;gap:.35rem}
+.control-toggle input{width:1.25rem;height:1.25rem;accent-color:#285d7a}
+button:focus-visible,input:focus-visible,.table-window:focus-visible{outline:3px solid #a13233;outline-offset:2px}
+#count{font-weight:830;margin:.25rem 0 .35rem}
+.table-window{overflow:auto;max-height:20rem;max-block-size:min(20rem,52vh);border:1px solid #648b9c;border-radius:.65rem;background:#fff}
+table{border-spacing:0;table-layout:fixed;width:100%;min-width:43rem}
+caption{text-align:left;font-weight:750;padding:.55rem .68rem;background:#eff7f9}
+col.label-col{width:8.1rem}
+th,td{padding:.52rem .4rem;border-inline-end:1px solid #a9c3d0;border-block-end:1px solid #a9c3d0;white-space:normal;overflow-wrap:anywhere}
+thead th{position:sticky;top:0;z-index:2;background:#22556b;color:#fff;text-align:center}
+tbody th{position:sticky;left:0;z-index:1;background:#d8e9ef;text-align:left}
+thead th:first-child{left:0;z-index:3;background:#173c4d}
+tbody td{text-align:center;background:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even) td{background:#f1f8fa}
+tbody tr[hidden]{display:none}
+.note{font-size:.9rem;color:#2f5363;margin-top:.48rem}
+</style>
+</head>
+<body>
+<main>
+  <p class="overline">架空の備品比較 ／ レイアウト教材</p>
+  <h1 id="title">横に送っても、機種名と項目名を見失わない</h1>
+  <p>表の中を横と縦に送って比べます。「違いがある項目だけ」を選ぶと、数値や条件が異なる行だけになります。</p>
+  <div class="controls">
+    <label class="control-toggle"><input type="checkbox" id="different">違いがある項目だけ</label>
+    <button type="button" id="go-left">表を左へ</button>
+    <button type="button" id="go-right">表を右へ</button>
+  </div>
+  <p id="count" role="status">8項目のうち8項目を表示</p>
+  <p class="note" id="tips">タッチでは表を横や縦に送れます。キーボードでは表の枠へTabで移り、矢印キーで送るか、上の左右ボタンを使います。</p>
+  <div id="compare-region" class="table-window" role="region" tabindex="0" aria-label="横と縦に送れる備品比較表" aria-describedby="tips">
+    <table>
+      <caption>机上の書類棚4機種（すべて架空）</caption>
+      <colgroup><col class="label-col"><col span="4"></colgroup>
+      <thead><tr><th scope="col">比較項目</th><th scope="col">ソラ A</th><th scope="col">ソラ B</th><th scope="col">ソラ C</th><th scope="col">ソラ D</th></tr></thead>
+      <tbody id="compare-body">
+          <tr><th scope="row">仮の価格（円）</th><td data-value="7800">7800 円</td><td data-value="9200">9200 円</td><td data-value="8800">8800 円</td><td data-value="10400">10400 円</td></tr>
+          <tr><th scope="row">本体の重さ（kg）</th><td data-value="2.4">2.4 kg</td><td data-value="2.8">2.8 kg</td><td data-value="2.5">2.5 kg</td><td data-value="3.2">3.2 kg</td></tr>
+          <tr><th scope="row">横幅（cm）</th><td data-value="28">28 cm</td><td data-value="28">28 cm</td><td data-value="32">32 cm</td><td data-value="32">32 cm</td></tr>
+          <tr><th scope="row">奥行き（cm）</th><td data-value="20">20 cm</td><td data-value="20">20 cm</td><td data-value="20">20 cm</td><td data-value="20">20 cm</td></tr>
+          <tr><th scope="row">棚板（枚）</th><td data-value="2">2 枚</td><td data-value="2">2 枚</td><td data-value="3">3 枚</td><td data-value="3">3 枚</td></tr>
+          <tr><th scope="row">段の高さ（cm）</th><td data-value="14">14 cm</td><td data-value="14">14 cm</td><td data-value="14">14 cm</td><td data-value="14">14 cm</td></tr>
+          <tr><th scope="row">組み立て用具</th><td data-value="不要">不要</td><td data-value="不要">不要</td><td data-value="不要">不要</td><td data-value="不要">不要</td></tr>
+          <tr><th scope="row">ラベル差し</th><td data-value="あり">あり</td><td data-value="あり">あり</td><td data-value="あり">あり</td><td data-value="なし">なし</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <noscript><p>JavaScriptがなくても表を読めます。違う項目の表示切り替えと左右ボタンにはJavaScriptが必要です。</p></noscript>
+  <p class="note">品名・数値はすべて架空です。購入、照会、外部への送信は行いません。</p>
+</main>
+<script>
+const region = document.querySelector("#compare-region");
+const rows = [...document.querySelectorAll("#compare-body tr")];
+const diffToggle = document.querySelector("#different");
+const count = document.querySelector("#count");
+const left = document.querySelector("#go-left");
+const right = document.querySelector("#go-right");
+
+function applyFilter() {
+  let visible = 0;
+  for (const row of rows) {
+    // 縦横の見出しや単位でなく、同じ行の4つの値を比べる。
+    const numbers = [...row.querySelectorAll("td")].map(cell => cell.dataset.value);
+    const differs = new Set(numbers).size > 1;
+    row.hidden = diffToggle.checked && !differs;
+    if (!row.hidden) visible += 1;
+  }
+  count.textContent = rows.length + "項目のうち" + visible + "項目を表示";
+}
+
+function pan(direction) {
+  // 項目の列は固定されるので、表示幅の一部だけを送る。
+  region.scrollBy({left: direction * Math.max(96, Math.floor(region.clientWidth * 0.58))});
+}
+
+diffToggle.addEventListener("change", applyFilter);
+left.addEventListener("click", () => pan(-1));
+right.addEventListener("click", () => pan(1));
+applyFilter();
+</script>
+</body>
+</html>

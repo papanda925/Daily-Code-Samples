@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ボタンはどのフォームのもの？ | Daily Code</title>
+<style>
+:root{color-scheme:light;--ink:#152849;--main:#184b9a;--soft:#e6efff;--paper:#fff;--edge:#b5c6df}
+*{box-sizing:border-box}body{margin:0;background:#edf3fd;color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+main{max-width:68rem;margin:auto;padding:clamp(.85rem,3vw,2rem)}header{padding:clamp(1.15rem,4vw,2.25rem);background:#122b58;color:white;border-radius:1.25rem}
+h1,h2{line-height:1.25;margin:.3em 0 .5em}h1{font-size:clamp(1.7rem,6vw,2.7rem)}p{margin:.35em 0 .65em}
+.eyebrow{font-weight:bold;letter-spacing:.08em}.grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}
+.card{padding:1rem;background:var(--paper);border:1px solid var(--edge);border-radius:1rem;min-width:0}
+.card[data-active="true"]{outline:3px solid var(--main);outline-offset:-3px}
+.card[role="status"]{margin-top:1rem}.chip{display:inline-block;padding:.1rem .55rem;border-radius:.5rem;background:var(--soft);font-weight:700}
+label,legend{font-weight:650}input,select,button{min-height:44px;font:inherit}input,select{width:100%;border:1px solid #6a81a6;border-radius:.55rem;padding:.4rem .65rem;color:var(--ink);background:white}
+button{border:0;background:#174590;color:#fff;border-radius:.6rem;padding:.55rem 1rem;font-weight:700;cursor:pointer}
+button:disabled{opacity:.62;cursor:default}.subtle{color:#315476}code,pre{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#eaf2fb;padding:.8rem;border-radius:.55rem;margin:.4rem 0 0}
+:focus-visible{outline:3px solid #a24200;outline-offset:3px}.action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:end}
+@media(max-width:620px){.grid,.action{grid-template-columns:1fr}.action button{width:100%}}
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">DAILY CODE · HTML FORM</p>
+<h1>ボタンはどのフォームのもの？</h1>
+<p>外にある同じボタンを押し、フォームとの結び付きを一つ変えると、どの値が集まるかを比べます。</p>
+</header>
+
+<div class="grid">
+<form class="card" id="orders">
+  <h2>依頼フォーム <span class="chip">orders</span></h2>
+  <label for="order-value">依頼番号（架空）</label>
+  <input id="order-value" name="request" value="REQ-104" required maxlength="24">
+</form>
+<form class="card" id="stock">
+  <h2>在庫フォーム <span class="chip">stock</span></h2>
+  <label for="stock-value">備品番号（架空）</label>
+  <input id="stock-value" name="item" value="BOX-22" required maxlength="24">
+</form>
+</div>
+
+<section class="card" aria-labelledby="controls">
+<h2 id="controls"><span class="chip">共通の操作欄</span> フォームの外</h2>
+<p id="instructions">① 所属するフォームを選ぶ → ② ボタンを押す。実際の送信はせず、送信候補だけを表示します。</p>
+<div class="action">
+  <div><label for="target">ボタンの <code>form</code> 属性</label>
+  <select id="target" aria-describedby="instructions" disabled>
+    <option value="orders">依頼フォーム（orders）</option>
+    <option value="stock">在庫フォーム（stock）</option>
+    <option value="none">属性を外す</option>
+    <option value="missing">存在しない ID を指定する</option>
+  </select></div>
+  <button id="preview" type="submit" form="orders" disabled>送信内容を見る</button>
+</div>
+<p class="subtle" id="owner"></p>
+<noscript><p>JavaScript が無効のため、操作はできません。フォーム送信は行われません。</p></noscript>
+</section>
+<section class="card" role="status" aria-live="polite" aria-atomic="true">
+<h2 id="outcome">まだボタンを押していません</h2>
+<pre id="data">表示はこの欄に出ます。</pre>
+</section>
+</main>
+<script>
+'use strict';
+const forms = [...document.querySelectorAll('form')];
+const target = document.getElementById('target');
+const preview = document.getElementById('preview');
+const owner = document.getElementById('owner');
+const outcome = document.getElementById('outcome');
+const data = document.getElementById('data');
+function show(title, detail) {
+  outcome.textContent = title;
+  data.textContent = detail;
+}
+function describeOwner() {
+  const linked = preview.form;
+  owner.textContent = linked ? '現在の所属: ' + linked.id : '現在の所属: なし';
+  for (const form of forms) form.dataset.active = String(form === linked);
+}
+target.addEventListener('change', () => {
+  // 変えるのは HTML の関連付け。送信先を JavaScript で振り分けない。
+  if (target.value === 'none') preview.removeAttribute('form');
+  else preview.setAttribute('form', target.value);
+  describeOwner();
+  show('選択を変更しました', '同じボタンを押して結果を見比べてください。');
+});
+preview.addEventListener('click', () => {
+  if (!preview.form) show('どのフォームにも属していません', 'submit イベントは起きず、値も集まりません。');
+});
+for (const form of forms) {
+  // required が不成立だと submit は起きない。ブラウザーの invalid を表示する。
+  form.addEventListener('invalid', () => {
+    show('入力を確認してください', form.id + ' の必須欄が空です。送信候補は表示していません。');
+  }, true);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = Array.from(new FormData(form).entries(), ([name, value]) => name + ' = ' + value);
+    show(form.id + ' に submit イベントが届きました', fields.join('\n') || '値なし');
+  });
+}
+// 全フォームの送信を止める処理を登録してから操作を有効にする。
+describeOwner();
+target.disabled = false;
+preview.disabled = false;
+</script>
+</body>
+</html>

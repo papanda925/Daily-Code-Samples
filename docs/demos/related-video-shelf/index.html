@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動画棚のレイアウト｜関連カードを選ぶ</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111827; color: #f9fafb; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 70rem; margin-inline: auto; padding: clamp(1rem, 4vw, 2.25rem); }
+  header { margin-block: 0 1.25rem; }
+  .brand { font-weight: 750; letter-spacing: .12em; color: #a5f3fc; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; margin: .5rem 0; }
+  h2, p { margin: 0; }
+  p { line-height: 1.65; }
+  .intro, .description { color: #d4dcec; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (min-width: 52rem) {
+    .layout { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); }
+  }
+  .panel { min-width: 0; overflow-wrap: anywhere; background: #1c263a; border: 1px solid #43526a; border-radius: 1rem; padding: .875rem; }
+  .stage { aspect-ratio: 16 / 9; border-radius: .75rem; display: grid; align-items: end; padding: clamp(.5rem, 3vw, 1.2rem); background: #19455a; }
+  .stage[data-art="sheet"], .thumb[data-art="sheet"] { background: repeating-linear-gradient(0deg,transparent 0 1.3rem,#5eead447 1.3rem 1.4rem), repeating-linear-gradient(90deg,#064e3b 0 2rem,#5eead447 2rem 2.1rem); }
+  .stage[data-art="docs"], .thumb[data-art="docs"] { background: repeating-linear-gradient(145deg,#3b327c 0 1.5rem,#6957a5 1.5rem 2.1rem); }
+  .stage[data-art="slides"], .thumb[data-art="slides"] { background: radial-gradient(circle at 70% 32%,#d7a83a 0 13%,transparent 14%),linear-gradient(150deg,#663917,#263a57); }
+  .stage span { justify-self: start; max-width: 100%; font-size: clamp(1rem, 4vw, 2rem); font-weight: 800; background: #111827; border-radius: .35rem; padding: .2rem .5rem; }
+  .stage-title { font-size: clamp(1.2rem, 3vw, 1.6rem); margin-block: .75rem .25rem; }
+  .related h2 { font-size: 1.1rem; }
+  ul { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .5rem; }
+  button { width: 100%; min-height: 48px; padding: .45rem; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .65rem; align-items: center; text-align: left; font: inherit; color: inherit; background: #26364e; border: 2px solid #627591; border-radius: .6rem; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: #67e8f9; background: #18384d; }
+  button:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+  .thumb { display: grid; place-items: center; min-height: 2.15rem; border-radius: .35rem; }
+  .thumb span { padding: .12rem .35rem; border-radius: .25rem; background: #111827; font-weight: 800; }
+  .selected { display: block; min-height: 1.25em; color: #a5f3fc; font-size: .8rem; }
+  #status { font-size: .9rem; color: #a5f3fc; margin-block: .55rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">学習動画棚 ／ レイアウト実験</div>
+    <h1>関連カードを選ぶ</h1>
+    <p class="intro">カードを一つ押し、プレビュー・題名・説明が一緒に変わることを見てください。動画や音声は再生しません。</p>
+  </header>
+  <div class="layout">
+    <section class="panel" aria-labelledby="video-title">
+      <div class="stage" id="stage" data-art="sheet" aria-hidden="true"><span id="stage-label">表計算</span></div>
+      <h2 class="stage-title" id="video-title">表計算：列の幅をそろえる</h2>
+      <p class="description" id="video-description">見出しが切れないように、列の幅を見直す練習です。</p>
+      <p id="status" role="status">選択中：表計算：列の幅をそろえる</p>
+    </section>
+    <section class="panel related" aria-labelledby="related-title">
+      <h2 id="related-title">関連カード</h2>
+      <ul>
+        <li><button type="button" data-id="sheet" aria-pressed="true"><span class="thumb" data-art="sheet" aria-hidden="true"><span>表</span></span><span>表計算：列の幅をそろえる<span class="selected" aria-hidden="true">選択中</span></span></button></li>
+        <li><button type="button" data-id="docs" aria-pressed="false"><span class="thumb" data-art="docs" aria-hidden="true"><span>文</span></span><span>文書：見出しで文書を分ける<span class="selected" aria-hidden="true"></span></span></button></li>
+        <li><button type="button" data-id="slides" aria-pressed="false"><span class="thumb" data-art="slides" aria-hidden="true"><span>発</span></span><span>発表：最初の一枚を決める<span class="selected" aria-hidden="true"></span></span></button></li>
+      </ul>
+      <noscript><p>切り替えを試すにはJavaScriptが必要です。最初の見本はそのまま読めます。</p></noscript>
+    </section>
+  </div>
+</main>
+<script>
+// カードの識別子に、同時に切り替えたい3項目を結び付ける。
+const videos = new Map([
+  ["sheet", {label: "表計算", title: "表計算：列の幅をそろえる", description: "見出しが切れないように、列の幅を見直す練習です。"}],
+  ["docs", {label: "文書", title: "文書：見出しで文書を分ける", description: "長い手順書で目的の作業を見つけやすくする練習です。"}],
+  ["slides", {label: "発表", title: "発表：最初の一枚を決める", description: "聞き手が最初に知りたい結論を、冒頭で短く見せる練習です。"}]
+]);
+const cards = [...document.querySelectorAll("button[data-id]")];
+const stage = document.querySelector("#stage");
+const stageLabel = document.querySelector("#stage-label");
+const title = document.querySelector("#video-title");
+const description = document.querySelector("#video-description");
+const status = document.querySelector("#status");
+
+function selectVideo(id) {
+  const video = videos.get(id);
+  if (!video) return;
+
+  // 先にプレビューを描き直し、次にボタンと状態表示をそろえる。
+  stage.dataset.art = id;
+  stageLabel.textContent = video.label;
+  title.textContent = video.title;
+  description.textContent = video.description;
+  for (const card of cards) {
+    const active = card.dataset.id === id;
+    card.setAttribute("aria-pressed", String(active));
+    card.querySelector(".selected").textContent = active ? "選択中" : "";
+  }
+  // 同じカードを押しただけなら、同じ通知を繰り返さない。
+  const message = "選択中：" + video.title;
+  if (status.textContent !== message) status.textContent = message;
+}
+
+for (const card of cards) {
+  card.addEventListener("click", () => selectVideo(card.dataset.id));
+}
+</script>
+</body>
+</html>

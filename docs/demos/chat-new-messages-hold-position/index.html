@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作業の会話｜新着で読んでいる位置を動かさない</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#193146;font:1rem/1.65 system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:clamp(.75rem,4vw,1.8rem)}header{border-radius:1rem;background:#1c4665;color:white;padding:1.25rem}h1{font-size:clamp(1.55rem,6vw,2.45rem);line-height:1.2;margin:.3em 0}p{margin:.3em 0}.eyebrow{font-size:.85rem;letter-spacing:.06em}.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .5rem}button{min-width:48px;min-height:48px;padding:.4rem .75rem;border:1px solid #2a5674;border-radius:.65rem;font:inherit;font-weight:700;background:white;color:#18435d}#open{background:#245777;color:#fff}button[aria-disabled=true]{opacity:.7}button:focus-visible,#pane:focus-visible,li:focus{outline:3px solid #a94722;outline-offset:1px}#notice{min-block-size:3.2rem;border-inline-start:.25rem solid #5783a3;padding:.3rem .55rem;background:#f9fbff}.panel{margin-top:1rem}h2{font-size:1.2rem;margin-bottom:.5rem}#pane{height:clamp(13rem,43vh,25rem);overflow:auto;background:#fff;border:1px solid #99b5c9;border-radius:.9rem;padding:.6rem}ol{margin:0;padding-left:1.35rem}li{background:#e9f2f9;margin:0 .25rem .6rem;padding:.65rem;border-radius:.6rem}li:nth-child(even){background:#edf3eb}li strong{font-size:.85rem}.note{font-size:.9rem}
+</style><main><header><p class="eyebrow">架空の作業チャット｜オフラインの練習</p><h1>読みかけの会話を守る</h1><p>読み途中で、新着が来たときの動きを試します。</p></header><div class="actions" role="group" aria-label="架空新着の操作"><button id="add" type="button">架空新着を1件追加</button><button id="open" type="button" aria-disabled="true">新着を表示</button></div><p id="notice" role="status">新着はありません。</p><section class="panel" aria-labelledby="chat-heading"><h2 id="chat-heading">展示準備の会話</h2><div id="pane" tabindex="0" role="region" aria-label="会話履歴。ここをスクロールできます"><ol id="messages"><li><strong>受付係｜見本 1</strong><p>入口の案内を先に確認します。見本の受付は午前9時です。</p></li><li><strong>作業係｜見本 2</strong><p>展示の説明は、一度に三つまでにすると分かりやすいです。</p></li><li><strong>受付係｜見本 3</strong><p>机の置き場所を右側に変更しました。通路はふさがないでください。</p></li><li><strong>作業係｜見本 4</strong><p>午後は資料の補充をお願いします。</p></li><li><strong>受付係｜見本 5</strong><p>来場者への配布カードは受付の横に置きます。</p></li><li><strong>作業係｜見本 6</strong><p>搬入口側は閉めます。正面口の札はそのまま残します。</p></li><li><strong>受付係｜見本 7</strong><p>最後に箱の数だけ数えたら、片付けは完了です。</p></li><li><strong>作業係｜見本 8</strong><p>看板の写真ではなく、片付ける場所を文章で残しましょう。</p></li></ol></div></section><p class="note">すべて架空の文です。実際の会話を読み込まず、メッセージも送信しません。</p><noscript>架空新着の操作にはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
+const sample=["追加のラベルは、予備箱に入れてあります。","片付けの前に、入口の看板だけ外してください。","次回は搬入口ではなく正面から入れます。"];
+const pending=[];
+let simulated=0;
+function refresh(note){
+ $("notice").textContent=note;
+ $("open").setAttribute("aria-disabled",String(pending.length===0));
+}
+$("add").addEventListener("click",()=>{
+ pending.push(sample[simulated%sample.length]);simulated++;
+ refresh("新着 "+pending.length+"件。読み位置は移動しません。");
+});
+$("open").addEventListener("click",()=>{
+ if(!pending.length)return;
+ const count=pending.length;
+ const batch=document.createDocumentFragment();
+ let first;
+ for(const text of pending){
+  const row=document.createElement("li");
+  row.tabIndex=-1;
+  const label=document.createElement("strong");label.textContent="作業係｜新着の見本";
+  const p=document.createElement("p");p.textContent=text;
+  row.append(label,p);batch.append(row);
+  if(!first)first=row;
+ }
+ $("messages").append(batch);pending.length=0;
+ const pane=$("pane");
+ const shift=first.getBoundingClientRect().top-pane.getBoundingClientRect().top;
+ pane.scrollTop=pane.scrollTop+shift-pane.clientTop-8;
+ first.focus({preventScroll:true});
+ refresh(count+"件を表示しました。");
+});
+refresh("新着はありません。");</script></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>申請集計の数字に見出しを結びつける｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:#19364d;font:1.03rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.22}.tag{background:#d9eaf6;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.panel{background:white;border-radius:1rem;padding:clamp(.75rem,4vw,1.4rem)}button{min-height:48px;color:#134960;background:white;border:2px solid #24596e;border-radius:.55rem;padding:.42rem .55rem;font:inherit}button:focus-visible{outline:3px solid #a6421b;outline-offset:3px}button[aria-pressed=true]{background:#174a5d;color:#fff}table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:.6rem}caption{text-align:left;font-weight:700;margin-bottom:.35rem}th,td{padding:.35rem .2rem;border:1px solid #9cb1bf;text-align:center;overflow-wrap:anywhere}.head{font-weight:700;background:#e3edf5}.picked{box-shadow:inset 0 0 0 2px #2d6c83;text-decoration:underline;text-underline-offset:.2em}td button{width:100%}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>この「2件」は、どの部署の何件？</h1><p>架空の申請集計で、数値を押して行と列の見出しを確認します。表の見た目を保ったまま、HTMLの見出しの付け方も比べます。</p>
+<section class="panel" aria-label="申請集計の教材">
+<button id="mode" type="button" aria-pressed="false" hidden>見出しもtdにする実験</button>
+<p id="mode-text">HTMLの見出しあり：行は th scope=row、列は th scope=col。</p>
+<div id="semantic"><table><caption>架空の申請集計（単位：件）</caption>
+<thead><tr><td class="head">部署</td><th class="head" scope="col">受理</th><th class="head" scope="col">差し戻し</th></tr></thead>
+<tbody><tr><th class="head" scope="row">総務</th><td><button data-dept="総務" data-kind="受理" data-count="12" aria-label="総務の受理 12件" type="button" aria-pressed="false">12</button></td><td><button data-dept="総務" data-kind="差し戻し" data-count="2" aria-label="総務の差し戻し 2件" type="button" aria-pressed="false">2</button></td></tr><tr><th class="head" scope="row">経理</th><td><button data-dept="経理" data-kind="受理" data-count="11" aria-label="経理の受理 11件" type="button" aria-pressed="false">11</button></td><td><button data-dept="経理" data-kind="差し戻し" data-count="1" aria-label="経理の差し戻し 1件" type="button" aria-pressed="false">1</button></td></tr><tr><th class="head" scope="row">受付</th><td><button data-dept="受付" data-kind="受理" data-count="9" aria-label="受付の受理 9件" type="button" aria-pressed="false">9</button></td><td><button data-dept="受付" data-kind="差し戻し" data-count="0" aria-label="受付の差し戻し 0件" type="button" aria-pressed="false">0</button></td></tr></tbody></table></div>
+<div id="visual" hidden><table><caption>架空の申請集計（単位：件）</caption>
+<thead><tr><td class="head">部署</td><td class="head">受理</td><td class="head">差し戻し</td></tr></thead>
+<tbody><tr><td class="head">総務</td><td><button data-dept="総務" data-kind="受理" data-count="12" aria-label="総務の受理 12件" type="button" aria-pressed="false">12</button></td><td><button data-dept="総務" data-kind="差し戻し" data-count="2" aria-label="総務の差し戻し 2件" type="button" aria-pressed="false">2</button></td></tr><tr><td class="head">経理</td><td><button data-dept="経理" data-kind="受理" data-count="11" aria-label="経理の受理 11件" type="button" aria-pressed="false">11</button></td><td><button data-dept="経理" data-kind="差し戻し" data-count="1" aria-label="経理の差し戻し 1件" type="button" aria-pressed="false">1</button></td></tr><tr><td class="head">受付</td><td><button data-dept="受付" data-kind="受理" data-count="9" aria-label="受付の受理 9件" type="button" aria-pressed="false">9</button></td><td><button data-dept="受付" data-kind="差し戻し" data-count="0" aria-label="受付の差し戻し 0件" type="button" aria-pressed="false">0</button></td></tr></tbody></table></div>
+<p id="selection" role="status">数値を押すと「部署／結果／件数」が表示されます。</p>
+</section></main>
+<script>
+"use strict";
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const mode=$("mode"), semantic=$("semantic"), visual=$("visual"), text=$("mode-text"), result=$("selection");
+ let selected={dept:"総務",kind:"差し戻し"};
+ function show(){
+   const plain=mode.getAttribute("aria-pressed")==="true";
+   semantic.hidden=plain;visual.hidden=!plain;
+   text.textContent=plain?"見出し風の見た目のみ：td。":"HTMLの見出しあり：行は th scope=row、列は th scope=col。";
+   const root=plain?visual:semantic;
+   const selectors=root.querySelectorAll("td button");
+   for(const el of root.querySelectorAll(".picked"))el.classList.remove("picked");
+   for(const button of selectors){
+     const active=button.dataset.dept===selected.dept&&button.dataset.kind===selected.kind;
+     button.setAttribute("aria-pressed",String(active));
+     if(!active)continue;
+     const cell=button.closest("td"), row=cell.closest("tr");
+     row.cells[0].classList.add("picked");
+     root.querySelector("thead tr").cells[cell.cellIndex].classList.add("picked");
+     result.textContent=`選択：${selected.dept}／${selected.kind}／${button.dataset.count}件。`;
+   }
+ }
+ for(const root of [semantic,visual]){
+   for(const button of root.querySelectorAll("td button"))button.addEventListener("click",()=>{
+      selected={dept:button.dataset.dept,kind:button.dataset.kind};show();
+   });
+ }
+ mode.hidden=false;
+ mode.addEventListener("click",()=>{
+   mode.setAttribute("aria-pressed",String(mode.getAttribute("aria-pressed")!=="true"));show();
+ });
+ show();
+}
+</script></html>

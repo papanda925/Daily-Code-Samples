@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>入力できない受付番号は送る項目に残る？｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf3f8;color:#18374e;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:43rem;margin:auto;padding:clamp(.75rem,4vw,2.4rem)}h1{font-size:clamp(1.45rem,5vw,2.4rem);line-height:1.2}.tag{background:#d6e9f5;padding:.3rem .65rem;border-radius:1rem;font-weight:700}.panel{background:#fff;border-radius:1.05rem;padding:clamp(.85rem,4vw,1.4rem);box-shadow:0 .55rem 1.8rem #173b5321}button,input{font:inherit;border:2px solid #456478;border-radius:.55rem;min-height:48px;padding:.42rem .6rem}button{background:white;color:#204d68}button[aria-pressed=true]{background:#204d68;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #ad4719;outline-offset:3px}label{display:block;font-weight:700;margin-top:.6rem}input{max-width:100%;width:20ch;color:#18374e;background:#fff}input:disabled{background:#e4ebf0;color:#29495d}fieldset{border:1px solid #abc2d1;padding:.4rem .65rem .7rem;border-radius:.65rem;margin:.5rem 0}.state{padding:.3rem .55rem;background:#e6eff7;border-radius:.45rem}.list{background:#f0f6f9;padding:.55rem .65rem;border-radius:.45rem;min-height:3rem}pre{font-size:.96rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.1rem 0}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>入力できない受付番号は、送る項目に残る？</h1><p>架空の受付控えで、受付番号を読み取り専用から無効に切り替えます。どちらも編集できませんが、フォームのデータ一覧は変わります。</p>
+<section class="panel" aria-label="架空の控えとデータ一覧">
+<button id="toggle" aria-pressed="false" type="button" hidden>受付番号を無効にする</button>
+<p id="mode" class="state">受付番号：読み取り専用（readonly）</p>
+<form id="receipt">
+ <fieldset><legend>架空の控え</legend>
+  <label for="ref">受付番号</label><input id="ref" name="receipt_id" type="text" value="DM-004" readonly>
+  <label for="stamp">書式の版（比較用・読み取り専用）</label><input id="stamp" name="format_version" type="text" value="R2" readonly>
+ </fieldset>
+</form>
+<p><strong>FormDataが拾った項目</strong></p>
+<div class="list"><pre id="pairs">未確認</pre></div>
+<p id="status" role="status">通信や保存は行いません。</p>
+<noscript><p>データ一覧の表示にはJavaScriptが必要です。</p></noscript>
+</section></main>
+<script>
+"use strict";
+function entriesFrom(form,MakeFormData=FormData){
+ const data=new MakeFormData(form);
+ return [...data.entries()];
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const form=$("receipt"),number=$("ref"),button=$("toggle"),mode=$("mode"),pairs=$("pairs"),status=$("status");
+ form.addEventListener("submit",event=>event.preventDefault());
+ function render(disabled){
+   number.disabled=disabled;
+   number.readOnly=!disabled;
+   button.setAttribute("aria-pressed",String(disabled));
+   mode.textContent=disabled?"受付番号：無効（disabled）":"受付番号：読み取り専用（readonly）";
+   try{
+     const entries=entriesFrom(form);
+     pairs.textContent=entries.map(([key,val])=>key+" = "+val).join("\n")||"項目なし";
+     const found=entries.some(([key])=>key==="receipt_id");
+     status.textContent=found?"受付番号は一覧にあります。通信・保存はしていません。":"受付番号は一覧から外れています。通信・保存はしていません。";
+   }catch{
+     pairs.textContent="この環境では一覧を作れませんでした。";
+     status.textContent="FormDataによる実際の項目は未確認です。";
+   }
+ }
+ render(false);
+ if(typeof FormData==="function"){
+   button.hidden=false;
+   button.addEventListener("click",()=>render(button.getAttribute("aria-pressed")!=="true"));
+ }
+}
+</script></html>

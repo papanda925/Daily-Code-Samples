@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清掃当番を最後の班から確認する：reverseで元の順番を残す</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5fc;color:#172a43;font:1rem/1.65 system-ui,sans-serif}main{max-width:48rem;margin:auto;padding:clamp(.8rem,4vw,2rem)}h1{line-height:1.22;margin:.35rem 0 .6rem;font-size:clamp(1.5rem,6vw,2.4rem)}h2{font-size:1.1rem;margin:0 0 .55rem}.kicker{font-size:.85rem;margin:0;color:#2b5289;font-weight:700}.panel{background:#fff;border:1px solid #c3d6e8;border-radius:.95rem;padding:clamp(.8rem,3vw,1.25rem);margin:.8rem 0}.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.result{border-top:4px solid #24548e}.buttons{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}.buttons button,select{font:inherit;min-height:44px;padding:.35rem .55rem;border:1px solid #577ba7;border-radius:.55rem;background:#eaf3ff;color:#234771}button[aria-pressed=true]{background:#254b84;color:white}.label{font-weight:700;display:block}textarea{width:100%;min-height:5.5rem;resize:vertical;margin-top:.2rem;padding:.5rem;font:inherit;color:#18304d;border:1px solid #6683a1;border-radius:.55rem}ol{padding-inline-start:1.8rem}li{overflow-wrap:anywhere;white-space:pre-wrap;margin:.25rem 0}.note{font-size:.9rem;color:#415876;margin:.55rem 0}:is(textarea,button,select):focus-visible{outline:3px solid #a15007;outline-offset:2px}[role=status]{font-weight:700;margin:.3rem 0}@media(max-width:600px){.layout{grid-template-columns:1fr;gap:.05rem}}
+</style>
+<main><p class="kicker">DAILY CODE ・ JavaScript</p><h1>清掃当番を最後の班から確認する：reverseで元の順番を残す</h1><p>例を押すか、架空の入力を変え、元の表示と結果を見比べましょう。</p>
+<section class="panel"><h2>入力する</h2><label class="label" for="source">半角カンマか改行で区切った一覧</label>
+<textarea id="source" maxlength="360">机,窓,床</textarea>
+<div class="buttons" role="group" aria-label="入力例"><button type="button" data-example="机,窓,床" aria-pressed="true">机,窓,床</button><button type="button" data-example="受付,倉庫" aria-pressed="false">受付,倉庫</button><button type="button" data-example="控室" aria-pressed="false">控室</button></div>
+
+<p class="note">入力はブラウザー内だけで処理され、送信・保存されません。</p></section>
+<div class="layout"><section class="panel"><h2>元の表示</h2><ol id="original"></ol></section><section class="panel result"><h2>結果</h2><p id="report" role="status"></p><ol id="result"></ol></section></div></main>
+<script>
+'use strict';
+function inspect(value) {
+ const input = value.split(/[,\r\n]+/).map(x=>x.trim());
+ if (/(?:,\s*,)|^\s*,|,\s*$/.test(value) || input.some(x=>!x)) return null;
+ return {before: input, after: input.slice().reverse(), report: input.length === 1 ? "1件なので順番は変わりません。" : input.length + "件を逆順に表示。元の並びは変更しません。"};
+}
+const field=document.getElementById('source');
+const original=document.getElementById('original');
+const result=document.getElementById('result');
+const report=document.getElementById('report');
+const size=document.getElementById('size');
+const buttons=[...document.querySelectorAll('button[data-example]')];
+function show(target, items) {
+ target.replaceChildren();
+ for (const s of items) {const li=document.createElement('li'); li.textContent=s; target.append(li);}
+}
+function render() {
+ const data=inspect(field.value,size?Number(size.value):3);
+ for (const b of buttons) b.setAttribute('aria-pressed',String(b.dataset.example===field.value));
+ show(original,data?.before??[]);show(result,data?.after??[]);
+ report.textContent=data?.report??'入力を確認してください。一覧が空欄か、項目の間に空欄があります。';
+}
+for (const b of buttons) b.addEventListener('click',()=>{field.value=b.dataset.example;render();});
+field.addEventListener('input',render);
+if (size) size.addEventListener('change',render);
+render();
+</script>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>名札の差し込みを比べる｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf3ee;color:#153c34;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:43rem;margin:auto;padding:clamp(.8rem,4vw,2.5rem)}h1{font-size:clamp(1.55rem,5vw,2.4rem);line-height:1.25}.tag{display:inline-block;padding:.25rem .7rem;border-radius:2rem;background:#cee3d7;font-weight:bold}.surface{background:#fff;padding:clamp(.9rem,4vw,1.6rem);border-radius:1.05rem;box-shadow:0 .6rem 2rem #204d371a}button{min-height:48px;padding:.55rem .95rem;border:2px solid #174137;border-radius:.65rem;background:white;color:#153c34;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#174137;color:white}button:focus-visible{outline:3px solid #b24215;outline-offset:3px}code{background:#e7f1ef;padding:.1rem .35rem}[hidden]{display:none!important}
+</style>
+<main><p class="tag">Daily Code · HTML</p><h1>名札の差し込みを比べる</h1><p>担当名を渡したときと、枠の名前を間違えたとき。案内本文を残したまま、担当欄だけ見比べます。</p>
+<section class="surface" aria-label="案内カードの比較">
+<button id="toggle" type="button" aria-pressed="false" hidden>担当欄の枠名を誤記にする</button>
+<p id="status" role="status">静止見本：文具係／用紙はこちらへ。動作にはShadow DOM対応とJavaScriptが必要です。</p>
+<div id="host" hidden><strong id="manager" slot="manager">文具係</strong><span>用紙はこちらへ</span></div>
+<template id="card">
+ <style>
+  :host{display:block}.card{border-radius:.8rem;padding:1rem 1.2rem;background:#183e36;color:#fff;border-inline-start:.5rem solid #d2b24c}.card h2{margin:0 0 .5rem;font-size:.95rem;color:#fff0af}.card p{margin:.45rem 0}.title{font-size:1.30rem}
+ </style>
+ <article class="card"><h2>文具返却の案内</h2><p class="title">担当：<slot name="manager">担当未定</slot></p><p>案内：<slot>案内なし</slot></p></article>
+</template>
+</section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const host=$("host"),manager=$("manager"),button=$("toggle"),status=$("status");
+if(typeof host.attachShadow==="function"){
+ const shadow=host.attachShadow({mode:"open"});
+ shadow.append($("card").content.cloneNode(true));
+ const named=shadow.querySelector('slot[name="manager"]');
+ const unnamed=shadow.querySelector("slot:not([name])");
+ if(typeof named?.assignedElements==="function"&&typeof unnamed?.assignedElements==="function"){
+   const update=wrong=>{
+     manager.slot=wrong?"manger":"manager";
+     button.setAttribute("aria-pressed",String(wrong));
+     const actualManager=named.assignedElements().length?"差し込みあり":"既定表示";
+     const actualBody=unnamed.assignedElements().length?"差し込みあり":"既定表示";
+     status.textContent=`渡した名前：${manager.slot} ／ 担当欄：${actualManager} ／ 案内欄：${actualBody}`;
+   };
+   update(false);
+   host.hidden=false;
+   button.hidden=false;
+   button.addEventListener("click",()=>update(button.getAttribute("aria-pressed")!=="true"));
+ }
+}
+</script></html>

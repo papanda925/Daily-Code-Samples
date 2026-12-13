@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>架空のニュース面｜最重要と続報</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#172b3c;background:#edf3f7}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,65rem);margin:auto;padding:clamp(.55rem,3vw,1.4rem)}
+h1,h2,h3,p{margin:0}
+p{line-height:1.55}
+header{border-bottom:4px solid #28536c;padding-bottom:.65rem}
+.overline{font-weight:800;color:#375970}
+h1{font-size:clamp(1.6rem,5vw,2.7rem);line-height:1.22;margin:.24rem 0}
+.categories{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0 .38rem}
+button{min-height:44px;padding:.24rem .72rem;font:inherit;font-weight:750;border:1px solid #5f859b;border-radius:.48rem;color:#193d56;background:#fff;cursor:pointer}
+button[aria-pressed="true"]{color:#fff;background:#255371}
+button:focus-visible{outline:3px solid #982e38;outline-offset:2px}
+#summary{margin:.35rem 0 .7rem;font-weight:790;color:#193d56}
+.headlines{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;align-items:start}
+@media(min-width:48rem){.headlines{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+h2{font-size:1.15rem;margin:.3rem 0}
+.card{min-width:0;overflow-wrap:anywhere;border:1px solid #7598ad;background:#fff;padding:.65rem;border-radius:.65rem}
+.card h3{margin:.28rem 0;font-size:1.1rem}
+.card time{font-size:.86rem;color:#395e75;margin-inline-start:.4rem}
+.tag{font-weight:800;display:inline-block;border-radius:.35rem;background:#e0edf3;color:#274e65;padding:.09rem .36rem;font-size:.86rem}
+.hero{background:linear-gradient(138deg,#15334b,#285b76);border:0;color:#fff;padding:clamp(.75rem,3vw,1.5rem)}
+.hero h3{font-size:clamp(1.3rem,4vw,2rem);line-height:1.28}
+.hero time{color:#e0edf3}
+.hero .tag{background:#fff0c1;color:#483517}
+#follow,#lower{display:grid;gap:.4rem}
+#lower{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-bottom:.45rem}
+.note{color:#38596e;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="overline">架空のニュース面 ／ 2027年2月15日の見本</p>
+    <h1>最重要の記事と、次に読む続報</h1>
+    <p>分類を選び、最重要の見出しと、話がどう変わったかを表す続報を読みます。実際の報道ではありません。</p>
+  </header>
+  <div class="categories" role="group" aria-label="記事の分類">
+    <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+    <button type="button" data-cat="tech" aria-pressed="false">技術</button>
+    <button type="button" data-cat="work" aria-pressed="false">仕事</button>
+  </div>
+  <p id="summary" role="status"></p>
+  <div class="headlines">
+    <section aria-labelledby="lead-heading"><h2 id="lead-heading">最初に読む</h2><div id="lead"></div></section>
+    <section aria-labelledby="follow-heading"><h2 id="follow-heading">この話題の続報・掲載順</h2><div id="follow"></div></section>
+  </div>
+  <section aria-labelledby="lower-heading"><h2 id="lower-heading">そのほかの記事</h2><div id="lower"></div></section>
+  <noscript><p>この作例は、分類に合うカードをJavaScriptで表示します。記事や画像を外から読み込むことはありません。</p></noscript>
+  <p class="note">見出し・日時・組織や説明は、配置を確かめるための架空のものです。</p>
+</main>
+<script>
+const stories = [
+  {cat:"tech", group:"lab", kind:"lead", rank:1, at:"09:00", title:"架空の試作室、画面展示の案内を出す", text:"展示の概要をまとめました。予定の変更は、この下の続報で確認できます。"},
+  {cat:"tech", group:"lab", kind:"update", at:"10:40", title:"案内図に音のない体験コーナーを追加", text:"資料を読む場所を入口横に明記しました。開始時刻は変わりません。"},
+  {cat:"tech", group:"lab", kind:"update", at:"12:05", title:"体験コーナーの案内を東側へ変更", text:"案内図で示す場所を入口横から東側へ変更しました。"},
+  {cat:"tech", group:"manual", kind:"note", at:"09:30", title:"架空の教材棚に短い操作例を追加", text:"いつでも読める小さな練習をまとめました。"},
+  {cat:"work", group:"room", kind:"lead", rank:2, at:"08:40", title:"架空の作業室が共同机の使い方を公開", text:"共同机で資料を読むときに守ることをまとめました。"},
+  {cat:"work", group:"room", kind:"update", at:"11:35", title:"共同机の予備席の位置を案内図に追記", text:"本日の見本では、入口側の位置に予備席の印を置きました。"},
+  {cat:"work", group:"labels", kind:"note", at:"11:00", title:"文書棚の番号札をそろえる練習例", text:"同じ用途の資料を探すため、架空の番号札を並べてみます。"}
+];
+const cats = {all:"すべて", tech:"技術", work:"仕事"};
+const chooser = [...document.querySelectorAll("button[data-cat]")];
+const leadArea = document.querySelector("#lead");
+const followArea = document.querySelector("#follow");
+const lowerArea = document.querySelector("#lower");
+const summary = document.querySelector("#summary");
+
+function makeCard(item, label, tone) {
+  const article = document.createElement("article");
+  article.className = "card " + tone;
+  const mark = document.createElement("p");
+  mark.className = "tag";
+  mark.textContent = label + "・" + cats[item.cat];
+  const time = document.createElement("time");
+  time.dateTime = "2027-02-15T" + item.at;
+  time.textContent = item.at + "（架空日時）";
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+  const brief = document.createElement("p");
+  brief.textContent = item.text;
+  article.append(mark, time, title, brief);
+  return article;
+}
+
+function render(category) {
+  if (!Object.hasOwn(cats, category)) return;
+  const visible = stories.filter(item => category === "all" || item.cat === category);
+  // 代表記事は新着順ではなく、あらかじめ決めた編集順位で選ぶ。
+  const lead = visible.filter(item => item.kind === "lead").sort((a, b) => a.rank - b.rank)[0];
+  const updates = lead ? visible.filter(item => item.kind === "update" && item.group === lead.group)
+    .sort((a, b) => a.at.localeCompare(b.at)) : [];
+  const lower = visible.filter(item => item !== lead && !updates.includes(item));
+
+  leadArea.replaceChildren(...(lead ? [makeCard(lead, "最重要", "hero")] : []));
+  followArea.replaceChildren(...updates.map((item, i) => makeCard(item, "続報 " + (i + 1), "follow-story")));
+  lowerArea.replaceChildren(...lower.map(item => makeCard(item, item.kind === "update" ? "別テーマの続報" : item.kind === "lead" ? "別分野の主記事" : "お知らせ", "brief")));
+  summary.textContent = cats[category] + "：" + visible.length + "件" +
+    (lead ? "。最重要は「" + lead.title + "」、関連する続報は" + updates.length + "件。" : "。最重要の見出しはありません。");
+  for (const button of chooser) button.setAttribute("aria-pressed", String(button.dataset.cat === category));
+}
+
+for (const button of chooser) button.addEventListener("click", () => render(button.dataset.cat));
+render("all");
+</script>
+</body>
+</html>

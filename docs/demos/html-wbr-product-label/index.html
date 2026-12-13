@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>長い品番の折り返しを比べる｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff1f8;color:#292c58;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.45rem,5vw,2.45rem);line-height:1.2}.tag{background:#dedffa;padding:.3rem .65rem;border-radius:1rem;font-weight:bold}.lab{background:white;border-radius:1rem;padding:clamp(.75rem,4vw,1.4rem);box-shadow:0 .5rem 2rem #2d305318}.controls{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}button{font:inherit;min-height:48px;padding:.55rem .8rem;border-radius:.7rem;border:2px solid #403d86;background:white;color:#383375}button[aria-pressed=true]{background:#403d86;color:white}button:focus-visible,.id:focus-visible{outline:3px solid #a1421f;outline-offset:3px}.labels{--measure:14ch;display:grid;gap:.75rem}.label{background:#f5f5ff;border:1px solid #a8add0;border-radius:.75rem;padding:.65rem}.label h2{margin:0 0 .3rem;font-size:1rem}.id{margin:0;inline-size:var(--measure);max-inline-size:100%;padding-block:.45rem;min-block-size:2.6rem;background:white;border:1px dashed #62659f;font:1rem/1.55 ui-monospace,monospace;overflow-x:auto;white-space:normal;word-break:normal;overflow-wrap:normal}.id code{font:inherit}.full{overflow-wrap:anywhere}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>長い品番はどこで折り返す？</h1><p>同じ架空品番を二枚の札に置き、一方だけに「ここで折り返してよい」という目印を付けます。</p>
+<section class="lab" aria-label="品番の折り返し比較">
+<div class="controls"><button id="mode" type="button" aria-pressed="false" hidden>広い札の幅を試す</button><span id="width">狭い幅：指定値14ch。端末に合わせて縮む場合があります。</span></div>
+<div class="labels" id="labels">
+ <article class="label"><h2 id="no-title">候補なし：収まらなければ横に読む</h2><p class="id" tabindex="0" aria-labelledby="no-title"><code id="plain">PANDA021STORE018BINDR045STOCK072</code></p></article>
+ <article class="label"><h2 id="yes-title">候補あり：区切りで折り返せる</h2><p class="id" tabindex="0" aria-labelledby="yes-title"><code id="marked">PANDA021<wbr>STORE018<wbr>BINDR045<wbr>STOCK072</code></p></article>
+</div><p><strong>元の品番：</strong><code class="full" id="source">PANDA021STORE018BINDR045STOCK072</code></p>
+<p id="status" role="status">品番の照合はJavaScriptで行います。札の線や改行は品番の一部ではありません。</p>
+</section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const button=$("mode"), widths=["14ch","34ch"];
+const a=$("plain").textContent,b=$("marked").textContent,c=$("source").textContent;
+$("status").textContent=a===b&&a===c
+ ? "両方の文字列は一致しています。見た目の行数は品番の一部ではありません。"
+ : "品番が一致しません。表示内容を確認してください。";
+function setWidth(wide){
+ button.setAttribute("aria-pressed",String(wide));
+ const n=widths[Number(wide)];
+ $("labels").style.setProperty("--measure",n);
+ $("width").textContent=(wide?"広い":"狭い")+"幅：指定値"+n+"。端末に合わせて縮む場合があります。";
+}
+button.hidden=false;
+button.addEventListener("click",()=>setWidth(button.getAttribute("aria-pressed")!=="true"));
+</script></html>

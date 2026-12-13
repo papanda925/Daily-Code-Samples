@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月表から一日の予定を見る</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#182b40;background:#edf4fb}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,66rem);margin:auto;padding:clamp(.4rem,2vw,1.5rem)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.45rem,4.5vw,2.45rem);line-height:1.22;margin:.28rem 0}
+p,li{line-height:1.5}
+header{margin-bottom:.8rem}
+.overline{color:#2b536c;font-weight:800;letter-spacing:.06em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;align-items:start}
+@media(min-width:48rem){.layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.panel{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid #7e9ab3;border-radius:.9rem;padding:clamp(.22rem,2vw,1rem)}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:.3rem;flex-wrap:wrap;margin:.2rem 0 .58rem}
+h2{font-size:clamp(1.02rem,3.2vw,1.5rem)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid #7e9ab3;border-radius:.4rem;background:#f4f8fd}
+.monthbar button{background:#e5f1fb;font-weight:750;padding:.25rem .42rem}
+button:focus-visible{outline:2px solid #a33033;outline-offset:2px}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(.12rem,.6vw,.45rem)}
+.week{text-align:center;font-weight:760;margin-bottom:.2rem}
+.days button{font-weight:780;min-width:0;padding:.08rem .02rem;display:grid;place-content:center;gap:.04rem;line-height:1.2;font-size:.94rem;text-align:center}
+.day-count{font-size:clamp(.63rem,1.8vw,.78rem);font-weight:650}
+.days button[aria-pressed="true"]{background:#215677;color:#fff;border:2px solid #0a3556}
+.days button[aria-pressed="true"] .day-count::after{content:" ✓"}
+.key{font-size:.85rem;color:#34546b;margin:.48rem 0}
+.badge{display:inline-block;border-radius:1rem;background:#d6eeef;color:#163e42;padding:.18rem .55rem;font-weight:760;margin:.4rem 0}
+#events{margin:.3rem 0;padding-left:1.35rem}
+#events li{margin:.28rem 0}
+#notice{font-size:.9rem;color:#34546b;margin:.4rem 0;min-height:1.45em}
+.note{margin-top:.55rem;font-size:.85rem;color:#34546b}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="overline">架空の月間予定表 ／ レイアウト教材</p>
+    <h1>月表から一日の予定を見る</h1>
+    <p>日付を押して件数と内容を確かめます。予約や実際の予定の読み込み・共有は行いません。</p>
+  </header>
+  <div class="layout">
+    <section class="panel" aria-labelledby="month-title">
+      <div class="monthbar">
+        <button type="button" id="back" aria-label="前の月">前月</button>
+        <h2 id="month-title">2027年1月</h2>
+        <button type="button" id="next" aria-label="次の月">翌月</button>
+      </div>
+      <div class="week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+      <div class="days" id="days" role="group" aria-label="日付を選ぶ"></div>
+      <p class="key">件数は日付の下に表示。「—」は予定なし、✓は選択中です。</p>
+      <noscript><p>月表と予定の切り替えにはJavaScriptが必要です。</p></noscript>
+    </section>
+    <section class="panel" aria-labelledby="day-title">
+      <h2 id="day-title">2027年1月6日</h2>
+      <p class="badge" id="count">3件</p>
+      <ul id="events"><li>9:30 連絡係の確認</li><li>13:00 教材の見直し</li><li>16:15 引き継ぎ</li></ul>
+      <p role="status" id="notice">1月6日の架空予定を表示。</p>
+    </section>
+  </div>
+  <p class="note">予定はすべて架空です。記録の保存や第三者への送信は行いません。</p>
+</main>
+<script>
+const samples = new Map([
+  ["2026-12-31", ["年末の資料整理"]],
+  ["2027-01-06", ["9:30 連絡係の確認", "13:00 教材の見直し", "16:15 引き継ぎ"]],
+  ["2027-01-17", ["14:00 読書会の打ち合わせ"]],
+  ["2027-02-01", ["10:00 月初の確認", "15:30 資料の差し替え"]]
+]);
+const monthTitle = document.querySelector("#month-title");
+const days = document.querySelector("#days");
+const dayTitle = document.querySelector("#day-title");
+const events = document.querySelector("#events");
+const count = document.querySelector("#count");
+const notice = document.querySelector("#notice");
+const back = document.querySelector("#back");
+const next = document.querySelector("#next");
+let month = new Date(Date.UTC(2027, 0, 1));
+let day = 6;
+
+const pad = value => String(value).padStart(2, "0");
+function keyFor(number) {
+  return month.getUTCFullYear() + "-" + pad(month.getUTCMonth() + 1) + "-" + pad(number);
+}
+function labelFor(number) {
+  return month.getUTCFullYear() + "年" + (month.getUTCMonth() + 1) + "月" + number + "日";
+}
+
+function showDay(announce = true) {
+  const entries = samples.get(keyFor(day)) || [];
+  dayTitle.textContent = labelFor(day);
+  count.textContent = entries.length ? entries.length + "件" : "0件・予定なし";
+  const items = entries.length ? entries : ["この日の予定はありません。"];
+  events.replaceChildren(...items.map(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    return li;
+  }));
+  for (const button of days.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.day) === day));
+  }
+  if (announce) notice.textContent = labelFor(day) + "、" + count.textContent + "を表示。";
+}
+
+function renderMonth() {
+  const y = month.getUTCFullYear();
+  const m = month.getUTCMonth();
+  // UTCにそろえ、UTCの曜日と月末の日を読む。時刻の比較は行わない。
+  const first = month.getUTCDay();
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  monthTitle.textContent = y + "年" + (m + 1) + "月";
+  days.replaceChildren();
+  for (let skipped = 0; skipped < first; skipped++) {
+    const blank = document.createElement("span");
+    blank.setAttribute("aria-hidden", "true");
+    days.append(blank);
+  }
+  for (let n = 1; n <= last; n++) {
+    const btn = document.createElement("button");
+    const summary = document.createElement("span");
+    btn.type = "button";
+    btn.dataset.day = String(n);
+    btn.textContent = String(n);
+    const size = (samples.get(keyFor(n)) || []).length;
+    summary.className = "day-count";
+    summary.textContent = size ? size + "件" : "—";
+    summary.setAttribute("aria-hidden", "true");
+    btn.setAttribute("aria-label", labelFor(n) + "、" + (size ? size + "件" : "予定なし"));
+    btn.append(summary);
+    btn.addEventListener("click", () => {
+      day = n;
+      showDay();
+    });
+    days.append(btn);
+  }
+}
+
+function moveMonth(offset) {
+  // 月移動の基準を1日にすると、元の月の31日が短い月にはみ出さない。
+  month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + offset, 1));
+  day = 1;
+  renderMonth();
+  showDay();
+}
+
+back.addEventListener("click", () => moveMonth(-1));
+next.addEventListener("click", () => moveMonth(1));
+renderMonth();
+showDay(false);
+</script>
+</body>
+</html>

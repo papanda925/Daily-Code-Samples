@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; form-action 'none'; base-uri 'none'">
+<title>CanvasのPNGとJPEGを比べる</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;color:#173347;font:1.04rem/1.55 system-ui,sans-serif}main{max-width:49rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.6rem,6vw,2.45rem);line-height:1.2}.badge{background:#d2e9ed;color:#173b43;padding:.25rem .7rem;border-radius:1rem;font-weight:bold}.panel{background:white;border-radius:1rem;padding:clamp(.75rem,3vw,1.5rem)}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.card{border:1px solid #b9cdd8;border-radius:.8rem;padding:.55rem;overflow-wrap:anywhere}.card h2{font-size:1rem;margin:.1rem 0 .5rem}.checker{background:repeating-conic-gradient(#dce9e9 0% 25%,#a9c6c9 0% 50%) 0 0/1.25rem 1.25rem;aspect-ratio:3/2;border-radius:.4rem;overflow:hidden;display:grid;place-content:center;text-align:center}.checker img{width:100%;height:auto;display:block}.checker:has(img:not([hidden])){display:block}button,a.save{display:inline-grid;align-items:center;min-height:48px;font:inherit;padding:.45rem .55rem;border-radius:.55rem;border:2px solid #0c4659;background:#0c4659;color:white}button:disabled{background:#5f7480}button:focus-visible,a:focus-visible{outline:3px solid #a44016;outline-offset:2px}[hidden]{display:none!important}.code{font-family:ui-monospace,monospace}
+</style>
+<main><p><span class="badge">Daily Code · Canvas</span></p><h1>PNGとJPEG、透け方を比べる</h1><p>同じ「受付」の図を2通りで画像にします。周囲の格子が透けるかと、この端末で作ったファイルの大きさを比べます。</p>
+<section class="panel" aria-label="画像比較">
+<button type="button" id="compare" disabled>2形式に変換して比べる</button>
+<p id="status" role="status">変換前です。JavaScriptとCanvasが必要です。</p>
+<div class="results">
+ <article class="card"><h2>PNG：背景を塗らない</h2><div class="checker"><span id="png-empty">画像なし</span><img id="png-img" width="240" height="160" alt="" hidden></div><p id="png-info" class="code">未変換</p><a class="save" id="png-save" hidden>PNGを保存</a></article>
+ <article class="card"><h2>JPEG：白を塗る</h2><div class="checker"><span id="jpeg-empty">画像なし</span><img id="jpeg-img" width="240" height="160" alt="" hidden></div><p id="jpeg-info" class="code">未変換</p><a class="save" id="jpeg-save" hidden>JPEGを保存</a></article>
+</div>
+<p>格子は比較画面の背景です。画像には描き込んでいません。保存は各リンクを押したときだけ始まります。</p>
+</section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const compare=$("compare"),status=$("status");
+const jobs=[["png","image/png",false],["jpeg","image/jpeg",true]];
+const urls=new Map();
+function reset(key){
+ if(urls.has(key)){URL.revokeObjectURL(urls.get(key));urls.delete(key);}
+ const img=$(key+"-img"),save=$(key+"-save");
+ img.removeAttribute("src");img.hidden=true;
+ save.removeAttribute("href");save.hidden=true;
+ $(key+"-empty").hidden=false;
+ $(key+"-info").textContent="変換中";
+}
+function makeCanvas(white){
+ const canvas=document.createElement("canvas");
+ canvas.width=240;canvas.height=160;
+ const ctx=canvas.getContext("2d");
+ if(!ctx)throw Error("2D描画を開始できません。");
+ if(white){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,240,160);}
+ ctx.fillStyle="#234762";
+ ctx.fillRect(36,43,168,74);
+ ctx.fillStyle="#f6c861";
+ ctx.fillRect(36,43,18,74);
+ ctx.fillStyle="#ffffff";ctx.font="bold 30px sans-serif";ctx.textAlign="center";
+ ctx.fillText("受付",127,92);
+ return canvas;
+}
+function encode(canvas,type){
+ return new Promise((resolve,reject)=>{
+   const done=blob=>blob?resolve(blob):reject(Error("画像を作成できませんでした。"));
+   if(type==="image/jpeg")canvas.toBlob(done,type,0.85);
+   else canvas.toBlob(done,type);
+ });
+}
+async function show(key,type,white){
+ reset(key);
+ try{
+   const blob=await encode(makeCanvas(white),type);
+   if(!["image/png","image/jpeg"].includes(blob.type))throw Error("画像形式を確認できませんでした。");
+   const url=URL.createObjectURL(blob);
+   urls.set(key,url);
+   const img=$(key+"-img"), save=$(key+"-save");
+   const ext=blob.type==="image/png"?"png":"jpg";
+   img.src=url;
+   img.alt=white?"白い背景に受付の札":"透明な周囲を持つ受付の札";
+   img.hidden=false;$(key+"-empty").hidden=true;
+   save.href=url;save.download="reception-sign-"+key+"."+ext;
+   save.textContent=ext==="png"?"PNGを保存":"JPEGを保存";save.hidden=false;
+   $(key+"-info").textContent=blob.type+" / "+blob.size+" B"+(blob.type===type?"":"（指定形式と異なります）");
+   return blob.type===type?"ok":"fallback";
+ }catch(error){
+   $(key+"-info").textContent=error.name==="SecurityError"?"安全上の制限で書き出せませんでした。":error.message;
+   return "error";
+ }
+}
+compare.addEventListener("click",async()=>{
+ if(compare.disabled)return;
+ compare.disabled=true;status.textContent="2形式に変換しています。";
+ try{
+   const results=await Promise.all(jobs.map(args=>show(...args)));
+   status.textContent=results.every(r=>r==="ok")?"2形式の結果を表示しました。保存は任意です。":"一部は変換できないか、指定と異なる形式です。各欄を確認してください。";
+ }finally{compare.disabled=false;}
+});
+if(typeof document.createElement("canvas").toBlob==="function"&&typeof URL.createObjectURL==="function"){
+ compare.disabled=false;status.textContent="変換前です。ボタンを押すと比較できます。";
+}
+addEventListener("pagehide",event=>{
+ if(!event.persisted){for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();}
+});
+</script></html>

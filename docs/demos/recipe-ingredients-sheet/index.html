@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>レシピ風の材料カードと手順</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#fbf2e6;color:#33261c}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,64rem);margin:auto;padding:clamp(.7rem,3vw,1.5rem)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.48rem,4.8vw,2.55rem);line-height:1.25;margin:.2rem 0}
+h2{font-size:1.35rem}
+p,li{line-height:1.55}
+.overline{color:#634133;font-weight:800}
+header{margin-bottom:.75rem}
+.recipe{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;align-items:start}
+@media(min-width:48rem){.recipe{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.panel{border:1px solid #a68871;border-radius:.9rem;background:#fffdf9;padding:.7rem;min-width:0}
+.sizes{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0}
+button{min-height:44px;max-width:100%;padding:.25rem .6rem;border:1px solid #9b6a4b;border-radius:.5rem;background:#fff4e4;color:#422b1c;font:inherit;font-weight:750;cursor:pointer}
+button[aria-pressed="true"]{background:#6b412a;color:#fff4e4;border-color:#6b412a}
+button:focus-visible{outline:3px solid #285c4f;outline-offset:2px}
+.ingredients-list{list-style:none;margin:.5rem 0 0;padding:0}
+.ingredients-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .65rem;padding:.36rem 0;border-top:1px solid #ddc8b6}
+.steps{display:grid;gap:.5rem;margin:.5rem 0 0;padding:0;list-style:none}
+.steps li{background:#fff6e7;border-radius:.55rem;padding:.5rem .6rem}
+.steps h3{font-size:1rem}
+.steps button{margin-top:.3rem}
+.note,#step-status{font-size:.9rem;color:#644d3d;margin:.4rem 0}
+.mobile-controls{display:none}
+@media(max-width:47.999rem){
+ [data-sheet-ready="true"] #ingredients{display:none}
+ [data-sheet-ready="true"] main{padding-bottom:calc(5.2rem + env(safe-area-inset-bottom,0px))}
+ [data-sheet-ready="true"] .mobile-controls{display:block;position:fixed;z-index:1;bottom:0;left:0;right:0;background:#fff7eb;padding:.55rem .7rem;padding-bottom:calc(.55rem + env(safe-area-inset-bottom,0px));border-top:1px solid #b68d6d}
+ .mobile-controls button{min-height:48px;background:#623d29;color:#fff;width:100%}
+}
+dialog{position:fixed;inset:auto 0 0;box-sizing:border-box;width:min(100%,35rem);max-width:100%;max-height:72vh;max-height:72dvh;margin:0 auto;padding:.9rem;padding-bottom:calc(.9rem + env(safe-area-inset-bottom,0px));border:1px solid #a68871;border-radius:1rem 1rem 0 0;background:#fffdf8;color:inherit;overflow:auto}
+dialog::backdrop{background:#30241c8c}
+.dialog-head{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.3rem}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:rise .15s ease-out}
+ @keyframes rise{from{transform:translateY(.75rem)}to{transform:translateY(0)}}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="overline">架空のレシピカード ／ 画面設計教材</p>
+    <h1>手順を離れず、材料だけ開く</h1>
+    <p>架空の「北灯の盛り合わせ」で、人数を変えると材料の量だけが変わることを見ます。調理指示や加熱の目安には使えません。</p>
+  </header>
+  <div class="recipe">
+    <section class="panel" id="ingredients" aria-labelledby="ingredients-title">
+      <h2 id="ingredients-title">材料</h2>
+      <p id="serving" role="status">2人分</p>
+      <div class="sizes" role="group" aria-label="人数"><button type="button" data-size="2" aria-pressed="true">2人分</button><button type="button" data-size="4" aria-pressed="false">4人分</button></div>
+      <ul class="ingredients-list"><li>星粒ミックス <strong data-amount="80" data-unit="g">80 g</strong></li><li>月色ソース <strong data-amount="20" data-unit="mL">20 mL</strong></li><li>葉形チップ <strong data-amount="4" data-unit="枚">4 枚</strong></li></ul>
+    </section>
+    <section class="panel" aria-labelledby="steps-title">
+      <h2 id="steps-title">手順（表示用の例）</h2>
+      <p id="step-status" role="status">見ている工程：1</p>
+      <ol class="steps">
+        <li><h3>1. 見本の皿を用意</h3><p>表示上の目安：2分</p><button type="button" data-step="1" aria-pressed="true">工程1を読む</button></li>
+        <li><h3>2. 架空の材料を並べる</h3><p>表示上の目安：4分</p><button type="button" data-step="2" aria-pressed="false">工程2を読む</button></li>
+        <li><h3>3. 配置を確認</h3><p>表示上の目安：1分</p><button type="button" data-step="3" aria-pressed="false">工程3を読む</button></li>
+      </ol>
+      <p class="note">人数を変えても、工程の番号とこの教材の時間表示は変わりません。</p>
+    </section>
+  </div>
+  <noscript><p>JavaScriptがなければ初期の材料と手順を読めます。人数や工程の切替は動きません。</p></noscript>
+</main>
+<div class="mobile-controls"><button id="open-materials" type="button" aria-haspopup="dialog" aria-controls="materials-sheet">材料を開く（2人分）</button></div>
+<dialog id="materials-sheet" aria-labelledby="sheet-title">
+  <div class="dialog-head"><h2 id="sheet-title">材料</h2><button type="button" id="close-materials" autofocus>材料を閉じる</button></div>
+  <p id="sheet-serving" role="status">2人分</p>
+  <div class="sizes" role="group" aria-label="人数"><button type="button" data-size="2" aria-pressed="true">2人分</button><button type="button" data-size="4" aria-pressed="false">4人分</button></div>
+  <ul class="ingredients-list"><li>星粒ミックス <strong data-amount="80" data-unit="g">80 g</strong></li><li>月色ソース <strong data-amount="20" data-unit="mL">20 mL</strong></li><li>葉形チップ <strong data-amount="4" data-unit="枚">4 枚</strong></li></ul>
+</dialog>
+<script>
+const sheet = document.querySelector("#materials-sheet");
+const openSheet = document.querySelector("#open-materials");
+const closeSheet = document.querySelector("#close-materials");
+const amounts = [...document.querySelectorAll("[data-amount]")];
+const portions = [...document.querySelectorAll("[data-size]")];
+const steps = [...document.querySelectorAll("[data-step]")];
+const stepStatus = document.querySelector("#step-status");
+const serving = document.querySelector("#serving");
+const sheetServing = document.querySelector("#sheet-serving");
+const wide = window.matchMedia("(min-width: 48rem)");
+let people = 2;
+let activeStep = "1";
+
+function setPeople(number) {
+  if (number !== 2 && number !== 4) return;
+  people = number;
+  for (const item of amounts) {
+    // 2人分の数値を基準にする。手順の時間はこの選択の対象外。
+    item.textContent = (Number(item.dataset.amount) * people / 2) + " " + item.dataset.unit;
+  }
+  for (const button of portions) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.size) === people));
+  }
+  serving.textContent = people + "人分";
+  sheetServing.textContent = people + "人分";
+  openSheet.textContent = "材料を開く（" + people + "人分）";
+}
+
+function setStep(number) {
+  if (!steps.some(button => button.dataset.step === number)) return;
+  activeStep = number;
+  for (const button of steps) {
+    button.setAttribute("aria-pressed", String(button.dataset.step === activeStep));
+  }
+  stepStatus.textContent = "見ている工程：" + activeStep;
+}
+
+for (const button of portions) {
+  button.addEventListener("click", () => setPeople(Number(button.dataset.size)));
+}
+for (const button of steps) {
+  button.addEventListener("click", () => setStep(button.dataset.step));
+}
+if (typeof sheet.showModal === "function") {
+  document.documentElement.dataset.sheetReady = "true";
+  openSheet.addEventListener("click", () => {
+    if (!sheet.open) sheet.showModal();
+  });
+  closeSheet.addEventListener("click", () => sheet.close());
+  // Escはネイティブ動作に任せ、閉じた後に呼出ボタンへ戻る。
+  sheet.addEventListener("close", () => {
+    if (wide.matches) {
+      document.querySelector("#ingredients [data-size][aria-pressed='true']").focus();
+    } else {
+      openSheet.focus();
+    }
+  });
+  wide.addEventListener("change", event => {
+    if (event.matches && sheet.open) sheet.close();
+  });
+}
+setPeople(2);
+setStep("1");
+</script>
+</body>
+</html>

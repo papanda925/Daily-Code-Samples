@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会議の準備、あと何が残ってる？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4fb;color:#182b45;font:1rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.9rem,4vw,2rem)}
+.eyebrow{margin:0;color:#28568f;font-size:.82rem;font-weight:750;letter-spacing:.08em}h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.23;margin:.35rem 0 .55rem;text-wrap:balance}header p:last-child{color:#38516f;margin:.45rem 0 .9rem}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-items:start}.panel{padding:clamp(.85rem,3vw,1.2rem);background:#fff;border:1px solid #bfd0e3;border-radius:1rem}
+h2{margin:0 0 .65rem;font-size:1.08rem}.row{display:flex;align-items:center;gap:.58rem;min-height:48px;padding:.45rem .55rem;border:1px solid #c7d8ee;border-radius:.6rem;background:#f2f7fe;margin:.45rem 0}
+.row input{width:1.22rem;height:1.22rem;flex:none;accent-color:#24548e}.row:has(input:checked){background:#e5f3e9;border-color:#9bbfa6}.row span:first-of-type{font-weight:650}.badge{margin-inline-start:auto;font-size:.78rem;color:#1d5733}.badge[hidden]{display:none}.row:focus-within{outline:3px solid #995007;outline-offset:2px}
+.result{border-top:4px solid #28588e}#count{margin:0;font-size:1.45rem;font-weight:800}#empty{padding:.4rem .6rem;background:#e8f5ec;color:#1c5633;border-radius:.55rem}#remaining{margin:.5rem 0;padding-inline-start:1.7rem}#remaining li{margin:.25rem 0}.note{font-size:.88rem;color:#3c5270;margin:.65rem 0 0}
+@media(max-width:610px){.panels{grid-template-columns:1fr}}
+</style>
+<main><header><p class="eyebrow">DAILY CODE ・ 一覧の絞り込み</p><h1>会議の準備、あと何が残ってる？</h1><p>終わった作業にチェック。元の一覧は残したまま、未完了だけを取り出します。</p></header>
+<div class="panels">
+<section class="panel" aria-labelledby="all-title"><h2 id="all-title">元の一覧</h2><div id="checklist"></div><p class="note">「資料を印刷する」を押してから、チェックを外してみましょう。</p></section>
+<section class="panel result" aria-labelledby="rest-title"><h2 id="rest-title">未完了の一覧</h2><p id="count" role="status"></p><ul id="remaining"></ul><p id="empty" hidden>すべて完了。残っている作業はありません。</p></section>
+</div>
+<p class="note">架空の会議準備です。チェックは保存されません。</p></main>
+<script>
+'use strict';
+const tasks = [
+  { id: 'print', label: '資料を印刷する', done: false },
+  { id: 'room', label: '会場を確認する', done: false },
+  { id: 'handouts', label: '配布物をそろえる', done: false },
+];
+const checklist = document.querySelector('#checklist');
+const remaining = document.querySelector('#remaining');
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+function render() {
+  const pending = tasks.filter(task => !task.done);
+  remaining.replaceChildren();
+  for (const task of pending) {
+    const item = document.createElement('li');
+    item.textContent = task.label;
+    remaining.append(item);
+  }
+  count.textContent = '残り ' + pending.length + ' 件';
+  remaining.hidden = pending.length === 0;
+  empty.hidden = pending.length !== 0;
+}
+for (const task of tasks) {
+  const row = document.createElement('label');
+  row.className = 'row';
+  const check = document.createElement('input');
+  check.type = 'checkbox';
+  check.id = task.id;
+  check.autocomplete = 'off';
+  check.checked = task.done;
+  const name = document.createElement('span');
+  name.textContent = task.label;
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = '完了';
+  badge.setAttribute('aria-hidden', 'true');
+  badge.hidden = !task.done;
+  check.addEventListener('change', () => {
+    task.done = check.checked;
+    badge.hidden = !task.done;
+    render();
+  });
+  row.append(check, name, badge);
+  checklist.append(row);
+}
+render();
+</script>
+</html>

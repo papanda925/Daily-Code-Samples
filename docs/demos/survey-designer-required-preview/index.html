@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>設問の作業台｜必須のプレビュー</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef2f8;color:#20334d;font:1rem/1.65 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:clamp(.8rem,4vw,1.8rem)}header{background:#263f63;color:#fff;border-radius:1rem;padding:1.2rem}h1{font-size:clamp(1.55rem,6vw,2.35rem);line-height:1.2;margin:.3em 0}p{margin:.35em 0}.kicker{font-size:.85rem;letter-spacing:.08em}.switches{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.workspace{display:grid;gap:.8rem;margin-top:1rem}section{background:#fff;border:1px solid #a5b8ce;border-radius:.9rem;padding:1rem;min-width:0}h2{font-size:1.2rem;line-height:1.25;margin:0 0 .6rem}.caption{font-size:.85rem;text-transform:none;font-weight:700;color:#2c527a}button,select{min-height:48px;min-width:48px;border:1px solid #335884;border-radius:.55rem;padding:.4rem .65rem;background:#fff;color:#1c365a;font:inherit;font-weight:650}button[aria-pressed=true],#check{background:#2b5284;color:#fff}button:focus-visible,input:focus-visible,select:focus-visible,h2:focus-visible{outline:3px solid #a0481b;outline-offset:3px}.toggle{display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.4rem .6rem;background:#e6effb;border-radius:.55rem;cursor:pointer}.toggle input{width:1.3rem;height:1.3rem}.badge{display:inline-block;border:1px solid #4d668a;border-radius:.4rem;padding:0 .4rem;margin-inline-start:.35rem;font-weight:700}select{display:block;width:100%;margin:.4rem 0 .8rem}select[aria-invalid=true]{border:2px solid #963917}.status{margin:.75rem 0;border-inline-start:.25rem solid #496e9c;padding-inline-start:.6rem}.note{font-size:.9rem}@media(min-width:48rem){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+</style><main><header><p class="kicker">アンケート作成画面の見本｜通信なし</p><h1>設問の作業台</h1><p>作成側で「必須」を変え、回答する人からどう見えるか確かめます。</p></header><div id="switches" class="switches" role="group" aria-label="表示する欄"><button id="show-editor" type="button" aria-controls="editor" aria-pressed="true">設問の編集</button><button id="show-preview" type="button" aria-controls="preview" aria-pressed="false">回答者用プレビュー</button></div><div class="workspace"><section id="editor" aria-labelledby="editor-heading"><p class="caption">作成する人の欄</p><h2 id="editor-heading" tabindex="-1">設問の編集</h2><p>設問：希望の時間帯</p><label class="toggle"><input id="required" type="checkbox">この設問を必須にする</label><p>今回の設定は <strong id="mode">任意</strong> です。</p></section><section id="preview" aria-labelledby="preview-heading"><p class="caption">回答する人から見える欄</p><h2 id="preview-heading" tabindex="-1">回答者用プレビュー</h2><label for="answer">希望の時間帯 <span id="label-state" class="badge">任意</span></label><select id="answer" aria-describedby="result"><option value="">選択していません</option><option value="am">午前</option><option value="pm">午後</option></select><button id="check" type="button">入力を試す（送信しない）</button><p id="result" class="status" role="status">まだ入力を確認していません。</p></section></div><p class="note">架空の画面です。設定・回答は保存されず、ページを読み直すと初期化されます。</p><noscript>編集とプレビューの操作にはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
+const wide=matchMedia("(min-width: 48rem)");
+let view="editor";
+const field=$("answer");
+function layout(){
+ $("switches").hidden=wide.matches;
+ for(const id of ["editor","preview"]){
+  $(id).hidden=!wide.matches&&view!==id;
+  $("show-"+id).setAttribute("aria-pressed",String(view===id));
+ }
+}
+for(const id of ["editor","preview"])$("show-"+id).addEventListener("click",()=>{view=id;layout();});
+wide.addEventListener("change",()=>{
+ const prior=document.activeElement;
+ layout();
+ if(wide.matches&&$("switches").contains(prior))$(view+"-heading").focus();
+ else if(!wide.matches&&(view==="editor"?$("preview").contains(prior):$("editor").contains(prior)))$("show-"+view).focus();
+});
+function clearResult(){
+ field.removeAttribute("aria-invalid");$("result").textContent="まだ入力を確認していません。";
+}
+function apply(){
+ const required=$("required").checked;
+ field.required=required;
+ $("mode").textContent=required?"必須":"任意";
+ $("label-state").textContent=required?"必須":"任意";
+ clearResult();
+}
+$("required").addEventListener("change",apply);
+field.addEventListener("change",clearResult);
+$("check").addEventListener("click",()=>{
+ if(field.checkValidity()){
+  field.removeAttribute("aria-invalid");
+  $("result").textContent=field.value?"選択した内容で入力条件を満たしています。送信はしません。":"任意のため、空欄でも入力条件を満たしています。送信はしません。";
+ }else{
+  field.setAttribute("aria-invalid","true");
+  $("result").textContent="希望の時間帯を選んでください。送信はしません。";
+  field.focus();
+ }
+});
+layout();apply();</script></html>

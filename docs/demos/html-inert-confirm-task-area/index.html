@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>確認中だけ操作を休止する｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#173b38;font:1.05rem/1.6 system-ui,sans-serif}main{padding:clamp(.75rem,4vw,2.4rem);max-width:45rem;margin:auto}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.25}.tag{background:#d7eae5;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.actions{display:flex;gap:.55rem;flex-wrap:wrap}button{min-height:48px;font:inherit;padding:.45rem .65rem;background:#fff;color:#153d3c;border:2px solid #235e59;border-radius:.6rem}button:focus-visible,input:focus-visible{outline:3px solid #ad451f;outline-offset:3px}button:disabled{background:#e7eeeb;color:#5b716d}.panel{padding:.65rem .85rem;border-radius:.75rem;margin:.7rem 0;border:2px solid #7ba89e;background:#fff}.panel h2{font-size:1.15rem;margin:.15rem 0}.confirm{border-color:#985538;background:#fff3df}.work[inert]{opacity:.50}.work input{min-height:48px;max-width:100%;font:inherit;border:2px solid #45766d;border-radius:.55rem;background:white;padding:.25rem .45rem}.status{padding:.3rem .55rem;background:#dcece7;border-radius:.45rem}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>確認中だけ、作業欄の操作を休止する</h1><p>架空の受付メモです。ページ全体ではなく、下の作業欄だけを一時的に操作できない状態にします。</p>
+<button id="open" type="button" aria-controls="confirm" aria-expanded="false" disabled>確認欄を開く／閉じる</button>
+<p id="status" class="status" role="status">この機能にはJavaScriptとinert対応が必要です。</p>
+<section id="confirm" class="panel confirm" aria-labelledby="confirm-title" hidden>
+<h2 id="confirm-title">内容の確認</h2><p>備品の見本を確認しています。下の作業欄は休止中です。実際の受付や保存は行いません。</p>
+<button id="close" type="button">確認を閉じて作業へ戻る</button>
+</section>
+<p>動作確認用の数：<output id="count" aria-live="off">0</output> 回</p>
+<section id="work" class="panel work" aria-labelledby="work-title">
+<h2 id="work-title">一時休止する作業欄</h2>
+<label for="item">見本の品名</label><input id="item" value="見本のメモ帳" readonly><p><button id="add" type="button">試しに1回数える</button></p>
+</section>
+</main>
+<script>
+"use strict";
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const work=$("work"),panel=$("confirm"),opener=$("open"),closer=$("close"),status=$("status"),count=$("count");
+ let clicks=0;
+ $("add").addEventListener("click",()=>{clicks++;count.value=String(clicks);});
+ if("inert" in work){
+   function update(active){
+     panel.hidden=!active;
+     work.inert=active;
+     opener.setAttribute("aria-expanded",String(active));
+     status.textContent=active?"確認中：下の作業欄を休止しました。":"通常：下の作業欄を操作できます。";
+   }
+   opener.disabled=false;update(false);
+   opener.addEventListener("click",()=>update(panel.hidden));
+   closer.addEventListener("click",()=>{update(false);opener.focus();});
+ }else{
+   status.textContent="このブラウザーではinertを確認できません。確認欄は開かず、作業欄だけを使えます。";
+ }
+}
+</script></html>

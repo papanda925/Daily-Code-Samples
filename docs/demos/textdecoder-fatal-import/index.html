@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UTF-8の置き換えと停止を比べる</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f9;color:#19354b;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:47rem;margin:auto;padding:clamp(.8rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.22}.badge{background:#d5e7f4;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.lab{background:#fff;border-radius:1.1rem;padding:clamp(.8rem,4vw,1.5rem);box-shadow:0 .5rem 1.8rem #27485f20}.buttons{display:flex;gap:.45rem;flex-wrap:wrap}button{min-height:48px;padding:.55rem .75rem;border:2px solid #185071;border-radius:.65rem;background:white;color:#143f59;font:inherit}button[aria-pressed=true]{background:#185071;color:white}button:focus-visible{outline:3px solid #a64518;outline-offset:3px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.cards article{border:1px solid #b3ccd9;padding:.55rem;border-radius:.65rem;overflow-wrap:anywhere}.cards h2{font-size:1rem;margin:.15rem 0}.bytes{font-family:ui-monospace,monospace;background:#eaf3f8;padding:.35rem .55rem;border-radius:.35rem}[hidden]{display:none!important}
+</style>
+<main><p><span class="badge">Daily Code · JavaScript</span></p><h1>UTF-8で読めないとき：置き換える？止める？</h1><p>一つの短いバイト列を二通りで読み、プレビューと取り込みの判断を分けて比べます。</p>
+<section class="lab" aria-label="バイト列の比較">
+<div class="buttons" id="buttons" hidden>
+ <button type="button" data-case="bad" aria-pressed="true">末尾が欠けた例</button>
+ <button type="button" data-case="ok" aria-pressed="false">正常な例</button>
+ <button type="button" data-case="empty" aria-pressed="false">空の例</button>
+ <button type="button" data-case="literal" aria-pressed="false">最初から「�」の例</button>
+</div>
+<p id="fixture-name">バイト列の比較</p><p class="bytes" id="bytes">JavaScriptとTextDecoderが必要です。</p>
+<div class="cards">
+ <article><h2>標準の置換モード</h2><p id="replace">未実行</p></article>
+ <article><h2>fatal: true</h2><p id="strict">未実行</p></article>
+</div>
+<p id="decision" role="status">デモは決められた架空のデータだけを扱い、保存や通信は行いません。</p>
+</section></main>
+<script>
+"use strict";
+const fixtures={
+ bad:{name:"末尾が欠けた例",bytes:[0x41,0xe3,0x81]},
+ ok:{name:"正常な例",bytes:[0x41,0xe3,0x81,0x82]},
+ empty:{name:"空の例",bytes:[]},
+ literal:{name:"最初から「�」の例",bytes:[0x41,0xef,0xbf,0xbd]}
+};
+function inspect(bytes){
+ const replacement=new TextDecoder("utf-8").decode(bytes);
+ try{
+   const text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+   return {replacement,text,accepted:true};
+ }catch(error){
+   if(!(error instanceof TypeError))throw error;
+   return {replacement,text:null,accepted:false};
+ }
+}
+if(typeof document!=="undefined"&&typeof TextDecoder==="function"){
+ const $=id=>document.getElementById(id);
+ const buttons=[...$("buttons").querySelectorAll("button")];
+ const describe=text=>text===""?"成功：空文字":"成功： "+text;
+ function render(id){
+   const fixture=fixtures[id], bytes=Uint8Array.from(fixture.bytes);
+   const result=inspect(bytes);
+   for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.case===id));
+   $("fixture-name").textContent=fixture.name;
+   $("bytes").textContent=bytes.length===0?"0バイト（空）":Array.from(bytes,b=>b.toString(16).padStart(2,"0").toUpperCase()).join(" ");
+   $("replace").textContent=describe(result.replacement);
+   $("strict").textContent=result.accepted?describe(result.text):"停止：TypeError（文字列を返さない）";
+   $("decision").textContent=!result.accepted?"この例では取り込みを止め、元のデータを確認します。":
+    bytes.length===0?"UTF-8としては読めます。空欄を許すかは別の判断です。":
+    "UTF-8として読めます。実際の業務に必要な値の検査は別に行います。";
+ }
+ for(const button of buttons)button.addEventListener("click",()=>render(button.dataset.case));
+ render("bad");$("buttons").hidden=false;
+}
+</script></html>

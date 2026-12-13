@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>入力し直さなくていい、会議室申請のエラー案内</title>
+<style>
+:root{color-scheme:light;--ink:#162843;--muted:#3c4b64;--blue:#164c9d;--line:#b1c0d7}
+*{box-sizing:border-box}body{margin:0;background:#edf4ff;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,44rem);margin:1.2rem auto 3rem}header,.card{border:1px solid var(--line);padding:clamp(1rem,4vw,1.8rem);border-radius:1rem;background:white;margin-block:1rem}header{background:#dbeaff}h1,h2,p{margin-block:.2rem .65rem}.small{color:var(--muted)}
+label{display:block;font-weight:700;margin-top:1rem}input,select,button{font:inherit;min-height:44px}input,select{display:block;width:100%;padding:.45rem .7rem;border-radius:.5rem;border:1px solid #66778e;color:var(--ink);background:white}input[aria-invalid],select[aria-invalid]{border:2px solid #9b240f}
+button{margin-top:1.2rem;background:var(--blue);color:white;border:0;border-radius:.55rem;padding:.55rem 1rem;font-weight:700;cursor:pointer}
+#error-summary{background:#fff1e9;border-color:#9b240f}.error{color:#842310}.error a{color:#742812;display:inline-block;padding:.45rem .1rem}ul{padding-left:1.3rem}#status{color:#125438;font-weight:bold;margin-top:.7rem}
+:focus-visible,#error-heading:focus{outline:3px solid #10438a;outline-offset:3px}input,select{scroll-margin-block:2rem}
+</style>
+</head>
+<body>
+<main>
+<header><p class="small">操作練習｜送信・保存なし</p><h1>未入力の欄だけ直してみる</h1><p>架空の会議室申請です。「入力を確認」を押し、表示されたリンクから未入力の欄へ移動してください。</p></header>
+<section id="error-summary" class="card" aria-labelledby="error-heading" hidden>
+<h2 id="error-heading" tabindex="-1">入力を確認してください</h2><ul id="error-list" class="error"></ul>
+</section>
+<section class="card" aria-labelledby="input-heading">
+<h2 id="input-heading">会議室申請の練習</h2>
+<p class="small">部署名だけは最初から記入してあります。実名や社内情報は入力しないでください。</p>
+<label for="department">部署名</label><input id="department" value="サンプル事務" maxlength="30" autocomplete="off">
+<label for="purpose">利用目的（必須）</label><input id="purpose" maxlength="40" autocomplete="off" required><p id="purpose-error" class="error" hidden></p>
+<label for="room">会議室（必須）</label><select id="room" required><option value="">選択してください</option><option value="A">架空の会議室A</option><option value="B">架空の会議室B</option></select><p id="room-error" class="error" hidden></p>
+<button type="button" id="check">入力を確認</button><p id="status" role="status"></p>
+<noscript>この練習のエラー一覧を操作するにはJavaScriptが必要です。記事中の図でも流れを確認できます。</noscript>
+</section>
+</main>
+<script>
+const fields = [
+  { id: 'purpose', label: '利用目的', message: '利用目的を入力してください。' },
+  { id: 'room', label: '会議室', message: '会議室を一つ選んでください。' }
+];
+const byId = id => document.getElementById(id);
+const summary = byId('error-summary');
+const heading = byId('error-heading');
+const list = byId('error-list');
+const status = byId('status');
+
+function clearField(id) {
+  const input = byId(id);
+  if (!input.value.trim()) return;
+  input.removeAttribute('aria-invalid');
+  input.removeAttribute('aria-describedby');
+  byId(id + '-error').hidden = true;
+  list.querySelector('[data-field="' + id + '"]')?.remove();
+  if (!list.children.length) summary.hidden = true;
+  else heading.textContent = '入力を確認してください（' + list.children.length + '件）';
+}
+
+for (const {id} of fields) {
+  const input = byId(id);
+  input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', () => {
+    status.textContent = '';
+    clearField(id);
+  });
+}
+
+byId('check').addEventListener('click', () => {
+  list.replaceChildren();
+  status.textContent = '';
+  for (const {id, label, message} of fields) {
+    const input = byId(id), inline = byId(id + '-error');
+    if (input.value.trim()) {
+      clearField(id);
+      continue;
+    }
+    inline.textContent = message;
+    inline.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', inline.id);
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = label + '：' + message;
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      input.focus();
+    });
+    const item = document.createElement('li');
+    item.dataset.field = id;
+    item.append(link);
+    list.append(item);
+  }
+  const count = list.children.length;
+  summary.hidden = count === 0;
+  if (count) {
+    heading.textContent = '入力を確認してください（' + count + '件）';
+    heading.focus();
+  } else {
+    status.textContent = '練習チェック完了。送信はしていません。';
+  }
+});
+</script>
+</body>
+</html>

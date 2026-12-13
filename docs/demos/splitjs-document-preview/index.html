@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>旧版と新版を仕切って比べる | Daily Code</title>
+<script defer src="vendor/split.min.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root{color-scheme:light;--ink:#172951;--mid:#325278;--line:#9db4d6;--panel:#fff;--bg:#edf4fd;--accent:#164582}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:70rem;margin:auto;padding:clamp(.75rem,3vw,2rem)}header{background:#152e58;color:#fff;border-radius:1.15rem;padding:clamp(1rem,4vw,2rem)}
+h1,h2{line-height:1.25;margin:.25em 0 .55em}h1{font-size:clamp(1.7rem,6vw,2.75rem)}h2{font-size:clamp(1.08rem,3vw,1.35rem)}
+p{margin:.3em 0 .7em}.eyebrow{font-weight:750;letter-spacing:.07em}.controls{background:#fff;border:1px solid var(--line);border-radius:1rem;margin:1rem 0;padding:1rem}
+.buttons{display:flex;flex-wrap:wrap;gap:.5rem}button{min-height:44px;padding:.5rem .7rem;font:inherit;font-weight:700;border:0;border-radius:.55rem;color:#fff;background:var(--accent);cursor:pointer}
+button:disabled{background:#dde6f1;color:#344664;cursor:default}:focus-visible{outline:3px solid #994400;outline-offset:2px}.status{color:var(--mid);margin:.55em 0 0}
+.stage{width:100%;display:flex;flex-direction:column;row-gap:.75rem;min-width:0}
+.stage[data-mode="side"]{flex-direction:row;gap:0;align-items:stretch}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:.8rem;overflow-wrap:anywhere;padding:.85rem}
+.stage[data-mode="side"] article{flex:0 0 auto}.tag{font-size:.85rem;background:#e6effd;padding:.12rem .4rem;border-radius:.25rem;font-weight:750}
+.new .tag{background:#f1e5ff}.changed{background:#fff2ce;border-left:4px solid #9a5a00;padding:.45rem .65rem}
+.gutter{position:relative;flex:0 0 auto;align-self:stretch;touch-action:none;cursor:col-resize}
+.gutter::before{content:"";position:absolute;inset:.35rem auto;width:12px;left:50%;transform:translateX(-50%);border-radius:999px;background:#ccdff5}
+.gutter::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:14px;height:34px;border-radius:999px;background:#3e6290}
+dl{margin:.5rem 0}dt{font-weight:750}dd{margin:0 0 .55em}.ratio{display:inline-block;border-radius:.35rem;background:#e7effb;padding:.1rem .42rem;font-weight:750}
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">DAILY CODE · SPLIT.JS 1.6.5</p>
+<h1>旧版と新版を仕切って比べる</h1>
+<p>同じ書類の二つの版を見比べます。幅を変えても、表示している文章や値は変わりません。</p>
+</header>
+<section class="controls" aria-label="比較の操作">
+<p>左右表示なら中央の仕切りを動かすか、Tabで幅ボタンへ移ってEnterを押してください。狭い画面では上下に並びます。</p>
+<div class="buttons">
+<button type="button" data-left="60" disabled>旧版を広く</button>
+<button type="button" data-left="50" disabled>半分ずつ</button>
+<button type="button" data-left="40" disabled>新版を広く</button>
+<button type="button" id="layout" disabled>左右で比べる</button>
+</div>
+<p id="ratio" class="ratio">上下表示</p>
+<p id="status" class="status" role="status">この状態でも二枚の書類を読めます。操作にはJavaScriptと同梱のSplit.jsが必要です。</p>
+</section>
+<div class="stage" id="stage" data-mode="stack">
+<article id="before" aria-labelledby="before-title">
+<p class="tag">旧版 A</p><h2 id="before-title">架空の会場案内</h2>
+<dl><dt>受付</dt><dd>9:00</dd><dt>会場</dt><dd>1階・見本ルーム</dd></dl>
+<p>案内図は入口の台に置きます。係員は受付が終わるまで、扉の前で参加者を案内します。</p>
+</article>
+<article id="after" class="new" aria-labelledby="after-title">
+<p class="tag">新版 B</p><h2 id="after-title">架空の会場案内</h2>
+<dl><dt>受付</dt><dd class="changed"><strong>変更：</strong>9:30</dd><dt>会場</dt><dd>1階・見本ルーム</dd></dl>
+<p>案内図は入口の台に置きます。受付前に来た参加者には、隣の待合スペースを案内します。</p>
+</article>
+</div>
+</main></body></html>

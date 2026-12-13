@@ -1,0 +1,21 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>請求書風の紙面｜画面と印刷用の比較</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2f6;color:#172c42;font:1rem/1.55 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:clamp(.75rem,4vw,2rem)}header.app{background:#163653;color:#fff;border-radius:1rem;padding:1.3rem}.app h1{font-size:clamp(1.35rem,5vw,2.3rem);line-height:1.25;margin:.3rem 0}.app p{margin:.4rem 0}.view-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button{min-height:48px;font:inherit;font-weight:700;border:1px solid #24496b;background:#fff;color:#173653;border-radius:.65rem;padding:.5rem .75rem}button[aria-pressed=true]{background:#24557d;color:#fff}button:focus-visible{outline:3px solid #8e451b;outline-offset:2px}.guide{font-weight:700}.workspace{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}.screen-controls{flex:1 1 12rem;border:1px solid #9cb8c9;background:#dbe9f4;padding:.75rem;border-radius:.75rem}.document{flex:4 1 25rem;min-width:0;padding:clamp(.7rem,4vw,1.75rem);border:1px solid #a3b6c6;background:white;border-radius:.8rem}.document h2{font-size:clamp(1.2rem,4vw,1.7rem);margin:.4rem 0}.stamp{display:inline-block;border:2px solid currentColor;padding:.2rem .45rem;font-weight:800}.paper-model .document{border-radius:0;border-color:#627384}.paper-model{max-width:37rem;margin-inline:auto}.table-wrap{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:.4rem .25rem;border-bottom:1px solid #9aafbf;text-align:left;vertical-align:top}td:last-child,th:last-child{text-align:right;white-space:nowrap}.total{font-size:1.1rem;font-weight:750}
+@page{margin:14mm}
+@media print{
+ body{background:white;color:black}
+ .screen-only{display:none!important}
+ main,.workspace{display:block;margin:0;padding:0;max-width:none}
+ .document{border:0;padding:0;border-radius:0;color:black}
+ th,td{border-color:#555}
+}
+</style><main><header class="app screen-only"><p>Daily Code｜印刷レイアウトの練習</p><h1>画面の操作欄と、紙面を分ける</h1><p>ボタンで見本を比較します。実際の印刷は開始しません。</p></header><div class="view-buttons screen-only" role="group" aria-label="見本の選択"><button id="screen" type="button" aria-pressed="true">画面表示</button><button id="paper" type="button" aria-pressed="false">紙面だけの見本</button></div><p id="guide" class="guide screen-only" role="status"></p><div class="workspace" id="sheet"><aside id="controls" class="screen-controls screen-only"><strong>操作欄の見本</strong><p>絞り込みや共有を置く領域です。見本なので、実際の操作はありません。</p><p>画面だけに必要な説明は、紙面には印刷しない設計です。</p></aside><article class="document"><p class="stamp">架空の見本・請求無効</p><h2>請求書風の明細</h2><p>見本番号：DEMO-020<br>架空の備品係　宛</p><div class="table-wrap"><table><caption>架空の備品明細</caption><thead><tr><th scope="col">品名</th><th scope="col">数量</th><th scope="col">金額</th></tr></thead><tbody><tr><th scope="row">ラベル用紙</th><td>2</td><td>600円</td></tr><tr><th scope="row">整理ケース</th><td>1</td><td>900円</td></tr></tbody></table></div><p id="total" class="total">見本合計：1,500円</p><p>すべて教材用の架空データです。実在の会社・口座・支払先は含まれません。</p></article></div><noscript class="screen-only">画面比較にはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
+function choose(paper){
+ $("sheet").classList.toggle("paper-model",paper);
+ $("controls").hidden=paper;
+ $("screen").setAttribute("aria-pressed",String(!paper));
+ $("paper").setAttribute("aria-pressed",String(paper));
+ $("guide").textContent=paper?"紙面見本：操作欄を隠しました。ここでは印刷しません。":"画面表示：操作欄と紙面を並べています。";
+}
+$("screen").addEventListener("click",()=>choose(false));
+$("paper").addEventListener("click",()=>choose(true));
+choose(false);</script></html>

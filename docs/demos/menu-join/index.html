@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1行ずつの材料を、連絡用の一行にまとめる</title><style>*{box-sizing:border-box}body{margin:0;background:#edf4fc;color:#172d48;font:1rem/1.55 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.85rem,4vw,2rem)}header p:first-child{color:#235683;font-size:.83rem;letter-spacing:.06em;font-weight:750}h1{font-size:clamp(1.55rem,5vw,2.35rem);line-height:1.22;margin:.38rem 0}.panel{background:white;border:1px solid #bccfe4;border-radius:1rem;padding:clamp(.85rem,3.6vw,1.3rem);margin:.8rem 0}.panel:last-of-type{border-top:4px solid #24548e}h2{font-size:1.1rem;margin:0 0 .55rem}label{display:block;font-weight:650}input,textarea,button{min-height:44px;font:inherit;border:1px solid #6481a3;border-radius:.55rem;padding:.45rem .6rem}input,textarea{display:block;width:100%;color:#172d48;background:white;margin:.36rem 0}textarea{resize:vertical}.examples{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}button{color:#183d72;background:#edf4ff;font-weight:650}button[aria-pressed=true]{color:white;background:#24548e}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9b4c00;outline-offset:2px}output{display:block;font-size:clamp(1.25rem,5.5vw,1.8rem);font-weight:800;overflow-wrap:anywhere}.result-detail{margin:.46rem 0 0;color:#344f6e}.note{font-size:.86rem;color:#3a5470;overflow-wrap:anywhere}</style></head>
+<body><main><header><p>DAILY CODE ・ ブラウザー実験室</p><h1>1行ずつの材料を、連絡用の一行にまとめる</h1><p>献立のメモには豆腐、ねぎ、味噌を1行に1品ずつ書きました。連絡では「豆腐・ねぎ・味噌」と一行で読みたい。入力メモの読みやすさを残しつつ、送る文だけを整えます。</p></header>
+<section class="panel" aria-labelledby="input-title"><h2 id="input-title">例を押して試す</h2><label for="entry">架空の材料（1行1件）</label><textarea id="entry" rows="4" maxlength="500">豆腐
+ねぎ
+味噌</textarea>
+<div class="examples" role="group" aria-label="入力例"><button type="button" data-example="0" aria-pressed="true">3品の例</button><button type="button" data-example="1" aria-pressed="false">空行入り</button><button type="button" data-example="2" aria-pressed="false">1品だけ</button></div></section>
+<section class="panel" aria-labelledby="output-title"><h2 id="output-title">今の結果</h2><div role="status"><output id="result" for="entry"></output><p class="result-detail" id="detail"></p></div></section>
+<p class="note">結果が「材料なし」なら、改行や空白だけになっていないかを確認します。「赤・白」のように材料名自体に区切り文字があれば、表示から元の項目は逆算できません。これは連絡用の見た目を整える例です。CSVとして保存・再取込する用途には、元の配列かCSV専用処理を使います。</p><p class="note">入力はブラウザー内で処理し、送信・保存しません。</p><noscript>デモの操作にはJavaScriptが必要です。</noscript></main>
+<script>
+'use strict';
+function calculate(value) {
+  const lines = value.split(/\r\n?|\n/);
+const items = lines.map(line => line.trim()).filter(line => line !== "");
+return items.length
+  ? [items.join("・"), items.length + " 件をまとめました。空白だけの行は含めません。"]
+  : ["材料なし", "空白だけの行は除外します。材料を1行に1件ずつ入力してください。"];
+}
+const entry = document.querySelector('#entry');
+const result = document.querySelector('#result');
+const detail = document.querySelector('#detail');
+const examples = ["豆腐\nねぎ\n味噌","豆腐\n\n味噌","豆腐"];
+const presets = [...document.querySelectorAll('button[data-example]')];
+function render() {
+  const [answer, note] = calculate(entry.value);
+  result.textContent = answer;
+  detail.textContent = note;
+  presets.forEach(button => button.setAttribute('aria-pressed', String(entry.value === examples[Number(button.dataset.example)])));
+}
+for (const button of presets) {
+  button.addEventListener('click', () => {
+    entry.value = examples[Number(button.dataset.example)];
+    render();
+  });
+}
+entry.addEventListener('input', render);
+render();
+</script></body></html>

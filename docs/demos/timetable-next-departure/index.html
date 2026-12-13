@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>受付広場から次に出る架空便を探す</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#193448;background:#eaf1f6}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,58rem);margin:auto;padding:clamp(.6rem,3vw,1.5rem)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.5rem,4.5vw,2.5rem);line-height:1.24;margin:.25rem 0}
+p{line-height:1.55}
+.overline,.note{color:#365970}
+.overline{font-weight:800}
+fieldset{border:1px solid #7495a8;border-radius:.7rem;padding:.35rem .5rem .55rem;margin:.65rem 0;min-width:0}
+legend{font-weight:800}
+.controls{display:flex;flex-wrap:wrap;gap:.35rem}
+button{font:inherit;font-weight:750;min-height:44px;padding:.24rem .65rem;border:1px solid #61889e;color:#173b51;background:#fff;border-radius:.45rem;cursor:pointer}
+button[aria-pressed="true"]{background:#234e67;color:#fff;border-color:#234e67}
+button:focus-visible,.table-window:focus-visible{outline:3px solid #a23232;outline-offset:2px}
+.status{background:#faffff;border:1px solid #7599ab;border-radius:.7rem;margin:.7rem 0;padding:.55rem .65rem}
+.status-summary{font-weight:800}
+#next-line{font-size:clamp(1rem,3vw,1.35rem);margin:.2rem 0}
+.note{font-size:.88rem;margin:.45rem 0}
+.table-window{overflow:auto;border:1px solid #6c8da0;border-radius:.72rem;background:#fff}
+table{width:100%;border-spacing:0;min-width:33rem}
+caption{text-align:left;padding:.5rem .6rem;background:#dcecf2;font-weight:760}
+th,td{white-space:nowrap;padding:.55rem .6rem;border-block-end:1px solid #a7bdc8;text-align:center;font-variant-numeric:tabular-nums}
+th:first-child{text-align:left}
+thead th{background:#dcecf2}
+td[data-state="次便"],th[data-state="次便"]{background:#ddf2df;color:#153c24;font-weight:800}
+td[data-state="経過"],th[data-state="経過"]{background:#edf0f2;color:#4c5f6b}
+.state{display:block;font-size:.82rem}
+</style>
+</head>
+<body>
+<main>
+  <p class="overline">架空の巡回便 ／ 時刻表レイアウト教材</p>
+  <h1>受付広場から、次に出る便を探す</h1>
+  <p>教材上の時刻を選びます。便の位置情報や実際の運行情報は使いません。</p>
+  <fieldset>
+    <legend>受付広場に着いた時刻（架空）</legend>
+    <div class="controls">
+      <button type="button" data-time="10:12" aria-pressed="true">10:12</button>
+      <button type="button" data-time="10:28" aria-pressed="false">10:28</button>
+      <button type="button" data-time="10:40" aria-pressed="false">10:40</button>
+      <button type="button" data-time="10:52" aria-pressed="false">10:52</button>
+      <button type="button" data-time="11:00" aria-pressed="false">11:00</button>
+      <button type="button" id="reset">10:12に戻す</button>
+    </div>
+  </fieldset>
+  <section class="status" aria-label="次に出る架空便" role="status">
+    <p class="status-summary">受付広場・<strong id="current">10:12</strong> 時点</p>
+    <p id="next-line">次便 B：受付広場 10:18 発（あと 6分）</p>
+    <p>残り <strong id="remaining">3便</strong>（この表の掲載分のみ）</p>
+  </section>
+  <p class="note" id="scroll-note">表の幅が足りないときは、表の枠内を横に送ります。各列の「次便」「経過」は、受付広場を出る時刻で判定します。</p>
+  <div class="table-window" role="region" tabindex="0" aria-label="横に送れる架空便の時刻表" aria-describedby="scroll-note">
+    <table>
+      <caption>架空ルート：受付広場 → 緑の橋 → 展望館</caption>
+      <thead><tr><th scope="col">地点と時刻</th><th scope="col" data-trip="A" data-departure="10:00" data-state="経過"><span>A便</span><span class="state">経過</span></th><th scope="col" data-trip="B" data-departure="10:18" data-state="次便"><span>B便</span><span class="state">次便</span></th><th scope="col" data-trip="C" data-departure="10:40" data-state="このあと"><span>C便</span><span class="state">このあと</span></th><th scope="col" data-trip="D" data-departure="10:52" data-state="このあと"><span>D便</span><span class="state">このあと</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">受付広場・発</th><td data-trip="A" data-state="経過">10:00</td><td data-trip="B" data-state="次便">10:18</td><td data-trip="C" data-state="このあと">10:40</td><td data-trip="D" data-state="このあと">10:52</td></tr>
+        <tr><th scope="row">緑の橋・発</th><td data-trip="A" data-state="経過">10:08</td><td data-trip="B" data-state="次便">10:26</td><td data-trip="C" data-state="このあと">10:48</td><td data-trip="D" data-state="このあと">11:00</td></tr>
+        <tr><th scope="row">展望館・着</th><td data-trip="A" data-state="経過">10:14</td><td data-trip="B" data-state="次便">10:32</td><td data-trip="C" data-state="このあと">10:54</td><td data-trip="D" data-state="このあと">11:06</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <noscript><p>時刻の切り替えにはJavaScriptが必要です。最初の10:12の例を表示しています。</p></noscript>
+  <p class="note">表示は同日中の固定ダミーです。受付・乗車締切・遅延・実際の現在時刻は扱いません。</p>
+</main>
+<script>
+const controls = [...document.querySelectorAll("button[data-time]")];
+const headers = [...document.querySelectorAll("th[data-departure]")];
+const cells = [...document.querySelectorAll("td[data-trip]")];
+const current = document.querySelector("#current");
+const nextLine = document.querySelector("#next-line");
+const remaining = document.querySelector("#remaining");
+const reset = document.querySelector("#reset");
+
+// 教材の時刻は同じ日。同じ地点の時刻を、0時からの分で比べる。
+function minutes(value) {
+  const [hh, mm] = value.split(":").map(Number);
+  return 60 * hh + mm;
+}
+
+function show(time) {
+  if (!controls.some(button => button.dataset.time === time)) return;
+  const now = minutes(time);
+  // 列は受付広場の発時刻順。今ちょうどの便も、教材上は候補に含める。
+  const nextIndex = headers.findIndex(head => minutes(head.dataset.departure) >= now);
+  current.textContent = time;
+  if (nextIndex < 0) {
+    nextLine.textContent = "この表の残り便はありません";
+    remaining.textContent = "0便";
+  } else {
+    const next = headers[nextIndex];
+    const wait = minutes(next.dataset.departure) - now;
+    nextLine.textContent = "次便 " + next.dataset.trip + "：受付広場 " + next.dataset.departure + " 発（あと " + wait + "分）";
+    remaining.textContent = (headers.length - nextIndex) + "便";
+  }
+  for (const [index, head] of headers.entries()) {
+    const state = minutes(head.dataset.departure) < now ? "経過" : index === nextIndex ? "次便" : "このあと";
+    head.dataset.state = state;
+    head.querySelector(".state").textContent = state;
+    for (const cell of cells) {
+      if (cell.dataset.trip === head.dataset.trip) cell.dataset.state = state;
+    }
+  }
+  for (const button of controls) {
+    button.setAttribute("aria-pressed", String(button.dataset.time === time));
+  }
+}
+
+for (const button of controls) {
+  button.addEventListener("click", () => show(button.dataset.time));
+}
+reset.addEventListener("click", () => show("10:12"));
+show("10:12");
+</script>
+</body>
+</html>

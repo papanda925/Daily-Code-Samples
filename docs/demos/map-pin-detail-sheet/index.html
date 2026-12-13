@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>架空の街の地図｜ピンの下にお店のカードを出す</title>
+<style>
+:root{font-family:system-ui,sans-serif;background:#dfece2;color:#143227;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:42rem;margin:auto;padding:clamp(.65rem,3vw,1.3rem)}
+h1,p,h2,h3{margin:0}
+header{margin-bottom:.8rem}
+.overline{font-weight:800;color:#1e634e;letter-spacing:.08em}
+h1{font-size:clamp(1.4rem,4.8vw,2.3rem);line-height:1.25;margin:.25rem 0}
+p{line-height:1.55}
+.shell{border:1px solid #557868;background:#f6fbf6;border-radius:1rem;box-shadow:0 .45rem 1rem #23473725}
+.map{position:relative;isolation:isolate;aspect-ratio:5/3;min-height:14rem;background:#d5e9d7;border-radius:1rem 1rem 0 0}
+.map svg{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:-1}
+.map-title{position:absolute;top:.55rem;left:.55rem;font-size:.88rem;background:#f6fbf6;border-radius:.35rem;padding:.2rem .45rem}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:48px;min-height:48px;padding:.4rem .58rem;background:#24513e;color:#fff;border:2px solid #fff;border-radius:1rem;font:inherit;font-weight:800;box-shadow:0 .2rem .45rem #17352b6e;cursor:pointer}
+.pin[data-place="tea"]{left:24%;top:40%}
+.pin[data-place="books"]{left:74%;top:28%}
+.pin[data-place="bread"]{left:56%;top:75%}
+.pin[aria-pressed="true"]{background:#7b3a09;border-color:#fff3a7}
+.pin .active-mark{display:none}
+.pin[aria-pressed="true"] .active-mark{display:inline}
+.card{position:relative;background:#fff;border-radius:0 0 1rem 1rem;padding:clamp(.75rem,3vw,1.2rem)}
+.card-top{display:flex;justify-content:space-between;align-items:start;gap:.35rem .75rem;flex-wrap:wrap}
+#place-title{font-size:clamp(1.2rem,4vw,1.65rem);line-height:1.3}
+.crowd{font-size:.9rem;background:#ffefc8;color:#653608;border-radius:10rem;padding:.28rem .7rem}
+#status{font-size:.88rem;min-block-size:1.6em;color:#35594a;margin:.4rem 0}
+#toggle{background:#164f3e;color:#fff;border:0;border-radius:.55rem;padding:.45rem .85rem;min-height:48px;font:inherit;font-weight:760;cursor:pointer}
+button:focus-visible{outline:3px solid #a73230;outline-offset:3px}
+#more{background:#f0f8f1;padding:.6rem;margin:.6rem 0 .1rem;border-radius:.5rem}
+#more[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #more:not([hidden]){animation:rise .18s ease-out both}
+ @keyframes rise{from{transform:translateY(.35rem);opacity:.65}to{transform:translateY(0);opacity:1}}
+}
+.note{margin-top:.6rem;font-size:.85rem;color:#35594a}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="overline">架空の街 ／ 地図レイアウト教材</p>
+    <h1>ピンを押して、地図の下でお店を比べる</h1>
+    <p>ピンで店を切り替え、下のカードで混雑目安を見ます。地図を移動したり、位置情報を取得したりしません。</p>
+  </header>
+  <div class="shell">
+    <section class="map" aria-labelledby="map-title">
+      <h2 class="map-title" id="map-title">緑波町の見取り図（架空）</h2>
+      <svg viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect width="600" height="360" fill="#d5e9d7"/>
+        <rect x="27" y="90" width="104" height="96" rx="18" fill="#b9d6bd"/>
+        <rect x="398" y="138" width="156" height="70" rx="18" fill="#b6d8b8"/>
+        <rect x="349" y="254" width="141" height="83" rx="18" fill="#c4d5ac"/>
+        <path d="M-20 276 C150 220 180 150 276 112 S474 49 625 -12" fill="none" stroke="#8fc6d7" stroke-width="49"/>
+        <path d="M0 322 L600 257 M0 101 L600 141 M267 0 L305 360 M493 0 L509 360" fill="none" stroke="#f9f4e4" stroke-width="24"/>
+        <path d="M0 322 L600 257 M0 101 L600 141 M267 0 L305 360 M493 0 L509 360" fill="none" stroke="#d0bc95" stroke-width="2" stroke-dasharray="6 8"/>
+        <path d="M10 227 C125 208 178 129 271 96" fill="none" stroke="#3d8169" stroke-width="4" stroke-dasharray="6 7"/>
+      </svg>
+      <button class="pin" type="button" data-place="tea" aria-label="しずく茶房のピン" aria-pressed="true">茶<span class="active-mark" aria-hidden="true"> ✓</span></button>
+      <button class="pin" type="button" data-place="books" aria-label="月舟文庫のピン" aria-pressed="false">本<span class="active-mark" aria-hidden="true"> ✓</span></button>
+      <button class="pin" type="button" data-place="bread" aria-label="こむぎ工房のピン" aria-pressed="false">食<span class="active-mark" aria-hidden="true"> ✓</span></button>
+    </section>
+    <section class="card" aria-labelledby="place-title">
+      <div class="card-top">
+        <div>
+          <h2 id="place-title">しずく茶房</h2>
+          <p id="kind">休憩・お茶</p>
+        </div>
+        <p class="crowd">混雑目安：<strong id="crowd">ゆったり</strong></p>
+      </div>
+      <p id="status" role="status">しずく茶房を選択。混雑目安は「ゆったり」です。</p>
+      <button type="button" id="toggle" aria-controls="more" aria-expanded="false">営業時間を表示</button>
+      <div id="more" hidden>
+        <h3>営業時間（架空）</h3>
+        <p id="hours">10:00〜17:00</p>
+        <p id="hint">川沿いの遊歩道から入る想定です。</p>
+      </div>
+      <noscript><p>店を切り替えるにはJavaScriptを有効にしてください。最初のお店の概要はそのまま読めます。</p></noscript>
+    </section>
+  </div>
+  <p class="note">地図、店舗、混雑、営業時間は教材用の架空データです。外部の地図や店舗データとはつながりません。</p>
+</main>
+<script>
+const places = new Map([
+ ["tea",{name:"しずく茶房",kind:"休憩・お茶",crowd:"ゆったり",hours:"10:00〜17:00",hint:"川沿いの遊歩道から入る想定です。"}],
+ ["books",{name:"月舟文庫",kind:"本・小さな展示",crowd:"やや混雑",hours:"11:00〜18:00",hint:"広場の東側に入口がある想定です。"}],
+ ["bread",{name:"こむぎ工房",kind:"パン・軽食",crowd:"混雑",hours:"09:30〜16:00",hint:"南の通りに面した入口を想定しています。"}]
+]);
+const pins = [...document.querySelectorAll("button[data-place]")];
+const title = document.querySelector("#place-title");
+const kind = document.querySelector("#kind");
+const crowd = document.querySelector("#crowd");
+const hours = document.querySelector("#hours");
+const hint = document.querySelector("#hint");
+const details = document.querySelector("#more");
+const toggle = document.querySelector("#toggle");
+const status = document.querySelector("#status");
+let activeId = "tea";
+
+function setDetails(open) {
+  // 表示、読み上げ用の状態、ボタン名の3つを同じ判断で更新する。
+  details.hidden = !open;
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "詳細を閉じる" : "営業時間を表示";
+}
+
+function selectPlace(id) {
+  const place = places.get(id);
+  if (!place || id === activeId) return;
+  activeId = id;
+
+  // 前のお店の詳細を開いたままにせず、新しい店の概要から読めるようにする。
+  setDetails(false);
+  title.textContent = place.name;
+  kind.textContent = place.kind;
+  crowd.textContent = place.crowd;
+  hours.textContent = place.hours;
+  hint.textContent = place.hint;
+  for (const pin of pins) {
+    pin.setAttribute("aria-pressed", String(pin.dataset.place === id));
+  }
+  status.textContent = place.name + "を選択。混雑目安は「" + place.crowd + "」です。";
+}
+
+for (const pin of pins) {
+  pin.addEventListener("click", () => selectPlace(pin.dataset.place));
+}
+toggle.addEventListener("click", () => setDetails(details.hidden));
+</script>
+</body>
+</html>

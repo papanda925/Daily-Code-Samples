@@ -2,35 +2,67 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>23冊の資料を送るには何箱？ 余りが出たら1箱足す</title>
 <style>
-body{font:1rem/1.7 system-ui,sans-serif;color:#162540;background:#f4f7fc;margin:0}
-main{max-width:42rem;margin:auto;padding:1.3rem}
-section{border:1px solid #9cb1c7;background:#fff;border-radius:.75rem;padding:1rem;margin:1rem 0}
-label{display:block;margin:.65rem 0}input,button{font:inherit;padding:.4rem .6rem}
-input{width:9rem;border:1px solid #365580;border-radius:.35rem}
-button{margin:.25rem .2rem .25rem 0;border:1px solid #365580;background:#e8f0fb;color:#122747;border-radius:.4rem}
-button:focus-visible,input:focus-visible{outline:3px solid #7f360b;outline-offset:2px}
-#result{font-size:1.4rem;font-weight:bold}#detail{overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#eef4fb;color:#172840;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:clamp(.9rem,4vw,2rem)}header{padding:.1rem 0 .75rem}
+.eyebrow{margin:0;color:#28569a;font-size:.82rem;font-weight:750;letter-spacing:.08em}
+h1{font-size:clamp(1.55rem,5vw,2.4rem);line-height:1.22;margin:.35rem 0 .55rem;text-wrap:balance}
+header p:last-child{margin:.3rem 0;color:#3d5069}.panel{background:#fff;border:1px solid #c3d3e5;border-radius:1rem;padding:clamp(.85rem,3vw,1.3rem);margin:.8rem 0}
+h2{font-size:1.1rem;margin:0 0 .6rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+label{display:block;font-size:.9rem;font-weight:650}input,button{font:inherit;min-height:44px}input{width:100%;padding:.4rem .65rem;margin-top:.25rem;border:1px solid #657e9a;border-radius:.55rem;color:#172840;background:white;font-size:1rem}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}button{padding:.38rem .65rem;border:1px solid #5b7baa;border-radius:.6rem;background:#edf4ff;color:#183b70;font-weight:650}
+button[aria-pressed="true"]{background:#234b87;color:white}button:focus-visible,input:focus-visible{outline:3px solid #a14e0a;outline-offset:2px}
+.result-panel{border-top:4px solid #2b5690}#result{font-size:clamp(1.35rem,6vw,2rem);line-height:1.22;font-weight:800;margin:.15rem 0 .38rem}#detail{margin:0;color:#334b67}
+.helper{margin:.55rem 0 0;color:#3d5069;font-size:.88rem}.boxes{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}.boxes[hidden]{display:none}
+.box{display:grid;gap:.1rem;min-width:5.7rem;padding:.45rem .55rem;border:1px solid #557ba8;border-radius:.65rem;background:#eaf3ff;color:#1e416c}
+.box.extra{background:#fff1d9;color:#703804;border:1px dashed #966012}.box strong{font-size:.88rem}.box small{font-size:.82rem}.note{margin:.85rem .1rem 0;color:#425974;font-size:.91rem}
+@media(max-width:340px){.fields{grid-template-columns:1fr}}
 </style>
-<main><h1>23冊の資料を送るには何箱？ 余りが出たら1箱足す</h1>
-<p>箱に入る冊数を10冊のまま、発送する資料を23冊から20冊に変えてみましょう。</p>
-<section aria-label="入力">
-<label>発送する資料の冊数 <input id="sheets" type="number" min="0" max="1000000" step="1" value="23"></label>
-<label>箱1つに入る冊数 <input id="capacity" type="number" min="1" max="1000000" step="1" value="10"></label>
-<button type="button" data-total="23">23冊</button>
-<button type="button" data-total="20">20冊</button>
-<button type="button" data-total="0">0冊</button>
+<main>
+<header><p class="eyebrow">DAILY CODE ・ 箱数シミュレーター</p><h1>余りが出たら、箱を1つ足そう</h1><p>同じ箱に10冊ずつ詰めるなら、20冊と23冊では何箱違う？</p></header>
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title">冊数を変えて試す</h2>
+<div class="fields">
+<label>発送する冊数<input id="sheets" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="23"></label>
+<label>1箱に入る冊数<input id="capacity" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="10"></label>
+</div>
+<div class="presets" role="group" aria-label="入力例">
+<button type="button" data-total="20" aria-pressed="false">20冊・ぴったり</button>
+<button type="button" data-total="23" aria-pressed="true">23冊・余る</button>
+<button type="button" data-total="0" aria-pressed="false">0冊</button>
+</div><p class="helper">入力例を押すと、箱の容量は10冊に戻ります。</p>
 </section>
-<section aria-label="計算結果" aria-live="polite">
-<p id="result"></p><p id="detail"></p></section>
+<section class="panel result-panel" aria-labelledby="result-title">
+<h2 id="result-title">箱の内訳</h2>
+<div role="status"><p id="result"></p><p id="detail"></p></div>
+<div class="boxes" id="boxes" aria-hidden="true" hidden></div>
+</section>
+<p class="note">端数が1冊でもあれば、満杯の箱とは別に1箱必要です。</p>
 </main>
 <script>
 const sheets = document.querySelector('#sheets');
 const capacity = document.querySelector('#capacity');
 const result = document.querySelector('#result');
 const detail = document.querySelector('#detail');
+const boxes = document.querySelector('#boxes');
+const presets = [...document.querySelectorAll('button[data-total]')];
+function tile(label, amount, extra = false) {
+  const box = document.createElement('div');
+  box.className = extra ? 'box extra' : 'box';
+  const heading = document.createElement('strong');
+  const count = document.createElement('small');
+  heading.textContent = label;
+  count.textContent = amount;
+  box.append(heading, count);
+  boxes.append(box);
+}
 function render() {
   const total = sheets.valueAsNumber;
   const perBox = capacity.valueAsNumber;
+  boxes.replaceChildren();
+  boxes.hidden = true;
+  for (const button of presets) {
+    button.setAttribute('aria-pressed', String(perBox === 10 && total === Number(button.dataset.total)));
+  }
   if (!Number.isSafeInteger(total) || total < 0 || total > 1000000 ||
       !Number.isSafeInteger(perBox) || perBox < 1 || perBox > 1000000) {
     result.textContent = '入力を確かめてください';
@@ -44,9 +76,17 @@ function render() {
   detail.textContent = leftover === 0
     ? `満杯 ${full}箱。余りなし。追加の箱は要りません。`
     : `満杯 ${full}箱 ＋ 余り ${leftover}冊を入れる箱 1箱。`;
+  if (boxCount === 0) return;
+  boxes.hidden = false;
+  if (full <= 3) {
+    for (let i = 0; i < full; i += 1) tile('満杯 ' + (i + 1) + '箱目', perBox + '冊');
+  } else {
+    tile('満杯の箱 × ' + full, '各 ' + perBox + '冊');
+  }
+  if (leftover > 0) tile('追加の1箱', leftover + '冊', true);
 }
 for (const field of [sheets, capacity]) field.addEventListener('input', render);
-for (const button of document.querySelectorAll('button[data-total]')) {
+for (const button of presets) {
   button.addEventListener('click', () => {
     sheets.value = button.dataset.total;
     capacity.value = '10';

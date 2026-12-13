@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>品名の空白、どこまで消える？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4fc;color:#172840;font:1rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.85rem,4vw,2rem)}
+.eyebrow{margin:0;color:#25548f;font-weight:750;font-size:.8rem;letter-spacing:.08em}h1{font-size:clamp(1.55rem,5vw,2.45rem);line-height:1.25;margin:.3rem 0;text-wrap:balance}header p:last-child{margin:.55rem 0 1rem;color:#3d5069}
+.panel{padding:clamp(.8rem,3.2vw,1.2rem);background:white;border:1px solid #bdcfe5;border-radius:1rem;margin:.8rem 0}h2{font-size:1.08rem;margin:0 0 .55rem}label{display:block;font-weight:650}
+input,button{font:inherit;min-height:44px}input{width:100%;padding:.45rem .6rem;border:1px solid #647f9e;border-radius:.55rem;color:#172840;background:white;margin:.3rem 0}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 0}button{padding:.35rem .6rem;border:1px solid #5578a5;border-radius:.55rem;background:#edf4ff;color:#173f73;font-weight:650}button[aria-pressed=true]{background:#234e8b;color:white}
+:is(input,button):focus-visible{outline:3px solid #a4500c;outline-offset:2px}
+.hint{margin:.55rem 0 0;color:#3b506d;font-size:.88rem}#status{margin:.2rem 0 .65rem;font-weight:750}
+.rows{display:grid;gap:.6rem}.row{padding:.6rem .65rem;background:#f3f7fd;border-radius:.6rem;overflow-wrap:anywhere}.row strong{display:block;font-size:.88rem;margin-bottom:.2rem}.value{white-space:pre-wrap;line-height:2.05;overflow-wrap:anywhere}.empty{font-size:.88rem;color:#465a73}
+.space{display:inline-block;white-space:nowrap;line-height:1.55;padding:0 .18em;margin:0 .08em;border:1px solid #537ea3;border-radius:.25em;background:#e9f4ff;color:#143e64;font-size:.88em}
+.space.remove{border:1px dashed #99600e;background:#fff0d2;color:#6c3603}.legend{display:flex;flex-wrap:wrap;gap:.4rem .85rem;margin-top:.7rem;font-size:.85rem;color:#3b506d}.legend .space{font-size:1em}
+</style>
+<main>
+<header><p class="eyebrow">DAILY CODE ・ 文字列の整形</p><h1>品名の空白、どこまで消える？</h1><p>「A B」の前後に空白を足してみましょう。消えるのは両端だけ。AとBの間は残ります。</p></header>
+<section class="panel" aria-labelledby="try-title">
+<h2 id="try-title">品名を入れて試す</h2>
+<label for="label">試しに使う品名</label><input id="label" type="text" maxlength="120" spellcheck="false" autocomplete="off" value=" A B　 " aria-describedby="input-hint">
+<div class="presets" role="group" aria-label="入力例"><button type="button" data-example="both" aria-pressed="true">前後＋途中</button><button type="button" data-example="middle" aria-pressed="false">途中だけ</button><button type="button" data-example="only" aria-pressed="false">空白だけ</button></div>
+<p class="hint" id="input-hint">入力を変えるだけで、下の結果が更新されます。実際の品名ではなく架空の例で試してください。</p>
+</section>
+<section class="panel" aria-labelledby="result-title">
+<h2 id="result-title">前後を比べる</h2>
+<p id="status" role="status"></p>
+<div class="rows"><div class="row"><strong>処理前</strong><div id="before" class="value"></div></div><div class="row"><strong>処理後</strong><div id="after" class="value"></div></div></div>
+<div class="legend"><span><span class="space remove" aria-hidden="true">␣</span> 点線：消える空白</span><span><span class="space" aria-hidden="true">␣</span> 実線：残る空白</span></div>
+<p class="hint">␣ は半角スペース、□ は全角スペースです。画面の記号は空白を見つけるための目印で、入力を置き換えるものではありません。</p>
+</section></main>
+<script>
+'use strict';
+const examples = { both: ' A B\u3000 ', middle: 'A B', only: ' \u3000 ' };
+const markers = new Map([[' ', ['␣','半角スペース']],['\u3000',['□','全角スペース']],['\t',['⇥','タブ']]]);
+const input = document.querySelector('#label');
+const statusText = document.querySelector('#status');
+const before = document.querySelector('#before');
+const after = document.querySelector('#after');
+const presets = [...document.querySelectorAll('button[data-example]')];
+function draw(target, text, start, end) {
+  target.replaceChildren();
+  if (!text.length) {
+    const empty = document.createElement('span');
+    empty.className = 'empty';
+    empty.textContent = '（空文字）';
+    target.append(empty);
+    return;
+  }
+  Array.from(text).reduce((offset, char) => {
+    const removed = offset < start || offset >= end;
+    const marker = markers.get(char);
+    if (marker || removed || char.trim() === '') {
+      const span = document.createElement('span');
+      span.className = removed ? 'space remove' : 'space';
+      span.textContent = marker ? marker[0] : '␣';
+      span.setAttribute('aria-label', (marker ? marker[1] : '空白文字') + (removed ? '（消える）' : '（残る）'));
+      span.setAttribute('role', 'img');
+      target.append(span);
+    } else {
+      target.append(document.createTextNode(char));
+    }
+    return offset + char.length;
+  }, 0);
+}
+function render() {
+  const source = input.value;
+  const trimmed = source.trim();
+  const start = source.length - source.trimStart().length;
+  const end = start + trimmed.length;
+  const removedCount = source.length - trimmed.length;
+  statusText.textContent = !source.length ? 'まだ入力されていません。' : removedCount
+    ? '両端の空白を ' + removedCount + ' 文字削除。' + (trimmed.length ? '途中の空白はそのまま。' : '結果は空文字です。')
+    : '両端に消す空白はありません。';
+  draw(before, source, start, end);
+  draw(after, trimmed, 0, trimmed.length);
+  for (const button of presets) button.setAttribute('aria-pressed', String(source === examples[button.dataset.example]));
+}
+input.addEventListener('input', render);
+for (const button of presets) button.addEventListener('click', () => {
+  input.value = examples[button.dataset.example];
+  render();
+});
+render();
+</script>
+</html>

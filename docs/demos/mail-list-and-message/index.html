@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>展示準備の受信箱｜架空のメール</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2fa;color:#192d49;font:1rem/1.65 system-ui,sans-serif}main{max-width:60rem;padding:clamp(.75rem,4vw,1.8rem);margin:auto}header{background:#263f69;color:white;border-radius:1rem;padding:1.15rem}h1{font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.2;margin:.3rem 0}p{margin:.4rem 0}.eyebrow{letter-spacing:.06em;font-size:.85rem}.inbox{display:grid;gap:.75rem;margin-top:1rem;align-items:start}.pane{background:#fff;border:1px solid #a6b9d5;border-radius:.85rem;padding:.75rem;min-width:0}h2{font-size:1.2rem;line-height:1.3;margin:.4rem 0 .75rem;overflow-wrap:anywhere}.mail-list{list-style:none;padding:0;margin:0}.mail-list li{margin:.5rem 0}.mail-list button,#back{background:#f0f5fc;color:#203659;border:1px solid #8faaCB;border-radius:.55rem;text-align:start;font:inherit;min-height:48px;padding:.45rem .55rem}.mail-list button{display:block;width:100%;overflow-wrap:anywhere}.mail-list button[aria-current]{border-color:#254c82;background:#deebff}button:focus-visible,#subject:focus{outline:3px solid #8b401c;outline-offset:2px}.mail-list strong,.mail-list span{display:block}.row-meta{font-size:.85rem}.pill{font-weight:700}.bodytext{padding:.6rem;border-top:1px solid #c9d8ee;overflow-wrap:anywhere}.note{font-size:.9rem}@media(min-width:48rem){.inbox{grid-template-columns:minmax(14rem,1fr) minmax(0,2fr)}}
+</style><main><header><p class="eyebrow">架空の受信箱｜表示の練習</p><h1>展示準備の受信箱</h1><p>一覧の件名と本文をつなぎ、戻ったときに選んだ行を見つけます。</p></header><div class="inbox"><section class="pane" id="list" aria-labelledby="list-label"><h2 id="list-label">メール一覧</h2><p id="unread">未読 2件</p><ul class="mail-list"><li><button type="button" id="item-room" aria-controls="detail"><span class="row-meta">会場係｜09:10</span><strong>会場の入口は正面です</strong><span class="row-meta pill" id="flag-room"></span></button></li><li><button type="button" id="item-labels" aria-controls="detail"><span class="row-meta">受付係｜09:25</span><strong>ラベルを補充しました</strong><span class="row-meta pill" id="flag-labels"></span></button></li><li><button type="button" id="item-closing" aria-controls="detail"><span class="row-meta">片付け係｜10:40</span><strong>片付けの集合は16時です</strong><span class="row-meta pill" id="flag-closing"></span></button></li></ul></section><section class="pane" id="detail" aria-labelledby="subject"><button type="button" id="back">一覧へ戻る</button><h2 id="subject" tabindex="-1">会場の入口は正面です</h2><p id="from">会場係｜09:10</p><p id="body" class="bodytext">入口の案内札は正面に置きます。荷物を運ぶときは受付に声をかけてください。</p></section></div><p class="note">実際のメールを受信・送信しません。アカウント・添付なし。再読み込みで練習用の状態に戻ります。</p><noscript>表示の切り替えにはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
+const mail={"room":{"time":"09:10","from":"会場係","subject":"会場の入口は正面です","body":"入口の案内札は正面に置きます。荷物を運ぶときは受付に声をかけてください。"},"labels":{"time":"09:25","from":"受付係","subject":"ラベルを補充しました","body":"予備の名札を受付の引き出しに入れました。開場前に一度だけ数を確かめてください。"},"closing":{"time":"10:40","from":"片付け係","subject":"片付けの集合は16時です","body":"閉会の案内が終わってから、入口の看板を外します。箱は受付の机の下へ戻してください。"}};
+const wide=matchMedia("(min-width: 48rem)");
+let selected="room", detail=false;
+const opened=new Set(["room"]);
+function paint(){
+ const item=mail[selected];
+ $("list").hidden=!wide.matches&&detail;
+ $("detail").hidden=!wide.matches&&!detail;
+ $("back").hidden=wide.matches;
+ $("subject").textContent=item.subject;
+ $("from").textContent=item.from+"｜"+item.time;
+ $("body").textContent=item.body;
+ $("unread").textContent="未読 "+(Object.keys(mail).length-opened.size)+"件";
+ for(const id of Object.keys(mail)){
+  const button=$("item-"+id);
+  $("flag-"+id).textContent=(id===selected?"選択中・":"")+(opened.has(id)?"既読":"未読");
+  if(id===selected)button.setAttribute("aria-current","true");else button.removeAttribute("aria-current");
+ }
+}
+for(const id of Object.keys(mail)){
+ $("item-"+id).addEventListener("click",()=>{
+  selected=id;opened.add(id);detail=true;paint();
+  $("subject").focus();
+ });
+}
+$("back").addEventListener("click",()=>{
+ detail=false;paint();$("item-"+selected).focus();
+});
+wide.addEventListener("change",()=>{
+ const active=document.activeElement;
+ paint();
+ if($("list").hidden&&$("list").contains(active))$("subject").focus();
+ else if($("detail").hidden&&$("detail").contains(active))$("item-"+selected).focus();
+ else if($("back").hidden&&active===$("back"))$("subject").focus();
+});
+paint();</script></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>受付番号のキーボードと形式を比べる｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4fa;color:#19384e;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.25}.tag{padding:.25rem .65rem;border-radius:1rem;background:#d8e8f5;font-weight:700}.panel{background:#fff;border-radius:1.05rem;padding:clamp(.8rem,4vw,1.4rem);box-shadow:0 .55rem 1.8rem #1d405b21}.rows{display:grid;gap:.7rem}.rows article{padding:.55rem;border-radius:.65rem;border:1px solid #abc5d7}.rows h2{font-size:1.05rem;margin:.1rem 0}.rows label{display:block;font-weight:700;margin-top:.35rem}.rows input{font:inherit;min-height:48px;padding:.45rem .5rem;border:2px solid #4b697b;border-radius:.55rem;max-width:100%;width:20ch}.actions{display:flex;gap:.4rem;flex-wrap:wrap}button{font:inherit;min-height:48px;padding:.45rem .6rem;border:2px solid #235675;border-radius:.55rem;background:#fff;color:#204e69}button.primary{background:#235675;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #b54a1a;outline-offset:3px}output{overflow-wrap:anywhere;display:block}code{font-family:ui-monospace,monospace}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>数字キーボードを希望しても、数字だけにはならない</h1><p>先頭がゼロの架空の受付番号を、二つの文字入力欄で比べます。</p>
+<section class="panel" aria-label="受付番号の比較">
+<p id="hint">ルール：半角数字6桁。先頭の0も番号の一部です。実際の番号は入力しないでください。</p>
+<div class="rows">
+ <article><h2>入力方法の指定なし</h2><label for="regular">受付番号 A</label><input id="regular" type="text" autocomplete="off" aria-describedby="hint" value="000123"><output id="out-a" for="regular" aria-live="off">未確認</output></article>
+ <article><h2>数字キーボードを希望</h2><label for="numeric">受付番号 B</label><input id="numeric" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hint" value="000123"><output id="out-b" for="numeric" aria-live="off">未確認</output></article>
+</div>
+<div id="actions" class="actions" hidden>
+ <button class="primary" id="check" type="button">形式を確認</button>
+ <button data-example="good" type="button">例：000123</button>
+ <button data-example="letters" type="button">例：00A123</button>
+ <button data-example="wide" type="button">例：全角数字</button>
+ <button data-example="empty" type="button">空にする</button>
+</div>
+<p role="status" id="status">形式の確認にはJavaScriptが必要です。送信・保存は行いません。</p>
+</section></main>
+<script>
+"use strict";
+const samples={good:"000123",letters:"00A123",wide:"０００１２３",empty:""};
+function classify(value){
+ if(value==="")return "empty";
+ return value.length===6&&!/[^0-9]/.test(value)?"valid":"wrong";
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const a=$("regular"),b=$("numeric"),status=$("status"),actions=$("actions");
+ const labels={empty:"空欄です。",valid:"形式OK（半角数字6桁）",wrong:"形式NG（半角数字6桁にしてください）"};
+ function verify(){
+   const ka=classify(a.value),kb=classify(b.value);
+   $("out-a").value=(a.value?"値「"+a.value+"」：":"")+labels[ka];
+   $("out-b").value=(b.value?"値「"+b.value+"」：":"")+labels[kb];
+   status.textContent="A："+labels[ka]+" B："+labels[kb]+" 保存・送信はしていません。";
+ }
+ function changed(event){
+   $(event.target===a?"out-a":"out-b").value="変更後は未確認";
+   status.textContent="入力を変更しました。「形式を確認」を押してください。";
+ }
+ a.addEventListener("input",changed);b.addEventListener("input",changed);
+ $("check").addEventListener("click",verify);
+ for(const button of actions.querySelectorAll("[data-example]"))button.addEventListener("click",()=>{
+   a.value=b.value=samples[button.dataset.example];verify();
+ });
+ actions.hidden=false;verify();
+}
+</script></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>電子書籍風：目次とページ内しおり</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#fbf5e7;color:#302a23;--bar-height:7rem}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main,.bar-inner{width:min(100%,44rem);margin-inline:auto;padding-inline:clamp(.65rem,3vw,1.45rem)}
+main{padding-block:1.1rem 38vh}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.55rem,4.75vw,2.5rem);line-height:1.22;margin:.25rem 0}
+h2{font-size:clamp(1.25rem,3.9vw,1.65rem);line-height:1.4}
+p{line-height:1.72}
+.brand{font-size:.86rem;font-weight:800;color:#66513d}
+.intro{margin-bottom:1rem;color:#66513d}
+section{margin:1.05rem 0 1.55rem;border-top:1px solid #bc9e72;padding-top:.68rem}
+section p{margin:.7rem 0;font-family:serif;font-size:1.07rem;line-height:1.92}
+[data-reader-location]{scroll-margin-top:calc(var(--bar-height) + 1rem)}
+[data-reader-location]:focus{outline:2px solid #4a795a;outline-offset:2px}
+.bookbar{position:sticky;top:0;z-index:1;background:#f9f0da;border-bottom:1px solid #b39973;padding:.35rem 0;padding-top:calc(.35rem + env(safe-area-inset-top,0px))}
+#position{font-size:.96rem;font-weight:800}
+#announcement{font-size:.83rem;min-height:1.35em;color:#604a37}
+.controls{display:flex;gap:.32rem;flex-wrap:wrap;margin:.32rem 0 .1rem}
+button{max-width:100%;min-height:44px;font:inherit;font-weight:750;color:#423325;background:#fffaf0;border:1px solid #a28663;border-radius:.48rem;padding:.24rem .58rem;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #8a3833;outline-offset:2px}
+button:disabled{opacity:.72;cursor:default}
+button[hidden],.controls[hidden],nav[hidden]{display:none}
+dialog{position:fixed;inset:auto 0 0;width:min(100%,35rem);max-width:100%;max-height:72vh;max-height:72dvh;overflow:auto;margin:0 auto;padding:.68rem;border:1px solid #9a825f;border-radius:.85rem .85rem 0 0;background:#fffaf0;color:inherit;padding-bottom:calc(.68rem + env(safe-area-inset-bottom,0px))}
+dialog::backdrop{background:#29201583}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap}
+dialog ol{list-style:none;padding:0;margin:.4rem 0 0;display:grid;gap:.28rem}
+dialog li button{width:100%;text-align:left}
+dialog li button[aria-current="location"]{background:#e1eedc;border-color:#537351}
+dialog li button[aria-current="location"]::after{content:"（現在の章）"}
+#fallback a{color:#374d33}
+</style>
+</head>
+<body>
+<div class="bookbar" id="bookbar">
+ <div class="bar-inner">
+  <p id="position">第1章の見出し（全4章）</p>
+  <div class="controls" id="reader-controls" hidden>
+    <button type="button" id="open-contents" aria-haspopup="dialog" aria-controls="contents" hidden>目次を開く</button>
+    <button type="button" id="save">ここにしおり</button>
+    <button type="button" id="resume" disabled>しおりへ戻る</button>
+  </div>
+  <p id="announcement" role="status"></p>
+ </div>
+</div>
+<main>
+  <p class="brand">架空の短編 ／ 読書画面の教材</p>
+  <h1>青灯台図書室のしおり</h1>
+  <p class="intro">四つの短い章を読み、目次で移動した後にしおりへ戻ります。しおりはこのページを開いている間だけ使えます。</p>
+  <nav id="fallback" aria-label="ページ内目次">
+    <ol><li><a href="#chapter-1">第1章　閉館の札</a></li><li><a href="#chapter-2">第2章　窓辺の一冊</a></li><li><a href="#chapter-3">第3章　青い窓</a></li><li><a href="#chapter-4">第4章　翌朝の机</a></li></ol>
+  </nav>
+  <section aria-labelledby="chapter-1">
+    <h2 id="chapter-1" tabindex="-1" data-reader-location data-chapter="1" data-label="第1章の見出し">第1章　閉館の札</h2>
+    <p id="p-1-1" tabindex="-1" data-reader-location data-chapter="1" data-label="第1章・第1段落">夕方、青灯台図書室の入口に、閉館まで残り十分の札が下がった。窓際の机では、本を返しに来た人が、借り直す一冊を決められずに目次を眺めていた。</p>
+    <p id="p-1-2" tabindex="-1" data-reader-location data-chapter="1" data-label="第1章・第2段落">棚の端に、薄い紙のしおりが入った箱があった。紙には題名も広告もなく、上端に鉛筆で日付を書くための線が一本だけ引かれていた。</p>
+    <p id="p-1-3" tabindex="-1" data-reader-location data-chapter="1" data-label="第1章・第3段落">受付の人は、目次を指で追いながら「この章まで読んだら、しおりを置いておけば明日もすぐ読めますよ」と言った。本を閉じても、途中の場所まで消えるわけではない。</p>
+  </section>
+  <section aria-labelledby="chapter-2">
+    <h2 id="chapter-2" tabindex="-1" data-reader-location data-chapter="2" data-label="第2章の見出し">第2章　窓辺の一冊</h2>
+    <p id="p-2-1" tabindex="-1" data-reader-location data-chapter="2" data-label="第2章・第1段落">閉館の直前、窓が少し赤くなった。薄い冊子を開くと、四つの章に一つずつ、灯台の窓から何が見えるかが書かれていた。</p>
+    <p id="p-2-2" tabindex="-1" data-reader-location data-chapter="2" data-label="第2章・第2段落">二つ目の章には、入口から窓までの距離を「五歩」とだけ書いてある。読者はその短い説明を読んだあと、最初の章に戻って、入口がどちらにあるかを図で確かめた。</p>
+    <p id="p-2-3" tabindex="-1" data-reader-location data-chapter="2" data-label="第2章・第3段落">見返した章は読み終わった場所ではない。確認したらすぐ二つ目の章に戻れるように、折り目を付けず、紙のしおりを置いた。</p>
+  </section>
+  <section aria-labelledby="chapter-3">
+    <h2 id="chapter-3" tabindex="-1" data-reader-location data-chapter="3" data-label="第3章の見出し">第3章　青い窓</h2>
+    <p id="p-3-1" tabindex="-1" data-reader-location data-chapter="3" data-label="第3章・第1段落">三つ目の章は、窓から見える海ではなく、室内を描いていた。机の上のガラス瓶は空で、外が暗くなるにつれてガラスに部屋の照明が映り始めた。</p>
+    <p id="p-3-2" tabindex="-1" data-reader-location data-chapter="3" data-label="第3章・第2段落">読み進めると、瓶の横に三枚の紙が置かれていた。最初の一枚だけに、翌日の来訪者へ短い案内が書かれている。続きは、ここから読めばよいと思った。</p>
+    <p id="p-3-3" tabindex="-1" data-reader-location data-chapter="3" data-label="第3章・第3段落">受付から閉館の声が聞こえた。読者はその段落に紙を挟み、ばらばらの紙を元の順に戻した。しおりが示したのは、章のはじめではなく、続きの場所だった。</p>
+  </section>
+  <section aria-labelledby="chapter-4">
+    <h2 id="chapter-4" tabindex="-1" data-reader-location data-chapter="4" data-label="第4章の見出し">第4章　翌朝の机</h2>
+    <p id="p-4-1" tabindex="-1" data-reader-location data-chapter="4" data-label="第4章・第1段落">次の朝、同じ机は空いていた。読者は一度、冊子のいちばん後ろを開き、ページ数を見た。それから、しおりが入っているところへ戻った。</p>
+    <p id="p-4-2" tabindex="-1" data-reader-location data-chapter="4" data-label="第4章・第2段落">昨夜の短い案内は、続く段落の書き出しとつながっていた。初めから読み直さなくても、何を見ていたか思い出せた。</p>
+    <p id="p-4-3" tabindex="-1" data-reader-location data-chapter="4" data-label="第4章・第3段落">冊子には、今日も新しい線が引かれていなかった。場所を思い出すのに必要だったのは、いつでも確かめられる目次と、途中の段落に戻るための一枚だった。</p>
+  </section>
+</main>
+<dialog id="contents" aria-labelledby="contents-title">
+  <div class="dialog-head"><h2 id="contents-title">目次</h2><button type="button" id="close-contents" autofocus>目次を閉じる</button></div>
+  <ol><li><button type="button" data-target="chapter-1">第1章　閉館の札</button></li><li><button type="button" data-target="chapter-2">第2章　窓辺の一冊</button></li><li><button type="button" data-target="chapter-3">第3章　青い窓</button></li><li><button type="button" data-target="chapter-4">第4章　翌朝の机</button></li></ol>
+</dialog>
+<script>
+const anchors = [...document.querySelectorAll("[data-reader-location]")];
+const popup = document.querySelector("#contents");
+const openContents = document.querySelector("#open-contents");
+const closeContents = document.querySelector("#close-contents");
+const fallback = document.querySelector("#fallback");
+const controls = document.querySelector("#reader-controls");
+const bookbar = document.querySelector("#bookbar");
+const tocButtons = [...document.querySelectorAll("button[data-target]")];
+const position = document.querySelector("#position");
+const save = document.querySelector("#save");
+const resume = document.querySelector("#resume");
+const announcement = document.querySelector("#announcement");
+let mark = null;
+let pendingChapter = null;
+
+function markToolbarHeight() {
+  const height = Math.ceil(bookbar.getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--bar-height", height + "px");
+}
+
+function locationAtTop() {
+  // このデモでは、上の操作欄を除いた、読み始める線にいちばん近い見出し・段落を選ぶ。
+  let current = anchors[0];
+  const readingLine = Math.max(0, bookbar.getBoundingClientRect().bottom) + 22;
+  for (const node of anchors) {
+    if (node.getBoundingClientRect().top <= readingLine) current = node;
+    else break;
+  }
+  return current;
+}
+
+function showPosition(node) {
+  position.textContent = node.dataset.label + "（全4章）";
+  for (const b of tocButtons) {
+    if (b.dataset.target === "chapter-" + node.dataset.chapter) b.setAttribute("aria-current", "location");
+    else b.removeAttribute("aria-current");
+  }
+}
+
+function jumpTo(node) {
+  if (!node) return;
+  node.focus({preventScroll:true});
+  node.scrollIntoView({block:"start", behavior:"auto"});
+  showPosition(node);
+}
+
+save.addEventListener("click", () => {
+  // 外へ保存せず、このページのメモリーに要素一つの参照だけを持つ。
+  mark = locationAtTop();
+  resume.disabled = false;
+  resume.textContent = "しおりへ：" + mark.dataset.label;
+  announcement.textContent = mark.dataset.label + "にしおりを置きました。";
+  markToolbarHeight();
+});
+resume.addEventListener("click", () => {
+  if (!mark) return;
+  jumpTo(mark);
+  announcement.textContent = mark.dataset.label + "に戻りました。";
+});
+let scheduled = false;
+window.addEventListener("scroll", () => {
+  if (scheduled) return;
+  scheduled = true;
+  window.requestAnimationFrame(() => {
+    scheduled = false;
+    showPosition(locationAtTop());
+  });
+}, {passive:true});
+window.addEventListener("resize", markToolbarHeight);
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(markToolbarHeight).observe(bookbar, {box:"border-box"});
+}
+
+if (typeof popup.showModal === "function") {
+  fallback.hidden = true;
+  openContents.hidden = false;
+  openContents.addEventListener("click", () => {
+    pendingChapter = null;
+    if (!popup.open) popup.showModal();
+  });
+  closeContents.addEventListener("click", () => popup.close());
+  for (const button of tocButtons) {
+    button.addEventListener("click", () => {
+      pendingChapter = document.getElementById(button.dataset.target);
+      popup.close();
+    });
+  }
+  // Escや閉じるだけなら目次へ。章を選んだときは選んだ見出しへ戻す。
+  popup.addEventListener("close", () => {
+    const target = pendingChapter;
+    pendingChapter = null;
+    if (target) {
+      jumpTo(target);
+      announcement.textContent = target.dataset.label + "を開きました。";
+    } else {
+      openContents.focus();
+    }
+  });
+}
+controls.hidden = false;
+markToolbarHeight();
+showPosition(locationAtTop());
+</script>
+</body>
+</html>

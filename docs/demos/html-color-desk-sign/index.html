@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ブラウザーで案内札の色を試す</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f3;color:#183331;font:1.05rem/1.55 system-ui,sans-serif}main{max-width:47rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.55rem);line-height:1.25}.badge{font-size:.93rem;background:#dae9e7;border-radius:2rem;padding:.3em .75em;font-weight:700}.panel{background:white;border-radius:1.2rem;padding:clamp(.9rem,4vw,1.6rem);box-shadow:0 .6rem 1.8rem #17373617}.controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.controls label{font-weight:700}input[type=color],button{min-height:48px;border:2px solid #365955;border-radius:.65rem;background:#fff;color:#173a36;padding:.45rem .65rem;font:inherit;cursor:pointer}input[type=color]{width:5rem;padding:.25rem}:focus-visible{outline:3px solid #a64320;outline-offset:3px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}.card{border:1px solid #b7c9c8;border-radius:.85rem;overflow:hidden}.card h2,.card aside{margin:.45rem .6rem;font-size:1rem}.sample{min-height:8rem;padding:.6rem;display:grid;place-items:center;background:#1e6871}.sample strong{display:inline-block;background:#fff;color:#163536;padding:.45rem .6rem;border-radius:.4rem;text-align:center}.mono{font-family:ui-monospace,monospace;font-weight:700}.info{margin-top:1rem;font-size:.95rem}[hidden]{display:none!important}
+</style>
+<main><p class="badge">Daily Code · HTML</p><h1>案内札の背景色を試す</h1><p>札の文字はそのまま。色を選び、元の背景と今の背景を見比べます。</p>
+<section class="panel" aria-label="配色見本"><div class="controls" id="tools" hidden>
+  <label for="pick" id="pickLabel">ブラウザーで色を選ぶ</label><input id="pick" type="color" value="#1e6871" aria-describedby="help">
+  <button type="button" id="example">例：明るい黄</button><button type="button" id="reset">元の色に戻す</button>
+</div>
+<p id="help">色選択画面は端末によって異なります。開きにくいときは例のボタンを使えます。</p>
+<div class="cards">
+ <article class="card"><h2>元の色</h2><div class="sample"><strong>受付はこちら</strong></div><aside class="mono">#1E6871</aside></article>
+ <article class="card"><h2>選んだ色</h2><div class="sample" id="candidate"><strong>受付はこちら</strong></div><aside class="mono"><output for="pick" id="code" aria-live="off">#1E6871</output></aside></article>
+</div>
+<p id="status" role="status">確定した色は元の色と同じです。</p>
+<p class="info">文字は白い札の上に固定しています。文字を選んだ背景に直接載せるデザインでは、文字色との組み合わせを別に確認してください。</p>
+<noscript><p>切り替えにはJavaScriptが必要です。元の配色は上の見本で確認できます。</p></noscript>
+</section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const start="#1e6871", demo="#fbbf24";
+const picker=$("pick"),sample=$("candidate"),code=$("code"),state=$("status");
+const normalize=value=>/^#[\da-f]{6}$/i.test(value)?value.toLowerCase():null;
+function paint(value,announce){
+ const c=normalize(value);
+ if(!c){
+   if(announce)state.textContent="この教材は # で始まる6桁の色だけを表示します。前の表示を残しています。";
+   return;
+ }
+ sample.style.backgroundColor=c;
+ code.value=c.toUpperCase();
+ if(announce)state.textContent=c===start?"確定した色は元の色と同じです。":"元の色と異なります。確定した色は "+c.toUpperCase()+" です。";
+}
+function choose(value){picker.value=value;paint(value,true);}
+$("tools").hidden=false;
+if(picker.type!=="color"){
+ picker.hidden=true;$("pickLabel").hidden=true;
+ $("help").textContent="標準の色入力が使えないため、例と元の色のボタンで比べます。";
+}
+picker.addEventListener("input",()=>paint(picker.value,false));
+picker.addEventListener("change",()=>paint(picker.value,true));
+$("example").addEventListener("click",()=>choose(demo));
+$("reset").addEventListener("click",()=>choose(start));
+</script></html>

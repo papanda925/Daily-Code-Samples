@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>0.1 + 0.2 を照合する | Daily Code</title>
+<script defer src="vendor/big.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root{color-scheme:light;--ink:#172848;--dim:#395170;--edge:#a6bbd8;--bg:#edf4fc;--blue:#183d7c;--violet:#56388a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:68rem;padding:clamp(.8rem,3vw,2rem);margin:auto}
+header{background:#142a54;color:#fff;padding:clamp(1rem,4vw,2.2rem);border-radius:1.25rem}
+h1,h2{line-height:1.2;margin:.3em 0 .6em}h1{font-size:clamp(1.75rem,6vw,2.9rem)}
+p{margin:.25em 0 .65em}.kicker{font-weight:750;letter-spacing:.08em}.card{border-radius:1rem;background:#fff;border:1px solid var(--edge);padding:1rem;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+input,button{font:inherit;min-height:44px}input{border:1px solid #657fa4;border-radius:.55rem;padding:.4rem .65rem;width:100%;color:var(--ink);background:white}
+label,.chip{font-weight:700}.examples{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+button{border:0;background:var(--blue);color:white;font-weight:700;border-radius:.55rem;padding:.5rem .8rem;cursor:pointer}
+button.secondary{background:#e7eefb;color:#142f5d}button:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid #9a4200;outline-offset:2px}
+.tile{padding:.75rem;border-radius:.75rem;background:#e8f0fc;min-width:0}.tile.exact{background:#f1eafa}
+.tile output{display:block;font:700 clamp(1rem,3vw,1.4rem)/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+.status{color:var(--dim)}.tile h2{font-size:1.2rem}
+@media(max-width:570px){.grid,.results{grid-template-columns:1fr}#calculate{width:100%;margin-top:.55rem}}
+</style>
+</head>
+<body><main>
+<header>
+<p class="kicker">DAILY CODE · BIG.JS 7.0.1</p>
+<h1>0.1 + 0.2 を照合する</h1>
+<p>二つの材料の長さを足して、指定の長さと一致するか比較します。単位はメートル、値は架空です。</p>
+</header>
+<section class="card">
+<h2>入力：数値の例を選ぶ</h2>
+<div id="examples" class="examples">
+<button class="secondary" type="button" data-case="tenths" disabled>0.1 + 0.2</button>
+<button class="secondary" type="button" data-case="quarters" disabled>0.25 + 0.5</button>
+<button class="secondary" type="button" data-case="shortage" disabled>0.1 + 0.18</button>
+</div>
+<div class="grid">
+<div><label for="length-a">材料 A（m）</label><input id="length-a" type="text" inputmode="decimal" value="0.1" maxlength="23" autocomplete="off"></div>
+<div><label for="length-b">材料 B（m）</label><input id="length-b" type="text" inputmode="decimal" value="0.2" maxlength="23" autocomplete="off"></div>
+<div><label for="target">照合値（m）</label><input id="target" type="text" inputmode="decimal" value="0.3" maxlength="23" autocomplete="off"></div>
+</div>
+<p id="hint" class="status">半角の小数。整数部6桁・小数部12桁まで。単位は入力しません。</p>
+<button id="calculate" type="button" disabled>合計と一致を比べる</button>
+<noscript><p>この教材の操作にはJavaScriptが必要です。</p></noscript>
+</section>
+<section class="card" aria-labelledby="results" aria-live="polite" aria-atomic="true">
+<h2 id="results">結果：同じ入力を二つの経路で計算</h2>
+<p class="status" id="status">計算を初期化しています。表示されない場合は app.js の配置をご確認ください。</p>
+<div class="results">
+<div class="tile"><h2>JavaScript Number</h2><output id="number">—</output><p class="chip" id="number-match">判定なし</p></div>
+<div class="tile exact"><h2>Big.js（文字列入力）</h2><output id="decimal">—</output><p class="chip" id="decimal-match">判定なし</p></div>
+</div>
+</section>
+<p class="status">デモは数の比較用です。測定のばらつきや、材料を切ったときの減りは計算しません。</p>
+</main></body></html>

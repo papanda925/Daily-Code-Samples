@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スクリーンと通路で座席を選ぶ</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#fff6ed;background:#17121b;}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+main{width:min(100%,44rem);margin-inline:auto;padding:clamp(.5rem,3vw,1.5rem)}
+.eyebrow{font-weight:750;color:#ffd3a1;letter-spacing:.07em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.45rem,5vw,2.35rem);line-height:1.25}
+p{line-height:1.55}
+header,.hall,.summary{margin-block-end:.8rem}
+header p{margin-block-start:.5rem;color:#eeddec}
+.hall,.summary{background:#2a2131;border:1px solid #826484;border-radius:.85rem;padding:clamp(.25rem,2.2vw,1rem)}
+.screen{display:block;border-top:4px solid #fbbf91;background:#52332e;border-radius:33% 33% .35rem .35rem;text-align:center;padding:.5rem;color:#fff6ed;font-weight:750;margin-block:.25rem .75rem}
+.map-heading{font-size:1rem;margin-bottom:.45rem}
+.seat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(.4rem,.38fr) repeat(3,minmax(0,1fr));gap:clamp(.125rem,.65vw,.4rem);margin-block:.35rem;}
+.aisle{grid-column:4;background:repeating-linear-gradient(0deg,#786174 0 3px,transparent 3px 9px);border-radius:2px;min-width:.4rem}
+button{background:#392b45;color:#fff6ed;border:1px solid #b6a0c8;border-radius:.45rem;min-height:48px;min-width:0;padding:.15rem 0;font:inherit;cursor:pointer}
+button[data-seat]{display:grid;place-content:center;text-align:center;font-size:clamp(.72rem,2.6vw,1rem);line-height:1.25;overflow-wrap:anywhere}
+.kind{font-size:clamp(.65rem,2vw,.83rem)}
+button[aria-pressed="true"]{border-color:#ffe6a0;background:#725324;color:#fff3ce;border-width:2px}
+button[data-reason]{background:#343240;border-style:dashed;color:#e8ddec;cursor:default}
+button:focus-visible{outline:2px solid #9ff9e2;outline-offset:1px}
+.summary{position:sticky;bottom:0;box-shadow:0 -.25rem .9rem #17121b9c;z-index:1;margin-block-end:0}
+.summary h2{font-size:1rem}
+.metrics{display:flex;gap:.25rem 1rem;flex-wrap:wrap;margin:.3rem 0;font-weight:750}
+#notice{color:#ffe4a4;min-block-size:1.6em;margin-block:.25rem}
+#reset{padding:.25rem .8rem}
+#reset[aria-disabled="true"]{color:#ded0df;background:#383240;cursor:default}
+.small{color:#eeddec;font-size:.86rem;margin-block:.35rem}
+@media(max-height:27rem){.summary{position:static}}
+html{scroll-padding-bottom:12rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">座席の選び方を試す教材</p>
+    <h1>スクリーンと通路から、座席を選ぶ</h1>
+    <p>空いた席を一つ選び、席番号・席数・仮の料金を確かめます。予約や購入は行いません。</p>
+  </header>
+  <section class="hall" aria-labelledby="map-title">
+    <p class="screen">スクリーン（A列側）</p>
+    <h2 class="map-heading" id="map-title">座席表</h2>
+    <p class="small">3番と4番の間に縦の通路があります。「× 満席」「× 点検中」の席は選べません。</p>
+      <div class="seat-row" role="group" aria-label="A列">
+        <button type="button" data-seat="A1" aria-pressed="false" aria-label="A1"><strong>A1</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="A2" aria-pressed="false" aria-label="A2"><strong>A2</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="A3" data-reason="満席" aria-disabled="true" aria-label="A3、満席のため選択できません"><strong>A3</strong><span class="kind" aria-hidden="true">× 満席</span></button>
+        <span class="aisle" aria-hidden="true"></span>
+        <button type="button" data-seat="A4" aria-pressed="false" aria-label="A4"><strong>A4</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="A5" aria-pressed="false" aria-label="A5"><strong>A5</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="A6" aria-pressed="false" aria-label="A6"><strong>A6</strong><span class="kind" aria-hidden="true">空席</span></button>
+      </div>
+      <div class="seat-row" role="group" aria-label="B列">
+        <button type="button" data-seat="B1" aria-pressed="false" aria-label="B1"><strong>B1</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="B2" aria-pressed="false" aria-label="B2"><strong>B2</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="B3" aria-pressed="false" aria-label="B3"><strong>B3</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <span class="aisle" aria-hidden="true"></span>
+        <button type="button" data-seat="B4" data-reason="満席" aria-disabled="true" aria-label="B4、満席のため選択できません"><strong>B4</strong><span class="kind" aria-hidden="true">× 満席</span></button>
+        <button type="button" data-seat="B5" aria-pressed="false" aria-label="B5"><strong>B5</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="B6" aria-pressed="false" aria-label="B6"><strong>B6</strong><span class="kind" aria-hidden="true">空席</span></button>
+      </div>
+      <div class="seat-row" role="group" aria-label="C列">
+        <button type="button" data-seat="C1" aria-pressed="false" aria-label="C1"><strong>C1</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="C2" data-reason="点検中" aria-disabled="true" aria-label="C2、点検中のため選択できません"><strong>C2</strong><span class="kind" aria-hidden="true">× 点検中</span></button>
+        <button type="button" data-seat="C3" aria-pressed="false" aria-label="C3"><strong>C3</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <span class="aisle" aria-hidden="true"></span>
+        <button type="button" data-seat="C4" aria-pressed="false" aria-label="C4"><strong>C4</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="C5" aria-pressed="false" aria-label="C5"><strong>C5</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="C6" aria-pressed="false" aria-label="C6"><strong>C6</strong><span class="kind" aria-hidden="true">空席</span></button>
+      </div>
+      <div class="seat-row" role="group" aria-label="D列">
+        <button type="button" data-seat="D1" aria-pressed="false" aria-label="D1"><strong>D1</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="D2" aria-pressed="false" aria-label="D2"><strong>D2</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="D3" aria-pressed="false" aria-label="D3"><strong>D3</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <span class="aisle" aria-hidden="true"></span>
+        <button type="button" data-seat="D4" aria-pressed="false" aria-label="D4"><strong>D4</strong><span class="kind" aria-hidden="true">空席</span></button>
+        <button type="button" data-seat="D5" data-reason="満席" aria-disabled="true" aria-label="D5、満席のため選択できません"><strong>D5</strong><span class="kind" aria-hidden="true">× 満席</span></button>
+        <button type="button" data-seat="D6" aria-pressed="false" aria-label="D6"><strong>D6</strong><span class="kind" aria-hidden="true">空席</span></button>
+      </div>
+    <noscript><p>選択を試すにはJavaScriptを有効にしてください。座席表はこのまま読めます。</p></noscript>
+  </section>
+  <section class="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title">選択の確認（架空料金）</h2>
+    <p class="metrics"><span>選択：<strong id="chosen">なし・0席</strong></span><span>合計：<strong id="total">0 円</strong></span></p>
+    <p id="notice" role="status">座席を一つ選んでください。</p>
+    <button type="button" id="reset" aria-disabled="true">選択を解除</button>
+  </section>
+</main>
+<script>
+const unitPrice = 1200; // 架空料金。カードや通信先には何も送信しない。
+const seats = [...document.querySelectorAll("button[data-seat]")];
+const notice = document.querySelector("#notice");
+const chosen = document.querySelector("#chosen");
+const total = document.querySelector("#total");
+const reset = document.querySelector("#reset");
+let selected = null;
+
+function renderSelection() {
+  for (const seat of seats) {
+    if (seat.dataset.reason) continue;
+    const active = seat === selected;
+    seat.setAttribute("aria-pressed", String(active));
+    seat.querySelector(".kind").textContent = active ? "選択中" : "空席";
+  }
+  chosen.textContent = selected ? selected.dataset.seat + "・1席" : "なし・0席";
+  total.textContent = (selected ? unitPrice : 0).toLocaleString("ja-JP") + " 円";
+  reset.setAttribute("aria-disabled", String(!selected));
+}
+
+function chooseSeat(seat) {
+  // aria-disabled は意味だけを伝えるため、選択しない処理はここに書く。
+  if (seat.dataset.reason) {
+    notice.textContent = seat.dataset.seat + "は" + seat.dataset.reason + "のため選べません。";
+    return;
+  }
+  if (selected === seat) {
+    clearSelection();
+    return;
+  }
+  selected = seat;
+  renderSelection();
+  notice.textContent = seat.dataset.seat + "を選びました。";
+}
+
+function clearSelection() {
+  if (!selected) return;
+  const old = selected.dataset.seat;
+  selected = null;
+  renderSelection();
+  notice.textContent = old + "の選択を解除しました。";
+}
+
+for (const seat of seats) {
+  seat.addEventListener("click", () => chooseSeat(seat));
+}
+reset.addEventListener("click", clearSelection);
+renderSelection();
+</script>
+</body>
+</html>

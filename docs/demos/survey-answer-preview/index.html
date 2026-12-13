@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回答の見直し｜社内ミニ勉強会</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef5f2;color:#15352d;font:1rem/1.65 system-ui,sans-serif}main{max-width:42rem;margin:auto;padding:clamp(.9rem,4vw,2rem)}header{background:#164b3e;color:white;padding:1.35rem;border-radius:1.2rem}h1{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.2;margin:.35em 0}p{margin:.4rem 0}.kicker{letter-spacing:.08em;font-size:.85rem}section,aside{margin-top:1rem;background:#fff;border:1px solid #a5c5ba;border-radius:1rem;padding:1rem}h2{margin:0 0 .6rem;font-size:1.28rem}fieldset{margin:0 0 .9rem;padding:.6rem;border:1px solid #a5c5ba;border-radius:.7rem;min-inline-size:0}legend{font-weight:700}label.option{display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.4rem .55rem;background:#e9f3ef;margin:.35rem 0;border-radius:.6rem;cursor:pointer}input{width:1.3rem;height:1.3rem;flex:none}button,select{min-height:48px;padding:.5rem .75rem;border:1px solid #285849;border-radius:.6rem;font:inherit}button{background:#175844;color:white;font-weight:700;cursor:pointer}select{display:block;width:100%;background:white;color:inherit;margin:.4rem 0 1rem}button:focus-visible,input:focus-visible,select:focus-visible,h2:focus{outline:3px solid #a1471c;outline-offset:3px}dl{margin:.7rem 0}dl div{background:#edf5f1;border-radius:.65rem;padding:.55rem .7rem;margin:.45rem 0}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}.stage{font-weight:700;color:#285849}.note{font-size:.9rem}
+</style><main><header><p class="kicker">架空の社内ミニ勉強会</p><h1>回答の見直し</h1><p>選んだ内容を、質問ごとのカードで読み返します。</p></header><aside><p><strong>練習用：</strong>回答は送信・保存されません。再読み込みすれば初期値に戻ります。</p></aside><section id="answer"><p class="stage">1 / 2　入力</p><h2>希望を選ぶ</h2><fieldset><legend>希望の時間帯</legend><label class="option"><input name="preferred-time" type="radio" id="morning">午前</label><label class="option"><input name="preferred-time" type="radio" id="afternoon">午後</label></fieldset><fieldset><legend>聞きたい題材（いくつでも）</legend><label class="option"><input type="checkbox" id="documents">書類の整理</label><label class="option"><input type="checkbox" id="meeting">会議の準備</label><label class="option"><input type="checkbox" id="files">ファイル共有</label></fieldset><label for="length"><strong>希望の長さ</strong></label><select id="length"><option value="">長さを選ぶ</option><option value="short">15分</option><option value="long">30分</option></select><button type="button" id="review">回答を見直す</button></section><section id="preview" hidden><p class="stage">2 / 2　確認（未送信）</p><h2 id="preview-heading" tabindex="-1">あなたが選んだ回答</h2><dl><div><dt>希望の時間帯</dt><dd id="show-time"></dd></div><div><dt>聞きたい題材</dt><dd id="show-topics"></dd></div><div><dt>希望の長さ</dt><dd id="show-length"></dd></div></dl><p class="note">確認はここまでです。送信するボタンはありません。</p><button type="button" id="edit">入力へ戻る</button></section><noscript>切り替えにはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
+const topics=[["documents","書類の整理"],["meeting","会議の準備"],["files","ファイル共有"]];
+function openPreview(){
+ $("show-time").textContent=$("morning").checked?"午前":$("afternoon").checked?"午後":"まだ選んでいません";
+ const chosen=topics.filter(([id])=>$(id).checked).map(([,label])=>label);
+ $("show-topics").textContent=chosen.length?chosen.join("、"):"選んだ題材はありません";
+ $("show-length").textContent=$("length").value==="short"?"15分":$("length").value==="long"?"30分":"まだ選んでいません";
+ $("answer").hidden=true;
+ $("preview").hidden=false;
+ $("preview-heading").focus();
+}
+$("review").addEventListener("click",openPreview);
+$("edit").addEventListener("click",()=>{
+ $("preview").hidden=true;
+ $("answer").hidden=false;
+ $("review").focus();
+});</script></html>

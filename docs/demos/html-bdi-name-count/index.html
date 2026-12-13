@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>名前と件数の読み順を比べる｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1fb;color:#272d54;font:1.05rem/1.65 system-ui,sans-serif}main{padding:clamp(.8rem,4vw,2.5rem);max-width:44rem;margin:auto}h1{font-size:clamp(1.48rem,5vw,2.5rem);line-height:1.2}.tag{background:#dde3fa;padding:.25rem .7rem;border-radius:1rem;font-weight:bold}.panel{background:white;padding:clamp(.8rem,4vw,1.4rem);border-radius:1rem;box-shadow:0 .5rem 1.8rem #26345f1c}.cards{display:grid;gap:.65rem}.cards article{padding:.55rem .75rem;border:1px solid #aebbd8;border-radius:.7rem;background:#f1f4fc}.cards h2{font-size:1rem;margin:.15rem 0}.line{font-size:clamp(1.15rem,4.5vw,1.75rem);margin:.25rem 0}.line span,.line bdi{color:#164d64;font-weight:700}button{min-height:48px;padding:.5rem .7rem;font:inherit;border:2px solid #314788;background:white;color:#314788;border-radius:.6rem}button[aria-pressed=true]{background:#314788;color:#fff}button:focus-visible{outline:3px solid #ad451a;outline-offset:3px}[hidden]{display:none!important}dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem .8rem}dd{margin:0}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>名前の向きで、件数の位置はどう変わる？</h1><p>日本語の一覧に架空の担当名を入れ、名前だけを分けて扱う場合と比べます。</p>
+<section class="panel" aria-label="名前と件数の比較">
+<button type="button" id="toggle" aria-pressed="false" hidden>英字の名前に切り替える</button>
+<p id="variant">名前の例：右から左に書く文字</p>
+<div class="cards">
+ <article><h2>囲まない：普通の span</h2><p class="line" id="plain-line" dir="ltr">担当 <span id="plain-name">نيرا</span>: 3 件</p></article>
+ <article><h2>名前だけ bdi で囲む</h2><p class="line" id="safe-line" dir="ltr">担当 <bdi id="safe-name">نيرا</bdi>: 3 件</p></article>
+</div>
+<dl><dt>元の名前</dt><dd><bdi id="original">نيرا</bdi></dd><dt>元の件数</dt><dd>3 件</dd></dl>
+<p id="status" role="status">名前は架空です。件数は変わりません。</p>
+</section></main>
+<script>
+"use strict";
+const fixtures={rtl:"نيرا",ltr:"Nira"};
+const lineFor=name=>"担当 "+name+": 3 件";
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const toggle=$("toggle");
+ function render(ltr){
+   const name=ltr?fixtures.ltr:fixtures.rtl;
+   $("plain-name").textContent=$("safe-name").textContent=$("original").textContent=name;
+   $("variant").textContent=ltr?"名前の例：左から右に書く英字":"名前の例：右から左に書く文字";
+   toggle.setAttribute("aria-pressed",String(ltr));
+   const same=$("plain-line").textContent===lineFor(name)&&$("safe-line").textContent===lineFor(name);
+   $("status").textContent=same?"元の表示文字列は両方とも一致。件数は3件です。":"表示の元になる文字列が一致しません。";
+ }
+ render(false);toggle.hidden=false;
+ toggle.addEventListener("click",()=>render(toggle.getAttribute("aria-pressed")!=="true"));
+}
+</script></html>

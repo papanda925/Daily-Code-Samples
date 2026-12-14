@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GIFを1コマずつ見る｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4fa;color:#173c50;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.2}.tag{background:#d4edf1;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.panel{background:white;border-radius:1rem;padding:clamp(.85rem,4vw,1.5rem);box-shadow:0 .5rem 1.7rem #244e6120}.buttons{display:flex;gap:.48rem;flex-wrap:wrap;margin:.55rem 0}button{min-height:48px;font:inherit;color:#174c61;border:2px solid #285e73;border-radius:.55rem;padding:.45rem .6rem;background:#fff}button[aria-pressed=true]{background:#174c61;color:#fff}button:focus-visible{outline:3px solid #a74619;outline-offset:3px}button:disabled{background:#edf2f4;color:#516a79;border-color:#91a7b2}canvas{display:block;width:min(100%,22rem);height:auto;image-rendering:pixelated;border-radius:.5rem;background:#e2f0f0}output{font-weight:700}
+</style>
+<main><p><span class="tag">Daily Code · JavaScript</span></p><h1>動くGIFの「2コマ目」だけを見る</h1><p>四角が左・中央・右へ進む、架空の3コマを使います。自動では再生せず、見たいコマを選びます。</p>
+<section class="panel" aria-label="GIFフレームの比較">
+<button type="button" id="mode" disabled>実APIを試す／模擬に戻す</button>
+<p id="status" role="status">JavaScriptを有効にすると比較できます。</p>
+<div class="buttons" id="frames">
+ <button type="button" data-index="0" aria-pressed="false" disabled>1コマ目</button>
+ <button type="button" data-index="1" aria-pressed="false" disabled>2コマ目</button>
+ <button type="button" data-index="2" aria-pressed="false" disabled>3コマ目</button>
+</div>
+<canvas id="canvas" width="48" height="32" role="img" aria-label="選んだコマの見本">表示できない場合は、下のコマ番号と位置の説明を参照してください。</canvas>
+<p><output id="description">未表示</output></p>
+<p>実APIは同梱したGIFのコマを復号します。模擬は位置の見本をCanvasに描くだけで、GIFを読みません。</p>
+</section></main>
+<script>
+"use strict";
+const MIME="image/gif";
+const gifData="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";
+const positions=["左","中央","右"];
+function mockFrame(ctx,index){
+ ctx.fillStyle="#d3f1ea";ctx.fillRect(0,0,48,32);
+ ctx.fillStyle="#a5cac6";ctx.fillRect(0,24,48,8);
+ ctx.fillStyle="#ba432b";ctx.fillRect(5+index*14,10,8,10);
+}
+async function unpack(decoder,ctx,index){
+ const {image}=await decoder.decode({frameIndex:index,completeFramesOnly:true});
+ try{ctx.drawImage(image,0,0,48,32);}
+ finally{image.close();}
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const ctx=$("canvas").getContext("2d"), toggle=$("mode"), status=$("status"), description=$("description");
+ const buttons=[...$("frames").querySelectorAll("button")];
+ const available=globalThis.isSecureContext&&typeof ImageDecoder==="function"&&typeof ImageDecoder.isTypeSupported==="function";
+ let index=0,busy=false,decoder=null;
+ function refresh(){
+   toggle.disabled=!ctx||!available||busy;
+   for(const button of buttons){
+     button.disabled=!ctx||busy;
+     button.setAttribute("aria-pressed",String(Number(button.dataset.index)===index));
+   }
+ }
+ async function draw(i){
+   index=i;
+   if(decoder)await unpack(decoder,ctx,i);
+   else mockFrame(ctx,i);
+   description.value=`${i+1}コマ目／frameIndex=${i}／四角は${positions[i]}`;
+ }
+ function fallback(){
+   if(decoder){decoder.close();decoder=null;}
+ }
+ async function act(step){
+   if(busy||!ctx)return;
+   busy=true;refresh();
+   try{await step();}
+   catch{
+     fallback();
+     await draw(index);
+     status.textContent="実APIでGIFを読めませんでした。これは模擬表示です。";
+   }finally{busy=false;refresh();}
+ }
+ for(const b of buttons)b.addEventListener("click",()=>act(()=>draw(Number(b.dataset.index))));
+ toggle.addEventListener("click",()=>act(async()=>{
+   if(decoder){
+     fallback();await draw(index);status.textContent="模擬モード：GIFを復号していません。";return;
+   }
+   if(!available||!(await ImageDecoder.isTypeSupported(MIME)))throw Error("unsupported");
+   const bytes=Uint8Array.from(atob(gifData),ch=>ch.charCodeAt(0));
+   decoder=new ImageDecoder({type:MIME,data:bytes,preferAnimation:true});
+   await decoder.tracks.ready;
+   const count=decoder.tracks.selectedTrack?.frameCount??0;
+   if(count!==positions.length)throw Error("unexpected track frame count");
+   await draw(index);
+   status.textContent=`実APIモード：同梱GIFから復号したコマです。トラックのコマ数：${count}。`;
+ }));
+ if(ctx){draw(0);status.textContent=available?"模擬モード：GIFを復号していません。":"模擬モード：この環境で実APIを利用できません。";}
+ else status.textContent="描画に対応していないため、コマの図を表示できません。";
+ refresh();
+ addEventListener("pagehide",fallback);
+ addEventListener("pageshow",event=>{
+   if(event.persisted&&ctx&&!decoder){draw(index);status.textContent="模擬モード：GIFを復号していません。";refresh();}
+ });
+}
+</script></html>

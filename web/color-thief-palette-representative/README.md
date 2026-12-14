@@ -2,7 +2,7 @@
 
 ## ライブデモ
 
-[GitHub Pagesで試す（公開先予定・未配置）](https://papanda925.github.io/Daily-Code-Samples/demos/color-thief-palette-representative/)
+[GitHub Pagesで試す](https://papanda925.github.io/Daily-Code-Samples/demos/color-thief-palette-representative/)
 
 教材フォルダーで `python -m http.server 8000 --bind 127.0.0.1` を実行し、`http://127.0.0.1:8000/` を開きます。終了はCtrl+C。見本A/Bと2色/4色を切り替え、元の色、代表色、パレットを比べます。自作画素はコード内で生成し、外部の画像は使いません。
 
@@ -14,4 +14,4 @@
 - Color Thief LICENSE SHA256：`4468f5c71227b4b4797f0f4785c8c551ea3c8a643bc6a8738a5aff7baee28b83`
 - quantize LICENSE SHA256：`639d422dd08c87098e8efe2f136a3ad97f2169616a7f7805aecd663856be48e4`
 
-Node.js v24.24.0の実ライブラリ（Canvas入力を模擬）と模擬DOMで検査。ブラウザー実描画は未確認です。予定配置は `docs/demos/color-thief-palette-representative/` と `web/color-thief-palette-representative/README.md`。
+Node.js v24.24.0の実ライブラリ（Canvas入力を模擬）と模擬DOMで検査。ブラウザー実描画は未確認です。配置先は `docs/demos/color-thief-palette-representative/` と `web/color-thief-palette-representative/README.md`。

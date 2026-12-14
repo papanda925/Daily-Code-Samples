@@ -1,0 +1,22 @@
+{
+  "library": "Two.js",
+  "version": "v0.8.24",
+  "upstream_commit": "f06bea4512b18744aba7cb69c75ec0cd05a20024",
+  "runtime_dependencies": [],
+  "files": [
+    {
+      "path": "vendor/two.min.js",
+      "source": "https://github.com/jonobr1/two.js/blob/f06bea4512b18744aba7cb69c75ec0cd05a20024/build/two.min.js",
+      "sha256": "ed4f82949c2f226e00dabfe13eb8e277365318faf0b99133c260494d22973570",
+      "git_blob_sha": "3d84a9e49e92dddf664f625013771abab25321ae"
+    },
+    {
+      "path": "vendor/LICENSE",
+      "source": "https://github.com/jonobr1/two.js/blob/f06bea4512b18744aba7cb69c75ec0cd05a20024/LICENSE",
+      "sha256": "56bd7f604990029d3871c91cefc7acd9de26f17e58c3c64a2537934eff0c8f9d",
+      "git_blob_sha": "d524c186b2b06f53e372f234eeb489100837280a"
+    }
+  ],
+  "license": "MIT",
+  "network": "no runtime CDN, tiles, remote data or fonts in demo"
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手順書の索引を試す | Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4fc;color:#172b49;font:1rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(1rem,5vw,2.5rem)}header{padding:1.5rem;background:#173863;color:white;border-radius:1.3rem}h1,p{margin:.3rem 0}h1{line-height:1.25;font-size:clamp(1.6rem,5vw,2.3rem)}section{margin-top:1rem;padding:1rem;background:white;border:1px solid #b8cbe5;border-radius:1rem}label{display:block;font-weight:bold}input{font:inherit;width:100%;min-height:48px;padding:.6rem;border:2px solid #567098;border-radius:.6rem}button{font:inherit;min-height:44px;margin:.4rem .25rem 0 0;border:1px solid #355b87;background:#e8f3ff;color:#17345a;border-radius:.6rem;padding:.25rem .65rem}button:focus-visible,input:focus-visible{outline:3px solid #844512;outline-offset:3px}ul{list-style:none;padding:0}li{border-left:4px solid #4478ac;background:#eff6ff;border-radius:.45rem;margin:.8rem 0;padding:.7rem}small{display:block;margin:.7rem 0}
+</style>
+<main><header><small>Daily Code / ブラウザー内だけで検索</small><h1>手順書の索引を試す</h1><p>「返却」と入力すると、備品を返す案内だけが残ります。</p></header>
+<section aria-label="検索"><label for="query">手順を表す言葉</label><input id="query" placeholder="例：返却" disabled>
+<div><button type="button" data-query="備品" disabled>備品</button><button type="button" data-query="返却" disabled>返却</button><button type="button" data-query="点検" disabled>0件を試す</button><button type="button" data-query="" disabled>クリア</button></div>
+<small>キーワードは空白で区切ります。例の手順書は架空です。入力は送信・保存しません。</small>
+</section><section aria-label="検索結果"><p id="message" role="status">検索語を入力するか、例を押してください。</p><ul id="results"></ul><noscript>JavaScriptが無効のため、検索は動きません。</noscript></section></main>
+<script src="./vendor/flexsearch.light.min.js"></script>
+<script>
+const guides = [
+  {id: "A", title: "備品を返す", summary: "借りたケーブルを返す場所を確認します。", terms: "備品 返却 ケーブル"},
+  {id: "B", title: "備品を借りる", summary: "必要な道具と期限を書いて申請します。", terms: "備品 貸出 申請"},
+  {id: "C", title: "会議室を予約する", summary: "候補の日時をメモします。", terms: "会議室 予約 日程"}
+];
+function makeSearch(Index) {
+  const index = new Index({tokenize: "strict"});
+  const byId = new Map(guides.map(item => [item.id, item]));
+  for (const {id, terms} of guides) index.add(id, terms);
+  return query => {
+    const input = query.trim();
+    if (!input) return {state: "empty", hits: []};
+    const ids = index.search(input);
+    const hits = ids.map(id => byId.get(id)).filter(Boolean);
+    return {state: hits.length ? "found" : "none", hits};
+  };
+}
+const field = document.querySelector("#query");
+const examples = [...document.querySelectorAll("[data-query]")];
+const message = document.querySelector("#message"), list = document.querySelector("#results");
+if (!globalThis.FlexSearch?.Index) {
+  message.textContent = "検索の部品を読み込めませんでした。ページを開き直してください。";
+} else {
+  const search = makeSearch(FlexSearch.Index);
+  field.disabled = false;
+  const render = () => {
+    const {state, hits} = search(field.value);
+    message.textContent = state === "empty" ? "検索語を入力するか、例を押してください。" :
+      state === "none" ? "0件。短い語にするか、複数の語を空白で分けてみてください。" : hits.length + "件見つかりました。";
+    list.replaceChildren(...hits.map(hit => {
+      const row = document.createElement("li");
+      const title = document.createElement("strong");
+      const summary = document.createElement("p");
+      title.textContent = hit.title; summary.textContent = hit.summary;
+      row.append(title, summary); return row;
+    }));
+  };
+  field.addEventListener("input", render);
+  for (const button of examples) {
+    button.disabled = false;
+    button.addEventListener("click", () => { field.value = button.dataset.query; render(); });
+  }
+}
+</script></html>

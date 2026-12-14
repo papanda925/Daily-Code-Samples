@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同じ点、違う描き方 | Two.js</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#142944;background:#eaf0f8;line-height:1.6}*{box-sizing:border-box}
+body{margin:0}main{width:min(720px,100% - 2rem);margin:2rem auto}.hero,figure,.bar{border:1px solid #c9d8ec;border-radius:1.1rem;background:white;padding:1.1rem;margin:0 0 1rem}
+.hero{color:white;background:#17385e}.hero p{margin:.65rem 0 0}h1{font-size:clamp(1.4rem,4vw,2.25rem);line-height:1.2;margin:.25rem 0}h2{font-size:1rem;margin:.1rem 0 .5rem}.eyebrow{font-size:.82rem;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem}button{min-height:44px;padding:.45rem .85rem;font:inherit;font-weight:700;border:1px solid #23518b;background:white;color:#193b64;border-radius:.6rem}button[aria-pressed=true]{color:white;background:#1b4679}button:focus-visible{outline:3px solid #812e16;outline-offset:3px}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.frame{display:flex;align-items:center;justify-content:center;background:#f9fbff;border:1px solid #94a9c5;border-radius:.65rem;overflow:hidden;aspect-ratio:320/184}
+.frame canvas,.frame svg{width:100%!important;height:100%!important;display:block}
+figcaption{font-size:.87rem;margin:.55rem 0 0}.bar p{margin:.7rem 0 0}
+@media(max-width:570px){.deck{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<header class="hero"><span class="eyebrow">Daily Code｜Two.js</span><h1>同じ点、違う描き方</h1><p>点セットを切り替え、左右で個数と位置がそろうか見比べます。座標は左上を (0, 0) とします。</p></header>
+<section class="bar" aria-label="点セットの操作"><div class="controls">
+<button type="button" data-sample="warm" aria-pressed="true" disabled>点セット A：4個</button><button type="button" data-sample="cool" aria-pressed="false" disabled>点セット B：5個</button></div>
+<p id="status" aria-live="polite">描画を準備しています。</p></section>
+<div class="deck">
+<figure><h2>SVG</h2><div class="frame" id="svg" aria-hidden="true"></div><figcaption>図形を要素として表します。</figcaption></figure>
+<figure><h2>Canvas</h2><div class="frame" id="canvas" aria-hidden="true"></div><figcaption>描画面にピクセルとして描きます。</figcaption></figure>
+</div><noscript>デモの操作にはJavaScriptが必要です。</noscript></main>
+<script src="./vendor/two.min.js"></script>
+<script>
+(() => {
+  const samples = Object.freeze({
+    warm: Object.freeze([[40, 48], [114, 72], [206, 104], [278, 152]].map(Object.freeze)),
+    cool: Object.freeze([[44, 140], [96, 86], [156, 128], [220, 62], [280, 92]].map(Object.freeze))
+  });
+  const status = document.querySelector('#status');
+  if (typeof Two !== 'function') {
+    status.textContent = 'Two.jsを読み込めませんでした。同梱ファイルの配置を確認してください。';
+    return;
+  }
+  try {
+    const size = { width: 320, height: 184, autostart: false };
+    const panels = [['#svg', Two.Types.svg], ['#canvas', Two.Types.canvas]];
+    const views = panels.map(([selector, type]) =>
+      new Two({ ...size, type }).appendTo(document.querySelector(selector)));
+    const makeGrid = (view) => {
+      for (let x = 20; x <= 300; x += 20) {
+        const line = view.makeLine(x, 0, x, 184);
+        line.stroke = '#e0e8f2';
+      }
+      for (let y = 20; y <= 180; y += 20) {
+        const line = view.makeLine(0, y, 320, y);
+        line.stroke = '#e0e8f2';
+      }
+    };
+    const draw = (key) => {
+      const values = samples[key];
+      for (const view of views) {
+        view.clear();
+        makeGrid(view);
+        for (const [x, y] of values) {
+          const dot = view.makeCircle(x, y, 7);
+          dot.fill = key === 'warm' ? '#a53420' : '#184a8b';
+          dot.noStroke();
+        }
+        view.update();
+      }
+      for (const button of document.querySelectorAll('[data-sample]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.sample === key));
+      }
+      status.textContent = `SVG・Canvasともに ${values.length} 個。座標: ${values.map(([x,y]) => `(${x}, ${y})`).join('、')}`;
+    };
+    for (const button of document.querySelectorAll('[data-sample]')) {
+      button.disabled = false;
+      button.addEventListener('click', () => draw(button.dataset.sample));
+    }
+    draw('warm');
+  } catch {
+    status.textContent = '描画を開始できませんでした。Canvas と SVG が使えるブラウザーで開き直してください。';
+    for (const button of document.querySelectorAll('[data-sample]')) button.disabled = true;
+  }
+})();
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picaの縮小ラボ｜架空ラベルAB12</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 system-ui;background:#edf2ff;color:#172545}*{box-sizing:border-box}
+main{max-width:950px;margin:auto;padding:clamp(18px,5vw,56px)}
+header{border-radius:24px;background:#172545;color:#fff;padding:clamp(20px,5vw,42px)}
+header p{max-width:55ch}header small{font-weight:bold;color:#aef4d6;letter-spacing:.12em}h1{font-size:clamp(1.6rem,6vw,2.7rem);line-height:1.2;margin:.6rem 0}
+button{font:inherit;font-weight:bold;min-height:48px;border:2px solid #314571;background:#fff;color:#172545;border-radius:10px;padding:.45rem .85rem}button[aria-pressed=true]{background:#172545;color:white}button:focus-visible{outline:3px solid #a73112;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem}.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem}
+figure{margin:0;background:white;border-radius:16px;padding:.85rem;border:1px solid #c9d4ed}canvas{display:block;width:100%;image-rendering:pixelated;border:1px solid #c0cce3;border-radius:6px}
+figcaption{margin-top:.6rem}#status{border-left:5px solid #115c48;background:#d9f7eb;padding:.7rem}
+</style><script defer src="vendor/pica.min.js"></script><script defer src="app.js"></script>
+</head><body><main><header><small>DAILY CODE / 画像の見え方</small><h1>小さな「AB12」を縮めると？</h1><p>架空の商品ラベルを同じ大きさで見比べます。文字の角、穴、下の細線に注目。</p></header>
+<h2>仕上がりの横幅</h2><div class="controls"><button type="button" data-width="96" aria-pressed="false">96 px</button><button type="button" data-width="64" aria-pressed="true">64 px</button><button type="button" data-width="48" aria-pressed="false">48 px</button></div>
+<p id="status" role="status">ファイルを読み込んでいます。</p>
+<div class="panels">
+<figure><canvas id="source" aria-label="原本の架空ラベル">原本：192×96pxのAB12。</canvas><figcaption><strong>原本</strong>：文字を2ピクセル幅の点で描いた自作ラベル。</figcaption></figure>
+<figure><canvas id="nearest" aria-label="近い画素一つで縮小したラベル">近い画素一つで縮小。</canvas><figcaption><strong>近い1点を取る</strong>：色を混ぜない。細線は位置によって消える。</figcaption></figure>
+<figure><canvas id="pica" aria-label="Picaで縮小したラベル">Picaで縮小。</canvas><figcaption><strong>Pica</strong>：周囲の画素をもとに色を作る。線が薄く見えることもある。</figcaption></figure>
+</div><p>輪郭が見えるよう、表示だけを拡大しています。画像の読み込み・アップロード・保存機能はありません。</p>
+<noscript><p>JavaScriptを有効にすると切り替えられます。</p></noscript></main></body></html>

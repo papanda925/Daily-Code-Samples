@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>JSON Patchで下書きだけ変更する｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f6;color:#193d4a;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.25}.tag{padding:.25rem .65rem;border-radius:1rem;background:#d7ebee;font-weight:700}.panel{padding:clamp(.8rem,4vw,1.4rem);background:white;border-radius:1rem;box-shadow:0 .5rem 1.8rem #193f551d}.controls{display:flex;flex-wrap:wrap;gap:.45rem}button{min-height:48px;font:inherit;line-height:1.4;padding:.45rem .6rem;border:2px solid #245971;border-radius:.55rem;color:#1a5064;background:white}button[aria-pressed=true]{background:#245971;color:white}button:focus-visible{outline:3px solid #a34218;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}.grid article{border:1px solid #b2c9d2;border-radius:.6rem;padding:.45rem .55rem}.grid h2,details summary{font-size:1.05rem;margin:.15rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .91rem/1.5 ui-monospace,monospace;background:#e9f2f7;border-radius:.45rem;padding:.45rem .5rem;margin:.3rem 0}details{margin-top:.6rem}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · RFC 6902</span></p><h1>下書きの申請だけを確認待ちにする</h1><p>同じJSON Patchを、下書きと承認済みの架空データに試します。変更前提を満たすかで結果が変わります。</p>
+<section class="panel" aria-label="JSON Patchの比較">
+<div id="controls" class="controls" hidden><button id="draft" type="button" aria-pressed="true">下書きに試す</button><button id="approved" type="button" aria-pressed="false">承認済みに試す</button></div>
+<p id="status" role="status">差分の確認には同梱JavaScriptが必要です。</p>
+<div class="grid"><article><h2>元のJSON</h2><pre id="before">―</pre></article><article><h2>適用後（失敗なら元のまま）</h2><pre id="after">―</pre></article></div>
+<details open><summary>同じ差分の指示を見る</summary><pre id="patch">―</pre></details>
+<p>この見本では値を入力しません。架空データに対する固定の許可パスだけを扱い、保存や外部送信はしません。</p>
+</section></main>
+<script src="vendor/fast-json-patch.min.js"></script><script src="app.js"></script></html>

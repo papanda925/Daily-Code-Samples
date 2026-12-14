@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>画像を取りに行く指定と復号のヒントを比べる</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f5;color:#183c46;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.2}.tag{background:#d4eaed;padding:.3rem .7rem;border-radius:1rem;font-weight:700}.panel{background:#fff;border-radius:1.05rem;padding:clamp(.8rem,4vw,1.4rem);box-shadow:0 .5rem 1.8rem #16384519}.controls{display:flex;flex-wrap:wrap;gap:.6rem}.controls label{display:block;font-weight:700}select,button{border:2px solid #255c70;color:#1d5060;background:white;font:inherit;border-radius:.55rem;padding:.45rem .6rem;min-height:48px}button:focus-visible,select:focus-visible{outline:3px solid #a5451e;outline-offset:3px}.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}.figure{margin:.65rem 0}.figure img{width:100%;max-width:24rem;height:auto;display:block;border-radius:.5rem}.figure figcaption{margin-top:.3rem}.choice{background:#e9f5f4;border-radius:.55rem;padding:.45rem .65rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>画像の読み込み指定と復号ヒントを分ける</h1><p>架空の展示案内の画像です。同じ画像に二つの指定を切り替え、どの段階に働くかを確認します。</p>
+<section class="panel" aria-label="画像の属性比較">
+<div id="actions" hidden>
+<div class="presets"><button id="hero" type="button">例：ページ冒頭の画像</button><button id="below" type="button">例：下に続く補足画像</button></div>
+<div class="controls">
+ <div><label for="load">取得の指定</label><select id="load"><option value="eager">eager</option><option value="lazy">lazy</option></select></div>
+ <div><label for="decode">表示時の復号ヒント</label><select id="decode"><option value="auto">auto</option><option value="async">async</option></select></div>
+</div>
+</div>
+<figure class="figure"><img id="sample" width="160" height="90" loading="eager" decoding="auto" alt="青空の下に小さな展示室があるイラスト" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIAAACwpMoFAAABa0lEQVR42u3aMUoDQRTH4RzEQ6QVcgGPkcZecxXB0psI6YSUdjZCqmCOYKOFlaAGdmYz/t8Hv+139mObN29xsbpScIvP5/H1qMgAAxZgARZgARZgAQYswJrU+/MN4EDUnwIcS9ubGfAoup2MAQ+k28MY8Fi6zY0BA9a8um2NAQMWYAGmex5jwP5gARZgwIAZm2QBBuw2CbD74K5d3m6qVWujoyBwrZ2sssBVtioBh+9FAwYMGDBgwIAHAn46vGQEGDBgwIABAwYMGDBgwIABAwYMGDBgs2iz6CLAy+v16QEGDLg18O7t+Ge9gSe+A2DAgAEDBgwYMGDAgAEDBgwYMGDAgM2izaIBAwYMGDBgwIABAwYMGPBvwPfbh9kqCDzn5/3WGYBnaL+7O72wswMGDBgwYMCAAQ+gG28MGHC6brYxYMAFdIONc4An6qYahwA30Y00TgBuqJtnDBhwMd0w4/8N3Ek3yfgLWMF9AEsMkuJ942PgAAAAAElFTkSuQmCC"><figcaption>同じ埋め込みPNGを表示します。ページ外の画像は読み込みません。</figcaption></figure>
+<div class="choice"><p id="load-explain">loading=eager：遅延読み込みの指定をしません。</p><p id="decode-explain">decoding=auto：復号と表示の扱いを任せます。</p>
+<pre id="snippet">&lt;img … loading="eager" decoding="auto"&gt;</pre></div>
+<p>属性を比べる教材です。通信速度、画像の到着時刻、復号時間は計測しません。</p>
+</section></main>
+<script>
+"use strict";
+const options={
+ eager:"loading=eager：遅延読み込みの指定をしません。",
+ lazy:"loading=lazy：画面外の画像の取得を後にできるようにします。",
+ auto:"decoding=auto：復号と表示の扱いをブラウザーに任せます。",
+ async:"decoding=async：画像の復号を待たず、ほかの内容を表示できる方針を希望します。"
+};
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ let current=$("sample");
+ const load=$("load"),decode=$("decode"),src=current.getAttribute("src"),alt=current.getAttribute("alt");
+ function render(){
+   const img=document.createElement("img");
+   for(const [key,value] of [["id","sample"],["width","160"],["height","90"],["alt",alt],["loading",load.value],["decoding",decode.value],["src",src]]){
+     img.setAttribute(key,value);
+   }
+   current.replaceWith(img);current=img;
+   $("load-explain").textContent=options[load.value];
+   $("decode-explain").textContent=options[decode.value];
+   $("snippet").textContent=`<img … loading="${load.value}" decoding="${decode.value}">`;
+ }
+ function preset(l,d){load.value=l;decode.value=d;render();}
+ $("hero").addEventListener("click",()=>preset("eager","auto"));
+ $("below").addEventListener("click",()=>preset("lazy","async"));
+ load.addEventListener("change",render);
+ decode.addEventListener("change",render);
+ $("actions").hidden=false;
+}
+</script></html>

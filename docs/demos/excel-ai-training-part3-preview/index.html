@@ -1,0 +1,518 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>ExcelでAIを学ぶ 第3回｜記事プレビュー</title><style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#edf3fa;color:#172a48;font:17px/1.8 system-ui,"Noto Sans CJK JP",sans-serif}header,main{max-width:780px;margin:auto}header{padding:22px 24px 10px}.tag{display:inline-block;color:#194f42;background:#dcf4eb;padding:3px 12px;border-radius:99px;font-weight:700;font-size:14px}main{background:#fff;padding:22px clamp(14px,4vw,40px) 48px;border:1px solid #d9e3ef;border-radius:18px;margin-bottom:36px}h1{line-height:1.4;font-size:clamp(24px,5.1vw,38px);margin:0 0 16px}h2{font-size:clamp(20px,4.4vw,27px);line-height:1.45;border-bottom:2px solid #dbe8f7;margin-top:32px;padding-bottom:7px}h3{font-size:19px}p{margin:12px 0}blockquote{background:#f0f5fd;border-left:4px solid #3b74b5;margin:16px 0;padding:4px 14px}a{color:#075cab}figure{margin:14px 0 8px;background:#f8fbff;border:1px solid #dbe5f1;border-radius:14px;padding:8px}svg{display:block;width:auto;max-width:100%;height:auto;margin:auto}details{font-size:14px;padding:6px}summary{color:#075cab;cursor:pointer;padding:6px 4px}pre{overflow:auto;background:#eff4fa;padding:12px;border-radius:8px;line-height:1.55}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #bbcede;padding:4px 8px;text-align:left}th{background:#e8f1fc}footer{font-size:14px;color:#506682;max-width:780px;margin:0 auto 30px;padding:0 16px}@media(max-width:520px){main{border-radius:0}header{padding:12px 14px}body{font-size:16px}figure{padding:4px}td,th{padding:3px 4px}}</style><header><span class="tag">パパンダ｜記事プレビュー</span></header><main><article><h1 id="aiの正体を知る-第3回excelでaiを育てる--同じ30枚の書類なのに40分違う理由">AIの正体を知る 第3回｜ExcelでAIを育てる ― 同じ30枚の書類なのに40分違う理由</h1>
+<blockquote>
+<p><strong>この記事について</strong> この記事は、生成AIを活用した自動生成フローで作成しています。公式資料と教材の計算原理に基づき説明しています。</p>
+<p><strong>検証ステータス：固定版のPython参照計算を実行確認／Excel・VBA実機は未確認</strong></p>
+</blockquote>
+<p>30枚の書類が届きました。処理には何分かかるでしょう。書類の枚数だけを見るAIと、不備件数も見るAIを競わせます。</p>
+<h2 id="まず全体像学習予測評価を分ける">まず全体像：学習・予測・評価を分ける</h2>
+<p>図1では、過去の6件で重みを調整します。新しい書類の処理時間を予測したら、評価の段階で正解と比べます。新しい書類の正解は、重みを調整する側には入りません。</p>
+<figure class="diagram" id="fig-1"><svg role="img" aria-labelledby="t1 de1" viewBox="0.00 0.00 361.40 366.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><title id="t1">学習、予測、評価で使うデータの違い</title><desc id="de1">過去の実績で重みを調整し、新しい書類を予測します。評価では、その予測と実際の時間を比べます。</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 359.2)">
+<!-- D -->
+<g id="node1" class="node">
+<title>D</title>
+<path fill="#e7f0ff" stroke="#305fa8" stroke-width="1.6" d="M132,-352C132,-352 24,-352 24,-352 18,-352 12,-346 12,-340 12,-340 12,-328 12,-328 12,-322 18,-316 24,-316 24,-316 132,-316 132,-316 138,-316 144,-322 144,-328 144,-328 144,-340 144,-340 144,-346 138,-352 132,-352"/>
+<text text-anchor="middle" x="78" y="-330.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#142e5c">過去の実績｜6件</text>
+</g>
+<!-- T -->
+<g id="node2" class="node">
+<title>T</title>
+<path fill="#e7f0ff" stroke="#305fa8" stroke-width="1.6" d="M144,-291C144,-291 12,-291 12,-291 6,-291 0,-285 0,-279 0,-279 0,-267 0,-267 0,-261 6,-255 12,-255 12,-255 144,-255 144,-255 150,-255 156,-261 156,-267 156,-267 156,-279 156,-279 156,-285 150,-291 144,-291"/>
+<text text-anchor="middle" x="78" y="-269.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#142e5c">① 学習｜重みを調整</text>
+</g>
+<!-- D&#45;&gt;T -->
+<g id="edge1" class="edge">
+<title>D&#45;&gt;T</title>
+<path fill="none" stroke="#58708e" d="M78,-315.93C78,-310.48 78,-304.33 78,-298.45"/>
+<polygon fill="#58708e" stroke="#58708e" points="80.45,-298.23 78,-291.23 75.55,-298.23 80.45,-298.23"/>
+</g>
+<!-- M -->
+<g id="node3" class="node">
+<title>M</title>
+<path fill="#e7f0ff" stroke="#305fa8" stroke-width="1.6" d="M128,-230C128,-230 28,-230 28,-230 22,-230 16,-224 16,-218 16,-218 16,-206 16,-206 16,-200 22,-194 28,-194 28,-194 128,-194 128,-194 134,-194 140,-200 140,-206 140,-206 140,-218 140,-218 140,-224 134,-230 128,-230"/>
+<text text-anchor="middle" x="78" y="-208.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#142e5c">学習済みの重み</text>
+</g>
+<!-- T&#45;&gt;M -->
+<g id="edge2" class="edge">
+<title>T&#45;&gt;M</title>
+<path fill="none" stroke="#58708e" d="M78,-254.93C78,-249.48 78,-243.33 78,-237.45"/>
+<polygon fill="#58708e" stroke="#58708e" points="80.45,-237.23 78,-230.23 75.55,-237.23 80.45,-237.23"/>
+</g>
+<!-- P -->
+<g id="node4" class="node">
+<title>P</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M218,-169C218,-169 86,-169 86,-169 80,-169 74,-163 74,-157 74,-157 74,-145 74,-145 74,-139 80,-133 86,-133 86,-133 218,-133 218,-133 224,-133 230,-139 230,-145 230,-145 230,-157 230,-157 230,-163 224,-169 218,-169"/>
+<text text-anchor="middle" x="152" y="-147.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">② 予測｜重みを使う</text>
+</g>
+<!-- M&#45;&gt;P -->
+<g id="edge3" class="edge">
+<title>M&#45;&gt;P</title>
+<path fill="none" stroke="#58708e" d="M99.4,-193.93C107.38,-187.57 116.54,-180.27 124.96,-173.56"/>
+<polygon fill="#58708e" stroke="#58708e" points="126.7,-175.31 130.64,-169.03 123.64,-171.48 126.7,-175.31"/>
+</g>
+<!-- O -->
+<g id="node6" class="node">
+<title>O</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M195,-108C195,-108 109,-108 109,-108 103,-108 97,-102 97,-96 97,-96 97,-84 97,-84 97,-78 103,-72 109,-72 109,-72 195,-72 195,-72 201,-72 207,-78 207,-84 207,-84 207,-96 207,-96 207,-102 201,-108 195,-108"/>
+<text text-anchor="middle" x="152" y="-86.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">予測した時間</text>
+</g>
+<!-- P&#45;&gt;O -->
+<g id="edge5" class="edge">
+<title>P&#45;&gt;O</title>
+<path fill="none" stroke="#58708e" d="M152,-132.93C152,-127.48 152,-121.33 152,-115.45"/>
+<polygon fill="#58708e" stroke="#58708e" points="154.45,-115.23 152,-108.23 149.55,-115.23 154.45,-115.23"/>
+</g>
+<!-- I -->
+<g id="node5" class="node">
+<title>I</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M283.5,-230C283.5,-230 168.5,-230 168.5,-230 162.5,-230 156.5,-224 156.5,-218 156.5,-218 156.5,-206 156.5,-206 156.5,-200 162.5,-194 168.5,-194 168.5,-194 283.5,-194 283.5,-194 289.5,-194 295.5,-200 295.5,-206 295.5,-206 295.5,-218 295.5,-218 295.5,-224 289.5,-230 283.5,-230"/>
+<text text-anchor="middle" x="226" y="-208.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">新しい入力｜30枚</text>
+</g>
+<!-- I&#45;&gt;P -->
+<g id="edge4" class="edge">
+<title>I&#45;&gt;P</title>
+<path fill="none" stroke="#58708e" d="M204.6,-193.93C196.62,-187.57 187.46,-180.27 179.04,-173.56"/>
+<polygon fill="#58708e" stroke="#58708e" points="180.36,-171.48 173.36,-169.03 177.3,-175.31 180.36,-171.48"/>
+</g>
+<!-- V -->
+<g id="node7" class="node">
+<title>V</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M306.5,-36C306.5,-36 131.5,-36 131.5,-36 125.5,-36 119.5,-30 119.5,-24 119.5,-24 119.5,-12 119.5,-12 119.5,-6 125.5,0 131.5,0 131.5,0 306.5,0 306.5,0 312.5,0 318.5,-6 318.5,-12 318.5,-12 318.5,-24 318.5,-24 318.5,-30 312.5,-36 306.5,-36"/>
+<text text-anchor="middle" x="219" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">③ 評価｜予測と正解を比較</text>
+</g>
+<!-- O&#45;&gt;V -->
+<g id="edge6" class="edge">
+<title>O&#45;&gt;V</title>
+<path fill="none" stroke="#58708e" d="M168.56,-71.7C177.32,-62.54 188.19,-51.19 197.58,-41.38"/>
+<polygon fill="#58708e" stroke="#58708e" points="199.56,-42.86 202.63,-36.1 196.02,-39.47 199.56,-42.86"/>
+</g>
+<!-- J -->
+<g id="node8" class="node">
+<title>J</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M335,-108C335,-108 235,-108 235,-108 229,-108 223,-102 223,-96 223,-96 223,-84 223,-84 223,-78 229,-72 235,-72 235,-72 335,-72 335,-72 341,-72 347,-78 347,-84 347,-84 347,-96 347,-96 347,-102 341,-108 335,-108"/>
+<text text-anchor="middle" x="285" y="-86.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">正解の処理時間</text>
+</g>
+<!-- J&#45;&gt;V -->
+<g id="edge7" class="edge">
+<title>J&#45;&gt;V</title>
+<path fill="none" stroke="#58708e" stroke-dasharray="5,2" d="M268.69,-71.7C260.05,-62.54 249.35,-51.19 240.1,-41.38"/>
+<polygon fill="#58708e" stroke="#58708e" points="241.71,-39.52 235.13,-36.1 238.15,-42.88 241.71,-39.52"/>
+<text text-anchor="middle" x="294.5" y="-51.2" font-family="Noto Sans CJK JP" font-size="11.00">評価でだけ使う</text>
+</g>
+</g>
+</svg>
+<details><summary>図1のMermaidコード</summary><pre><code>flowchart TB
+    accTitle: 学習、予測、評価で使うデータの違い
+    accDescr: 過去の実績で重みを調整し、新しい書類を予測します。評価では、その予測と実際の時間を比べます。
+    D[&quot;過去の実績｜6件&quot;] --&gt; T[&quot;① 学習｜重みを調整&quot;]
+    T --&gt; M[&quot;学習済みの重み&quot;]
+    M --&gt; P[&quot;② 予測｜重みを使う&quot;]
+    I[&quot;新しい入力｜30枚&quot;] --&gt; P
+    P --&gt; O[&quot;予測した時間&quot;]
+    O --&gt; V[&quot;③ 評価｜予測と正解を比較&quot;]
+    J[&quot;正解の処理時間&quot;] -.-&gt;|評価でだけ使う| V
+    classDef train fill:#E7F0FF,stroke:#305FA8,color:#142E5C,stroke-width:2px;
+    classDef predict fill:#DFF6EB,stroke:#257757,color:#104635,stroke-width:2px;
+    classDef evaluate fill:#FFF0CE,stroke:#A76113,color:#563209,stroke-width:2px;
+    class D,T,M train;
+    class I,P,O predict;
+    class J,V evaluate;
+</code></pre></details></figure>
+
+<p><em>図1｜過去の実績で学び、新しい書類で確かめる</em></p>
+<h2 id="1-二つのaiに同じ経験を与える">1. 二つのAIに同じ経験を与える</h2>
+<p>次は説明用に作った架空の過去実績です。Excelの入力データとして使います。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">枚数</th>
+<th style="text-align: right;">不備件数</th>
+<th style="text-align: right;">処理時間（分）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+<p>AI Aには枚数と処理時間だけを、AI Bには枚数、不備件数、処理時間を与えます。データは <code>10 + 枚数 + 10 × 不備件数</code> という規則で作りましたが、その係数をモデルには設定しません。モデルの係数はすべて0から学習します。</p>
+<figure class="diagram" id="fig-2"><svg role="img" aria-labelledby="t2 de2" viewBox="0.00 0.00 609.40 170.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><title id="t2">同じ30枚でも、不備件数によって予測が分かれる</title><desc id="de2">AI Aは枚数だけを使い、不備1件でも5件でも約70分。AI Bは不備件数も使い、約50分と約90分に分かれる。</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 163.2)">
+<!-- S -->
+<g id="node1" class="node">
+<title>S</title>
+<path fill="#e8f0fa" stroke="#476488" stroke-width="1.6" d="M361.5,-156C361.5,-156 231.5,-156 231.5,-156 225.5,-156 219.5,-150 219.5,-144 219.5,-144 219.5,-132 219.5,-132 219.5,-126 225.5,-120 231.5,-120 231.5,-120 361.5,-120 361.5,-120 367.5,-120 373.5,-126 373.5,-132 373.5,-132 373.5,-144 373.5,-144 373.5,-150 367.5,-156 361.5,-156"/>
+<text text-anchor="middle" x="296.5" y="-134.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#142642">書類はどちらも30枚</text>
+</g>
+<!-- A -->
+<g id="node2" class="node">
+<title>A</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M276.5,-96C276.5,-96 138.5,-96 138.5,-96 132.5,-96 126.5,-90 126.5,-84 126.5,-84 126.5,-72 126.5,-72 126.5,-66 132.5,-60 138.5,-60 138.5,-60 276.5,-60 276.5,-60 282.5,-60 288.5,-66 288.5,-72 288.5,-72 288.5,-84 288.5,-84 288.5,-90 282.5,-96 276.5,-96"/>
+<text text-anchor="middle" x="207.5" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">AI A｜枚数だけを見る</text>
+</g>
+<!-- S&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>S&#45;&gt;A</title>
+<path fill="none" stroke="#58708e" d="M270.28,-119.91C260.77,-113.71 249.91,-106.64 239.92,-100.13"/>
+<polygon fill="#58708e" stroke="#58708e" points="241.04,-97.94 233.84,-96.17 238.37,-102.04 241.04,-97.94"/>
+</g>
+<!-- B -->
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M456,-96C456,-96 317,-96 317,-96 311,-96 305,-90 305,-84 305,-84 305,-72 305,-72 305,-66 311,-60 317,-60 317,-60 456,-60 456,-60 462,-60 468,-66 468,-72 468,-72 468,-84 468,-84 468,-90 462,-96 456,-96"/>
+<text text-anchor="middle" x="386.5" y="-74.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">AI B｜不備件数も見る</text>
+</g>
+<!-- S&#45;&gt;B -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;B</title>
+<path fill="none" stroke="#58708e" d="M323.02,-119.91C332.63,-113.71 343.62,-106.64 353.71,-100.13"/>
+<polygon fill="#58708e" stroke="#58708e" points="355.31,-102.02 359.86,-96.17 352.65,-97.9 355.31,-102.02"/>
+</g>
+<!-- A1 -->
+<g id="node4" class="node">
+<title>A1</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M121,-36C121,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 121,0 121,0 127,0 133,-6 133,-12 133,-12 133,-24 133,-24 133,-30 127,-36 121,-36"/>
+<text text-anchor="middle" x="66.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">不備1件：約70分</text>
+</g>
+<!-- A&#45;&gt;A1 -->
+<g id="edge3" class="edge">
+<title>A&#45;&gt;A1</title>
+<path fill="none" stroke="#58708e" d="M165.96,-59.91C149.89,-53.3 131.4,-45.7 114.75,-38.85"/>
+<polygon fill="#58708e" stroke="#58708e" points="115.64,-36.56 108.23,-36.17 113.77,-41.1 115.64,-36.56"/>
+</g>
+<!-- A5 -->
+<g id="node5" class="node">
+<title>A5</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M270,-36C270,-36 161,-36 161,-36 155,-36 149,-30 149,-24 149,-24 149,-12 149,-12 149,-6 155,0 161,0 161,0 270,0 270,0 276,0 282,-6 282,-12 282,-12 282,-24 282,-24 282,-30 276,-36 270,-36"/>
+<text text-anchor="middle" x="215.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">不備5件：約70分</text>
+</g>
+<!-- A&#45;&gt;A5 -->
+<g id="edge4" class="edge">
+<title>A&#45;&gt;A5</title>
+<path fill="none" stroke="#58708e" d="M209.86,-59.91C210.58,-54.65 211.4,-48.75 212.17,-43.11"/>
+<polygon fill="#58708e" stroke="#58708e" points="214.6,-43.44 213.13,-36.17 209.75,-42.77 214.6,-43.44"/>
+</g>
+<!-- B1 -->
+<g id="node6" class="node">
+<title>B1</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M434,-36C434,-36 325,-36 325,-36 319,-36 313,-30 313,-24 313,-24 313,-12 313,-12 313,-6 319,0 325,0 325,0 434,0 434,0 440,0 446,-6 446,-12 446,-12 446,-24 446,-24 446,-30 440,-36 434,-36"/>
+<text text-anchor="middle" x="379.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">不備1件：約50分</text>
+</g>
+<!-- B&#45;&gt;B1 -->
+<g id="edge5" class="edge">
+<title>B&#45;&gt;B1</title>
+<path fill="none" stroke="#58708e" d="M384.44,-59.91C383.82,-54.77 383.12,-49.01 382.46,-43.49"/>
+<polygon fill="#58708e" stroke="#58708e" points="384.84,-42.82 381.57,-36.17 379.98,-43.41 384.84,-42.82"/>
+</g>
+<!-- B5 -->
+<g id="node7" class="node">
+<title>B5</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M583,-36C583,-36 474,-36 474,-36 468,-36 462,-30 462,-24 462,-24 462,-12 462,-12 462,-6 468,0 474,0 474,0 583,0 583,0 589,0 595,-6 595,-12 595,-12 595,-24 595,-24 595,-30 589,-36 583,-36"/>
+<text text-anchor="middle" x="528.5" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">不備5件：約90分</text>
+</g>
+<!-- B&#45;&gt;B5 -->
+<g id="edge6" class="edge">
+<title>B&#45;&gt;B5</title>
+<path fill="none" stroke="#58708e" d="M428.34,-59.91C444.51,-53.3 463.14,-45.7 479.9,-38.85"/>
+<polygon fill="#58708e" stroke="#58708e" points="480.92,-41.08 486.47,-36.17 479.06,-36.55 480.92,-41.08"/>
+</g>
+</g>
+</svg>
+<details><summary>図2のMermaidコード</summary><pre><code>flowchart TB
+    accTitle: 同じ30枚でも、不備件数によって予測が分かれる
+    accDescr: AI Aは枚数だけを使い、不備1件でも5件でも約70分。AI Bは不備件数も使い、約50分と約90分に分かれる。
+
+<pre><code>S[&amp;quot;書類はどちらも30枚&amp;quot;]
+A[&amp;quot;AI A｜枚数だけを見る&amp;quot;]
+B[&amp;quot;AI B｜不備件数も見る&amp;quot;]
+A1[&amp;quot;不備1件：約70分&amp;quot;]
+A5[&amp;quot;不備5件：約70分&amp;quot;]
+B1[&amp;quot;不備1件：約50分&amp;quot;]
+B5[&amp;quot;不備5件：約90分&amp;quot;]
+
+S --&amp;gt; A
+S --&amp;gt; B
+A --&amp;gt; A1
+A --&amp;gt; A5
+B --&amp;gt; B1
+B --&amp;gt; B5
+
+classDef common fill:#E8F0FA,stroke:#476488,color:#142642,stroke-width:2px;
+classDef countOnly fill:#FFF0CE,stroke:#A76113,color:#563209,stroke-width:2px;
+classDef withErrors fill:#DFF6EB,stroke:#257757,color:#104635,stroke-width:2px;
+class S common;
+class A,A1,A5 countOnly;
+class B,B1,B5 withErrors;</code></pre>
+<p></code></pre></details></figure></p>
+<p><em>図2｜同じ30枚。不備1件と5件で、予測時間を比べる</em></p>
+<p>Aは枚数しか受け取らないため、どちらも約70分です。Bは不備件数も受け取るため、約50分と約90分に分かれます。次は、この数字を手元で確かめます。</p>
+<h2 id="2-まずvbaなしで二つの予測を確かめる">2. まずVBAなしで、二つの予測を確かめる</h2>
+<p>固定版の <a href="https://github.com/papanda925/Daily-Code-Samples/blob/1f2cb29e27bc62b443d47a0ceab4ac8a6b47aa8a/office/excel-ai-training-part3/verification.py">verification.py</a> を保存し、そのフォルダーで Python 3 の <code>python3 -B verification.py</code> を実行します。追加ライブラリやExcelマクロは不要で、架空データだけを計算します。</p>
+<p><a href="https://github.com/papanda925/Daily-Code-Samples/blob/1f2cb29e27bc62b443d47a0ceab4ac8a6b47aa8a/office/excel-ai-training-part3/Papanda_AI_Lab.bas">VBA版のソース</a>は、Excelのセルへ処理を写した場合の参考資料です。Excelでのマクロ実行は未確認で、以下の検証手順では使いません。組織のマクロ制限を変更する必要はありません。</p>
+<p>出力のうち、最初の予測の組 <code>[[約70, 約70], [約50, 約90]]</code> を見ます。前半の組がA、後半の組がBで、それぞれ不備1件と5件の順です。</p>
+<h3 id="二つの結果を先に予想する">二つの結果を先に予想する</h3>
+<p>表の「30枚・不備1件」と「30枚・不備5件」だけを紙で並べます。枚数しか受け取らないAには、どちらも同じ入力です。まず出力が同じになることを予想し、あとで予測欄で比べます。Bは不備件数も受け取るため、違う値を出せます。マクロを実行できない環境なら、下の参照計算とこの比較だけでも、入力を増やす意味を確かめられます。</p>
+<h2 id="3-100回学習した結果">3. 100回学習した結果</h2>
+<table>
+<thead>
+<tr class="header">
+<th>テスト入力</th>
+<th style="text-align: right;">用意した正解</th>
+<th style="text-align: right;">AI A</th>
+<th style="text-align: right;">AI B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30枚・不備1件</td>
+<td style="text-align: right;">50分</td>
+<td style="text-align: right;">約70分</td>
+<td style="text-align: right;">約50分</td>
+</tr>
+<tr class="even">
+<td>30枚・不備5件</td>
+<td style="text-align: right;">90分</td>
+<td style="text-align: right;">約70分</td>
+<td style="text-align: right;">約90分</td>
+</tr>
+</tbody>
+</table>
+<p>学習に30枚は含めていません。AI Aは二つのケースに違いを見いだせませんが、AI Bは区別できます。AI Bには不備件数という情報があるからです。もちろん、この小さな人工データで正解したことは、実際の職場でも同じように当たる保証にはなりません。</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">学習回数</th>
+<th style="text-align: right;">Aの学習RMSE（分）</th>
+<th style="text-align: right;">Bの学習RMSE（分）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">67.57712</td>
+<td style="text-align: right;">67.57712</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">61.31822</td>
+<td style="text-align: right;">60.69534</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">29.88220</td>
+<td style="text-align: right;">23.27179</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">20.00266</td>
+<td style="text-align: right;">0.34230</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">20.00000</td>
+<td style="text-align: right;">0.00176</td>
+</tr>
+</tbody>
+</table>
+<p>教材の <a href="https://github.com/papanda925/Daily-Code-Samples/blob/1f2cb29e27bc62b443d47a0ceab4ac8a6b47aa8a/office/excel-ai-training-part3/verification.py">verification.py</a> で、VBAと同じ更新式をPythonで再計算した結果です。RMSE（Root Mean Squared Error、二乗平均平方根誤差）は予測誤差の代表的な尺度で、小さいほどこのデータへの当てはまりがよいことを表します。VBAのExcel実行は未検証です。</p>
+<h2 id="4-数式の中身を追う">4. 数式の中身を追う</h2>
+<p>モデルは、切片（変換した入力がゼロのときの予測値）と特徴量（予測に渡す情報）に対応する係数を使う線形回帰（入力の重み付き和で数値を予測する方法）です。枚数は平均との差を10で割り、不備件数は3との差を2で割ります。更新幅を扱いやすくするためです。学習率は0.1です。全6件の誤差から勾配（係数の変化と損失の変化の関係）を計算し、係数を同時に更新します。</p>
+<figure class="diagram" id="fig-3"><svg role="img" aria-labelledby="t3 de3" viewBox="0.00 0.00 434.40 384.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><title id="t3">6件の誤差を使って、次の予測に使う重みを更新する</title><desc id="de3">現在の重みで予測と誤差を求め、RMSEを記録します。学習を続ける回では、6件分の勾配を平均して重みを同時に更新します。</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 377.2)">
+<!-- R -->
+<g id="node1" class="node">
+<title>R</title>
+<path fill="#e7f0ff" stroke="#305fa8" stroke-width="1.6" d="M250.5,-370C250.5,-370 99.5,-370 99.5,-370 93.5,-370 87.5,-364 87.5,-358 87.5,-358 87.5,-346 87.5,-346 87.5,-340 93.5,-334 99.5,-334 99.5,-334 250.5,-334 250.5,-334 256.5,-334 262.5,-340 262.5,-346 262.5,-346 262.5,-358 262.5,-358 262.5,-364 256.5,-370 250.5,-370"/>
+<text text-anchor="middle" x="175" y="-348.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#142e5c">準備｜6件の入力を変換</text>
+</g>
+<!-- P -->
+<g id="node2" class="node">
+<title>P</title>
+<path fill="#e7f0ff" stroke="#305fa8" stroke-width="1.6" d="M275,-309C275,-309 75,-309 75,-309 69,-309 63,-303 63,-297 63,-297 63,-285 63,-285 63,-279 69,-273 75,-273 75,-273 275,-273 275,-273 281,-273 287,-279 287,-285 287,-285 287,-297 287,-297 287,-303 281,-309 275,-309"/>
+<text text-anchor="middle" x="175" y="-287.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#142e5c">現在の重みで予測・誤差を計算</text>
+</g>
+<!-- R&#45;&gt;P -->
+<g id="edge1" class="edge">
+<title>R&#45;&gt;P</title>
+<path fill="none" stroke="#58708e" d="M175,-333.93C175,-328.48 175,-322.33 175,-316.45"/>
+<polygon fill="#58708e" stroke="#58708e" points="177.45,-316.23 175,-309.23 172.55,-316.23 177.45,-316.23"/>
+</g>
+<!-- H -->
+<g id="node3" class="node">
+<title>H</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M236.5,-248C236.5,-248 113.5,-248 113.5,-248 107.5,-248 101.5,-242 101.5,-236 101.5,-236 101.5,-224 101.5,-224 101.5,-218 107.5,-212 113.5,-212 113.5,-212 236.5,-212 236.5,-212 242.5,-212 248.5,-218 248.5,-224 248.5,-224 248.5,-236 248.5,-236 248.5,-242 242.5,-248 236.5,-248"/>
+<text text-anchor="middle" x="175" y="-226.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">回数とRMSEを記録</text>
+</g>
+<!-- P&#45;&gt;H -->
+<g id="edge2" class="edge">
+<title>P&#45;&gt;H</title>
+<path fill="none" stroke="#58708e" d="M175,-272.93C175,-267.48 175,-261.33 175,-255.45"/>
+<polygon fill="#58708e" stroke="#58708e" points="177.45,-255.23 175,-248.23 172.55,-255.23 177.45,-255.23"/>
+</g>
+<!-- Q -->
+<g id="node4" class="node">
+<title>Q</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M163.14,-185.17C163.14,-185.17 11.86,-161.83 11.86,-161.83 5.93,-160.91 5.93,-159.09 11.86,-158.17 11.86,-158.17 163.14,-134.83 163.14,-134.83 169.07,-133.91 180.93,-133.91 186.86,-134.83 186.86,-134.83 338.14,-158.17 338.14,-158.17 344.07,-159.09 344.07,-160.91 338.14,-161.83 338.14,-161.83 186.86,-185.17 186.86,-185.17 180.93,-186.09 169.07,-186.09 163.14,-185.17"/>
+<text text-anchor="middle" x="175" y="-156.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">100回の更新が済んだ？</text>
+</g>
+<!-- H&#45;&gt;Q -->
+<g id="edge3" class="edge">
+<title>H&#45;&gt;Q</title>
+<path fill="none" stroke="#58708e" d="M175,-211.84C175,-206.47 175,-200.34 175,-194.25"/>
+<polygon fill="#58708e" stroke="#58708e" points="177.45,-194.16 175,-187.16 172.55,-194.16 177.45,-194.16"/>
+</g>
+<!-- G -->
+<g id="node5" class="node">
+<title>G</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M140,-97C140,-97 18,-97 18,-97 12,-97 6,-91 6,-85 6,-85 6,-73 6,-73 6,-67 12,-61 18,-61 18,-61 140,-61 140,-61 146,-61 152,-67 152,-73 152,-73 152,-85 152,-85 152,-91 146,-97 140,-97"/>
+<text text-anchor="middle" x="79" y="-75.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">6件分の勾配を平均</text>
+</g>
+<!-- Q&#45;&gt;G -->
+<g id="edge4" class="edge">
+<title>Q&#45;&gt;G</title>
+<path fill="none" stroke="#58708e" d="M148.26,-136.99C134.86,-125.97 118.69,-112.66 105.35,-101.68"/>
+<polygon fill="#58708e" stroke="#58708e" points="106.78,-99.69 99.82,-97.13 103.67,-103.47 106.78,-99.69"/>
+<text text-anchor="middle" x="138.5" y="-112.2" font-family="Noto Sans CJK JP" font-size="11.00">まだ</text>
+</g>
+<!-- E -->
+<g id="node7" class="node">
+<title>E</title>
+<path fill="#fff0ce" stroke="#a76113" stroke-width="1.6" d="M349.5,-97C349.5,-97 180.5,-97 180.5,-97 174.5,-97 168.5,-91 168.5,-85 168.5,-85 168.5,-73 168.5,-73 168.5,-67 174.5,-61 180.5,-61 180.5,-61 349.5,-61 349.5,-61 355.5,-61 361.5,-67 361.5,-73 361.5,-73 361.5,-85 361.5,-85 361.5,-91 355.5,-97 349.5,-97"/>
+<text text-anchor="middle" x="265" y="-75.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#563209">終了｜AとBのRMSEを比較</text>
+</g>
+<!-- Q&#45;&gt;E -->
+<g id="edge7" class="edge">
+<title>Q&#45;&gt;E</title>
+<path fill="none" stroke="#58708e" d="M200.55,-136.57C212.9,-125.73 227.67,-112.77 239.95,-101.99"/>
+<polygon fill="#58708e" stroke="#58708e" points="241.75,-103.66 245.4,-97.21 238.52,-99.98 241.75,-103.66"/>
+<text text-anchor="middle" x="248" y="-112.2" font-family="Noto Sans CJK JP" font-size="11.00">済んだ</text>
+</g>
+<!-- U -->
+<g id="node6" class="node">
+<title>U</title>
+<path fill="#dff6eb" stroke="#257757" stroke-width="1.6" d="M136.5,-36C136.5,-36 21.5,-36 21.5,-36 15.5,-36 9.5,-30 9.5,-24 9.5,-24 9.5,-12 9.5,-12 9.5,-6 15.5,0 21.5,0 21.5,0 136.5,0 136.5,0 142.5,0 148.5,-6 148.5,-12 148.5,-12 148.5,-24 148.5,-24 148.5,-30 142.5,-36 136.5,-36"/>
+<text text-anchor="middle" x="79" y="-14.3" font-family="Noto Sans CJK JP" font-size="14.00" fill="#104635">重みを同時に更新</text>
+</g>
+<!-- G&#45;&gt;U -->
+<g id="edge5" class="edge">
+<title>G&#45;&gt;U</title>
+<path fill="none" stroke="#58708e" d="M79,-60.93C79,-55.48 79,-49.33 79,-43.45"/>
+<polygon fill="#58708e" stroke="#58708e" points="81.45,-43.23 79,-36.23 76.55,-43.23 81.45,-43.23"/>
+</g>
+<!-- U&#45;&gt;P -->
+<g id="edge6" class="edge">
+<title>U&#45;&gt;P</title>
+<path fill="none" stroke="#58708e" stroke-dasharray="5,2" d="M148.57,-18.99C225.38,-20.63 341.93,-28.59 370,-61 406.83,-103.52 388.83,-139.95 358,-187 331.03,-228.16 281.62,-254.55 240.94,-270.31"/>
+<polygon fill="#58708e" stroke="#58708e" points="239.91,-268.07 234.23,-272.84 241.64,-272.66 239.91,-268.07"/>
+<text text-anchor="middle" x="403" y="-157.2" font-family="Noto Sans CJK JP" font-size="11.00">次の回</text>
+</g>
+</g>
+</svg>
+<details><summary>図3のMermaidコード</summary><pre><code>flowchart TB
+    accTitle: 6件の誤差を使って、次の予測に使う重みを更新する
+    accDescr: 現在の重みで予測と誤差を求め、RMSEを記録します。学習を続ける回では、6件分の勾配を平均して重みを同時に更新します。
+    R[&quot;準備｜6件の入力を変換&quot;]
+    P[&quot;現在の重みで予測・誤差を計算&quot;]
+    H[&quot;回数とRMSEを記録&quot;]
+    Q{&quot;100回の更新が済んだ？&quot;}
+    G[&quot;6件分の勾配を平均&quot;]
+    U[&quot;重みを同時に更新&quot;]
+    E[&quot;終了｜AとBのRMSEを比較&quot;]
+    R --&gt; P --&gt; H --&gt; Q
+    Q --&gt;|まだ| G --&gt; U
+    U -.-&gt;|次の回| P
+    Q --&gt;|済んだ| E
+    classDef prep fill:#E7F0FF,stroke:#305FA8,color:#142E5C,stroke-width:2px;
+    classDef check fill:#FFF0CE,stroke:#A76113,color:#563209,stroke-width:2px;
+    classDef step fill:#DFF6EB,stroke:#257757,color:#104635,stroke-width:2px;
+    class R,P prep;
+    class H,Q,E check;
+    class G,U step;
+</code></pre></details></figure>
+
+<p><em>図3｜誤差を記録してから重みを更新し、次の予測へ戻る</em></p>
+<p>図3の点線は、更新した重みで次の予測をする向きです。重要なのは、ただ計算を繰り返すことではなく、予測に必要な情報を与えることです。書類の枚数が同じでも、かかる時間は変わります。この違いを捉えることが、業務でAIを使う第一歩です。</p>
+<h2 id="5-何を見れば学習したと言えるか">5. 何を見れば「学習した」と言えるか</h2>
+<p>VBA版ソースを読むと、B2:D3は重み、B6は学習回数、C9:D9は新しい入力への予測にあたります。AI_HistoryのA列は回数、B・C列は誤差です。参照計算で出る数字の役割をExcelのセルに置き換えて考えられます。</p>
+<p>切片は、前処理を済ませた入力がすべて0のときの予測値です。特徴量は、予測に渡す情報です。ここでは枚数から平均を引いて10で割り、不備件数から3を引いて2で割ります。これを前処理と呼びます。値の大きさをそろえ、今回の学習率で計算しやすくするためです。</p>
+<p>RMSE（Root Mean Squared Error、二乗平均平方根誤差）は、各予測と正解の差を二乗して平均し、その平方根を取った値です。今回の単位は分です。差を二乗するので、正と負の誤差は打ち消し合いません。VBA版は配列に読み込んだ6件の勾配を集計し、係数をまとめて更新する構成です。実験の学習1回は、1件を処理した回数ではなく、全6件を使って1回更新した回数です。</p>
+<p>マクロを使わずExcelで学習誤差を眺めるには、上の表の学習回数とA・BのRMSEを空のブックに移し、3列を選択して折れ線グラフを作ります。Aが20分付近で横ばいになる一方、Bの誤差が減るところを見比べます。</p>
+<p>同じ30枚でも、Aは不備の差を見分けられません。Bの不備係数は学習後およそ20になり、入力時の変換を元に戻すと不備1件につき10分に相当します。未知の30枚の正解は評価にだけ使い、係数の修正には使っていません。これは未学習の入力に対する予測を確かめる教材で、実社会の因果関係を示すものではありません。</p>
+<p><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learnの線形モデルの説明</a>と<a href="https://support.microsoft.com/en-us/office/work-with-vba-macros-in-excel-for-the-web-98784ad0-898c-43aa-a1da-4f0fb5014343">MicrosoftのExcel Web版のVBA制限</a>を参照しました。以下では、独自に用意した架空のデータで確かめた結果を説明します。</p>
+<h2 id="6-excelの画面を実験装置として使う">6. Excelの画面を実験装置として使う</h2>
+<p>（1）実験開始前に四つの場所を見る</p>
+<p>AI_Labシートには学習データ、モデルの重み、予測したい入力、予測結果があります。この四つを一緒に見られるのがExcelで学ぶ利点です。表の上側にはAI AとAI Bのパラメータが並びます。下側には過去六件の例があります。学習データを読んでも予測結果を書き換えるだけでは学習になりません。学習マクロが重みのセルを変更することで、次の予測が変わります。</p>
+<p>基準になる入力は「30枚・不備1件」です。学習開始時の重みは0なので、まだその条件の正解50分を表現できません。参照計算では、全6件を一度使って重みを更新するたびに、学習回数が1増えます。</p>
+<p>10回と100回の結果を比べるときは、回数を足し合わせず、上の表にある同じ回数の行を見ます。回数が揃っても、何を入力できるかが異なればモデルの結果は揃いません。</p>
+<p>（2）人が決めた数値とAIが決めた数値</p>
+<p>B5の枚数の平均は23.333…です。学習データを入れた時点で算出される前処理用の値であり、学習で調整される重みではありません。学習率0.1や、不備件数から3を引いて2で割るという前処理も人が決めた設定です。モデルAとBの学習により変わるのはB2:D3の値です。</p>
+<p>最初の更新では、モデルBの切片は約6.3333、枚数の重みは約1.5556、不備の重みは2になります。切片は六件の正解の平均63.333…の10分の1です。枚数の重みには、枚数の変換値と誤差の関係が反映されます。不備の重みは、同じ枚数で不備が一件の例と五件の例の処理時間が異なるため、正の方向へ更新されます。これらは学習データと更新式から計算した値で、初期値として与えたものではありません。</p>
+<p>B2:D3だけを見ても、何を学んだのかすぐには分かりません。例えば不備の重み20という値は、変換済みの不備の値が一増えたときの時間差です。元の不備件数が一増えたときに変換後の値は0.5増えるので、予測時間の増加は20×0.5、約10分です。モデルを他の人に説明するなら、元の入力の単位に戻して伝えましょう。</p>
+<h2 id="7-なぜ二つのaiの実力に差が生まれたのか">7. なぜ二つのAIの実力に差が生まれたのか</h2>
+<p>モデルAは、同じ枚数であれば同じ予測を返すという構造です。学習データの10枚の例には、30分と70分の二つの正解があります。枚数だけではどちらの例か分からないため、中間の50分が二乗誤差を小さくする予測になります。20枚なら60分、40枚なら80分です。未知の30枚なら70分と予測します。</p>
+<p>モデルBでは不備件数も入力に渡します。すると10枚で30分の例と70分の例を、異なる入力として扱えます。五件と一件の差は四件で、処理時間は40分違います。人工データに共通するこの規則を、学習を通して係数として調整できます。</p>
+<p>100回学習したとき、モデルAの学習誤差は約20分で止まります。一方、モデルBの学習誤差は約0.00176分です。Aの学習回数をさらに増やしても、不備という情報が入力に存在しない限り、同じ枚数の二つの予測を分けることはできません。このとき必要なのは計算を増やすことではなく、何をモデルに入力するかを見直すことです。</p>
+<p>実際の職場でも、予定時間を立てるときに担当者が確認している情報と、記録されたデータの項目が一致しているとは限りません。例えば納期、資料の形式、添付書類の有無によって仕事量が変わると分かっていても、その項目が記録されていなければモデルは直接利用できません。AIに任せる前に、仕事がどのような条件で変わるのかを整理することが重要になります。</p>
+<h2 id="8-もう一つの未知データを手計算で予測する">8. もう一つの未知データを手計算で予測する</h2>
+<p>（1）学習データに存在しない不備件数</p>
+<p>第3回のテストでは枚数30、不備1または5を用いました。今回は枚数25、不備3とします。25枚も不備3件も元の六件には登場しません。モデルBの十分に学習した係数を使うと、約65分になるはずです。切片約63.333に、枚数の変換値約0.1667と枚数係数10を掛けた値を足します。不備の変換値はゼロなので、不備の項は加わりません。</p>
+<p>25枚・不備3件を代入する場合も、重みと学習回数は変えません。学習済みの式で新しい条件の予測だけを求めます。この条件ならAも約65分で、不備件数が平均的な条件から離れるとAの弱点が見えます。</p>
+<p>（2）自分でデータを作り直す</p>
+<p>追加の考察です。6件すべての処理時間に5分を足したとすると、仕事全体に同じ時間が加わります。十分に学習した線形モデルなら、枚数と不備の傾きではなく、条件によらない部分が約5増えると予想できます。</p>
+<p>逆に、不備5件の例だけに20分を加えるなら、条件によらない一律の変更ではありません。不備の重みも変わると予想できます。この追加の比較は理論上の期待であり、Excelで測った値ではありません。</p>
+<h2 id="9-実務の予測へ持ち込む前に">9. 実務の予測へ持ち込む前に</h2>
+<p>この教材では処理時間を数値で返す線形回帰を選びました。処理時間が短いか長いかの分類をするなら、出力の種類や評価方法が違います。また、実際には時間を増やす条件が直線的に効くとは限りません。書類が多くなると複数人で分担して短くなる場合もあり、逆に一件の不備が別の部署への照会を伴えば、大きな遅延になるかもしれません。人工データでの成功は現実の仕事への適用を保証しません。</p>
+<p>学習前に何を予測するかを決め、実績の記録方法をそろえ、学習に使わない例で精度を確認します。予定時間を見積もる補助として使用するのと、担当者の能力を自動評価するのとではリスクも違います。人に影響する判断をこの小さな教材に任せないでください。</p>
+<p>次回は学習した数値を別のブックへ移します。新しいブックには教師データも学習マクロもありません。それでも予測が再現できる理由を確かめます。</p>
+<h2 id="10-vbaの処理を一回分だけ追いかける">10. VBAの処理を一回分だけ追いかける</h2>
+<p>マクロの名前だけでなく、プログラムの内部も読んでみましょう。TrainLabは学習回数を受け取り、学習データを配列（複数の値をひとまとまりで扱う仕組み）に読み込みます。各行について枚数と不備を変換し、現在の重みで予測と正解の差を求めます。その差を使って重みごとに勾配を集計します。六行すべてを使ってから、重みをまとめて更新します。</p>
+<p>同じ一回の学習でも、データを一件処理するたびに重みを更新する方式とは結果が異なります。この教材では、二つのモデルを同じ条件で比較できるように、六件をまとめて一回更新する方式にしています。途中で重みを変えずに全件の勾配を求めることが、参照計算とVBAの結果を比較する前提です。</p>
+<p>参考VBAの設計では、RecordLabは係数と誤差の記録、PredictLabは新しい入力の予測を担当します。学習・記録・推論を別々に考えると、Excel上で数字が変わる理由を追いやすくなります。</p>
+<h2 id="用語解説">用語解説</h2>
+<ul>
+<li>特徴量（Feature）：予測のためモデルに渡す入力の要素。</li>
+<li>線形回帰（Linear regression）：特徴量の重み付き和で数値を予測するモデル。</li>
+<li>RMSE（Root mean squared error）：二乗平均平方根誤差。</li>
+<li>汎化（Generalization）：未学習の入力にも適切に対応する能力。</li>
+</ul>
+<h2 id="出典参考資料">出典・参考資料</h2>
+<p>確認日：2026年12月12日。本文の実験は独自の架空データを使用。</p>
+<ul>
+<li><p><a href="https://support.microsoft.com/en-us/office/work-with-vba-macros-in-excel-for-the-web-98784ad0-898c-43aa-a1da-4f0fb5014343">Microsoft Excel for the webのVBA制限</a></p></li>
+<li><p><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn Linear Models</a></p></li>
+<li><p><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn Common pitfalls</a></p></li>
+</ul>
+<h2 id="この記事の更新履歴">この記事の更新履歴</h2>
+<ul>
+<li>2026-12-13：VBAを実行する前に、架空の2ケースで見る値と実験範囲を明示する。</li>
+<li>2026-12-13：実行確認した参照計算を本文の検証手順にし、VBAは未実行の参考資料として分けました。</li>
+</ul>
+</article></main><footer>図はMermaid原稿をもとにしたHTMLプレビューです。配置はWordPressの描画環境で変わります。</footer></html>

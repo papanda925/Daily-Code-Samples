@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ピクセルの案内札をSVGの形に変える｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f6;color:#183e49;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.2}.tag{background:#d6eced;padding:.3rem .7rem;border-radius:1rem;font-weight:700}.panel{background:#fff;border-radius:1rem;padding:clamp(.85rem,4vw,1.4rem);box-shadow:0 .5rem 1.7rem #1f4e5b21}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.6rem 0}.grid article{border:1px solid #abc3cb;border-radius:.65rem;padding:.45rem}.grid h2{font-size:1rem;margin:.12rem 0}.grid canvas,.grid img{display:block;width:100%;height:auto;border-radius:.45rem}.grid canvas{image-rendering:pixelated}button{font:inherit;min-height:48px;padding:.45rem .6rem;border:2px solid #1d5868;border-radius:.6rem;background:white;color:#184e5e}button[aria-pressed=true]{color:white;background:#1d5868}button:focus-visible{outline:3px solid #a44319;outline-offset:3px}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · ImageTracerJS</span></p><h1>案内札の画素をSVGの形に変える</h1><p>原画の画素を変えず、右のSVGに短い輪郭を残すか省くかを比べます。画像をアップロードする必要はありません。</p>
+<section class="panel" aria-label="ラスターとSVGの比較">
+<button id="toggle" type="button" aria-pressed="false" hidden>短い輪郭を省く</button>
+<p id="status" role="status">この教材は同梱のJavaScriptを使います。</p>
+<div class="grid">
+ <article><h2>元の画素（24×16）</h2><canvas id="bitmap" width="24" height="16" role="img" aria-label="四方に小さな点がある架空の案内札">架空の案内札の画素です。</canvas></article>
+ <article><h2>ImageTracerJSのSVG</h2><img id="result" width="240" height="160" alt="同じ案内札の輪郭をSVGに変換した見本" hidden></article>
+</div>
+<p>左は画素を拡大した見本、右は輪郭に置き換えた結果です。SVGのpath数は、元の画素数や画像のファイルサイズではありません。</p>
+</section></main>
+<script src="vendor/imagetracer_v1.2.6.js"></script><script src="app.js"></script></html>

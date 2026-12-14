@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>動画の見たい章に移動する｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f8;color:#173b50;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.2}.tag{background:#d8e9f5;padding:.22rem .65rem;border-radius:1rem;font-weight:700}.panel{background:#fff;border-radius:1rem;padding:clamp(.8rem,4vw,1.45rem);box-shadow:0 .5rem 1.8rem #1d42581e}video{display:block;background:#254759;border-radius:.6rem;width:min(100%,24rem);height:auto;margin:.55rem 0}.buttons{display:flex;flex-wrap:wrap;gap:.45rem}button{font:inherit;min-height:48px;border:2px solid #295b75;border-radius:.55rem;padding:.4rem .6rem;background:white;color:#1b4c66}button:disabled{background:#ecf2f6;color:#536d7c;border-color:#9cb4c0}button:focus-visible{outline:3px solid #a7461a;outline-offset:3px}output{font-weight:700}
+</style>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>短い動画の、見たい章に移動する</h1><p>丸、二つの四角、三角が出る自作の無音動画です。章名から、見たい場面へ移動します。</p>
+<section class="panel" aria-label="章付き動画">
+<video id="clip" controls muted playsinline preload="metadata" width="120" height="72" aria-label="三つの図形を見る六秒の無音動画">
+ <source id="media-file" src="data:video/mp4;base64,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" type="video/mp4">
+ <track id="chapters" kind="chapters" srclang="ja" label="章" src="chapters.vtt">
+ 動画が表示できない場合も、下の章と時刻の一覧を読めます。
+</video>
+<p id="source-note">静的な時刻メモ：章ボタンが使えない場合は、動画の再生位置を手動で調整してください。</p>
+<div class="buttons" id="buttons">
+ <button type="button" disabled>0秒：丸い目印</button><button type="button" disabled>2秒：二つの四角</button><button type="button" disabled>4秒：三角の目印</button>
+</div>
+<p id="status" role="status">章を選ぶと、指定した移動先を表示します。</p>
+<p>現在の再生位置：<output id="time" aria-live="off">未取得</output></p>
+</section></main>
+<script>
+"use strict";
+const note=[
+ {startTime:0,text:"丸い目印"},{startTime:2,text:"二つの四角"},{startTime:4,text:"三角の目印"}
+];
+const displayTime=s=>Number.isFinite(s)?s.toFixed(1)+"秒":"未取得";
+function chapterList(cues){
+ if(!cues)return [];
+ return Array.from(cues,c=>({startTime:c.startTime,text:c.text})).filter(c=>Number.isFinite(c.startTime)&&c.startTime>=0&&c.startTime<6&&typeof c.text==="string"&&c.text.trim()!=="");
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id),v=$("clip"),track=$("chapters"),buttons=$("buttons"),source=$("source-note"),status=$("status"),time=$("time");
+ let chapters=note,read=false,failed=false;
+ function render(){
+   buttons.replaceChildren(...chapters.map(c=>{
+     const b=document.createElement("button");
+     b.type="button";b.disabled=v.readyState<1||!!v.error||failed;
+     b.textContent=c.startTime+"秒："+c.text;
+     b.addEventListener("click",()=>{
+       try{
+         v.currentTime=c.startTime;
+         status.textContent=c.text+"： "+c.startTime+"秒への移動を指定しました。";
+       }catch{status.textContent="移動を指定できませんでした。動画の再生位置を手動でお試しください。";}
+     });
+     return b;
+   }));
+   source.textContent=read?"WebVTTから読み取った章：":"固定の時刻メモ（WebVTTを読めないときにも使用）：";
+   time.value=displayTime(v.currentTime);
+ }
+ function readTrack(){
+   const fromFile=chapterList(track.track?.cues);
+   if(fromFile.length){chapters=fromFile;read=true;}
+   else {chapters=note;read=false;}
+   render();
+ }
+ v.addEventListener("loadedmetadata",render);
+ for(const n of ["timeupdate","seeked"])v.addEventListener(n,()=>{time.value=displayTime(v.currentTime);});
+ function mediaError(){failed=true;render();status.textContent="動画を再生できません。章ボタンのラベルで時刻を読めます。";}
+ v.addEventListener("error",mediaError);$("media-file").addEventListener("error",mediaError);
+ track.addEventListener("load",readTrack);
+ track.addEventListener("error",()=>{chapters=note;read=false;render();});
+ render();
+ if(track.track)track.track.mode="hidden";
+ if(track.readyState===2)readTrack();
+}
+</script></html>

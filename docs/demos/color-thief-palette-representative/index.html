@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>画像の代表色とパレットを比べる｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f7;color:#193c4a;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.2}.tag{padding:.25rem .65rem;border-radius:1rem;background:#d9eef1;font-weight:700}.panel{padding:clamp(.8rem,4vw,1.45rem);background:white;border-radius:1rem;box-shadow:0 .5rem 1.8rem #204c6520}.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}select,button{min-height:48px;font:inherit;padding:.45rem .55rem;background:white;color:#1a4d60;border:2px solid #26586e;border-radius:.55rem}button[aria-pressed=true]{background:#26586e;color:white}button:disabled,select:disabled{background:#e9eff3;color:#55717b}button:focus-visible,select:focus-visible{outline:3px solid #a0421e;outline-offset:3px}.sample{width:min(100%,19rem);height:auto;display:block;margin:.6rem 0;border-radius:.55rem;image-rendering:pixelated}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.55rem}.grid article{padding:.55rem;border:1px solid #b0c6cf;border-radius:.6rem}.grid h2{font-size:1rem;margin:.1rem 0}.colors{padding:0;list-style:none;margin:.3rem 0}.colors li{display:flex;align-items:center;gap:.45rem;font-family:ui-monospace,monospace;font-size:.95rem}.swatch{height:1.15rem;width:1.25rem;border:1px solid #365763;border-radius:.2rem;flex:none}[hidden]{display:none!important}
+</style>
+<main><p><span class="tag">Daily Code · Color Thief</span></p><h1>画像の代表色は、使っている色の全部ではない</h1><p>自作の4色の模様から、代表色一つと、候補色のまとまりを比べます。</p>
+<section class="panel" aria-label="原画と抽出色を比較">
+<div id="controls" class="controls" hidden>
+<button type="button" data-sample="0" aria-pressed="true">見本A：青緑が広い</button>
+<button type="button" data-sample="1" aria-pressed="false">見本B：橙が広い</button>
+<label for="amount">候補色の指定数</label><select id="amount"><option value="2">2色</option><option value="4">4色</option></select>
+</div>
+<p id="status" role="status">表示には同梱JavaScriptが必要です。</p>
+<img id="sample" class="sample" width="48" height="32" alt="面積の異なる四色で作った架空の模様">
+<div class="grid">
+<article><h2>原画に使った4色</h2><ul id="source-colors" class="colors"></ul></article>
+<article><h2>代表色（getColor）</h2><ul id="main-color" class="colors"></ul></article>
+<article><h2>候補色（getPalette）</h2><ul id="palette" class="colors"></ul></article>
+</div>
+<p>原画に使った4色は、教材があらかじめ決めた値です。右の結果は、Color Thiefが画像から計算した候補です。</p>
+</section></main>
+<script src="vendor/color-thief.umd.js"></script><script src="app.js"></script></html>

@@ -1,0 +1,58 @@
+"use strict";
+const steps=[
+ ["accept","受け付け", "start"],["verify","内容確認",""],["stock","在庫確認",""],
+ ["approve","承認",""],["done","完了","end"]
+];
+const links=[
+ ["accept","verify"],["accept","stock"],["verify","approve"],
+ ["stock","approve"],["approve","done"]
+];
+function layoutFlow(api,dir){
+ const g=new api.graphlib.Graph();
+ g.setGraph({rankdir:dir,ranksep:43,nodesep:23,marginx:12,marginy:12});
+ g.setDefaultEdgeLabel(()=>({}));
+ for(const [id,text,kind] of steps)g.setNode(id,{width:104,height:45,text,kind});
+ for(const [from,to] of links)g.setEdge(from,to);
+ api.layout(g);
+ return {
+   bounds:{width:g.graph().width,height:g.graph().height},
+   nodes:steps.map(([id,text,kind])=>({id,text,kind,...g.node(id)})),
+   edges:links.map(([from,to])=>({from,to,points:g.edge(from,to).points}))
+ };
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const svg=$("map"),status=$("status"), controls=$("controls"), sketch=$("visual");
+ const api=globalThis.dagre;
+ if(api?.graphlib?.Graph&&typeof api.layout==="function"){
+   const ns="http://www.w3.org/2000/svg";
+   function el(name,attrs){
+     const node=document.createElementNS(ns,name);
+     for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+     return node;
+   }
+   function draw(dir){
+     const data=layoutFlow(api,dir);
+     svg.setAttribute("viewBox",`0 0 ${data.bounds.width} ${data.bounds.height}`);
+     svg.classList.toggle("wide",dir==="LR");
+     for(const button of controls.querySelectorAll("button")){
+       button.setAttribute("aria-pressed",String(button.dataset.dir===dir));
+     }
+     sketch.replaceChildren();
+     for(const edge of data.edges){
+       sketch.append(el("polyline",{points:edge.points.map(p=>`${p.x},${p.y}`).join(" "),"marker-end":"url(#arrow)",class:"edge"}));
+     }
+     for(const n of data.nodes){
+       const label=el("text",{x:n.x,y:n.y+6});
+       label.textContent=n.text;
+       sketch.append(el("rect",{x:n.x-n.width/2,y:n.y-n.height/2,width:n.width,height:n.height,rx:8,class:`node ${n.kind}`}),label);
+     }
+     svg.hidden=false;
+     status.textContent=(dir==="TB"?"上から下":"左から右")+`に配置しました。工程${data.nodes.length}件、矢印${data.edges.length}本。関係は同じです。`;
+   }
+   for(const button of controls.querySelectorAll("button"))button.addEventListener("click",()=>draw(button.dataset.dir));
+   controls.hidden=false;draw("TB");
+ }else{
+   status.textContent="同梱のDagreを読み込めませんでした。下に作業の関係を文章で表示しています。";
+ }
+}

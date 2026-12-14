@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>動画の1コマと時計を見比べる｜Daily Code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f9;color:#19364d;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.52rem,5vw,2.5rem);line-height:1.2}.tag{background:#d9e9f6;padding:.25rem .7rem;border-radius:1rem;font-weight:700}.panel{background:white;border-radius:1rem;padding:clamp(.8rem,4vw,1.45rem);box-shadow:0 .5rem 1.8rem #2344601a}.buttons{display:flex;flex-wrap:wrap;gap:.45rem}button{min-height:48px;font:inherit;padding:.45rem .6rem;border:2px solid #225b77;border-radius:.55rem;background:white;color:#234f69}button:focus-visible{outline:3px solid #ac471c;outline-offset:3px}button:disabled{border-color:#9aadbb;background:#edf1f4;color:#536f82}video{display:block;width:min(100%,25rem);height:auto;border-radius:.6rem;background:#234755;margin:.65rem 0}.view{background:#eaf3fa;padding:.5rem .65rem;border-radius:.55rem}.view dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem .5rem}.view dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+</style>
+<main><p><span class="tag">Daily Code · JavaScript</span></p><h1>動画の1コマに付いた時刻を見る</h1><p>赤い丸が動く3秒の自作動画です。動画内の位置と、ページの時計での表示予定を分けて読みます。</p>
+<section class="panel" aria-label="自作動画と時刻の比較">
+<div class="buttons"><button type="button" id="play" disabled>自作動画を再生</button><button type="button" id="pause" disabled>一時停止</button><button type="button" id="sample" disabled>模擬値を1コマ進める</button></div>
+<video id="video" muted playsinline preload="metadata" width="120" height="72" src="data:video/mp4;base64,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">動画を表示できません。</video>
+<p id="status" role="status">未再生。JavaScriptを有効にすると操作できます。</p>
+<div class="view"><dl>
+<dt>フレームの動画内時刻</dt><dd id="media">―</dd>
+<dt>読んだ時点の再生位置</dt><dd id="position">―</dd>
+<dt>関数が呼ばれた時刻</dt><dd id="call">―</dd>
+<dt>フレームの表示予定時刻</dt><dd id="expected">―</dd>
+<dt>壁時計（UTC、参考）</dt><dd id="wall">―</dd>
+</dl></div>
+<p>動画内の二つは秒、ページの時刻はミリ秒です。模擬ボタンは動画を再生せず、用意した数値で単位の関係を示します。</p>
+</section></main>
+<script>
+"use strict";
+const examples=[
+ [1200,{mediaTime:0,expectedDisplayTime:1216},0.02,"2026-01-01T00:00:01.200Z（例）"],
+ [1325,{mediaTime:.125,expectedDisplayTime:1341},.15,"2026-01-01T00:00:01.325Z（例）"],
+ [1450,{mediaTime:.25,expectedDisplayTime:1466},.27,"2026-01-01T00:00:01.450Z（例）"]
+];
+function showValues(now,info,position,wall){
+ const fmt=(v,unit)=>Number.isFinite(v)?v.toFixed(unit==="s"?3:1)+" "+unit:"取得できません";
+ return {media:fmt(info.mediaTime,"s"),position:fmt(position,"s"),call:fmt(now,"ms"),expected:fmt(info.expectedDisplayTime,"ms"),wall};
+}
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const v=$("video"),play=$("play"),pause=$("pause"),sample=$("sample"),status=$("status");
+ const native=typeof v.requestVideoFrameCallback==="function"&&typeof v.cancelVideoFrameCallback==="function";
+ let mode="idle",pending=null,index=0;
+ function paint(values){for(const [id,s] of Object.entries(values))$(id).textContent=s;}
+ function stopWatch(){if(pending!==null&&native){v.cancelVideoFrameCallback(pending);pending=null;}}
+ function watch(){
+   if(mode!=="native"||v.paused||v.ended||pending!==null)return;
+   pending=v.requestVideoFrameCallback((now,info)=>{
+     pending=null;
+     if(mode!=="native"||v.paused)return;
+     paint(showValues(now,info,v.currentTime,new Date().toISOString()));
+     watch();
+   });
+ }
+ play.disabled=!native;sample.disabled=false;
+ status.textContent=native?"未再生：動画の再生か模擬値を選べます。":"この環境では動画フレームAPIを利用できません。模擬値で比較できます。";
+ play.addEventListener("click",async()=>{
+   mode="native";stopWatch();pause.disabled=false;
+   paint({media:"―",position:"―",call:"―",expected:"―",wall:"―"});
+   status.textContent="実APIモード：再生を開始しています。";
+   try{await v.play();if(mode==="native"&&!v.paused){status.textContent="実APIモード：再生中。次のフレームを観察します。";watch();}}
+   catch{if(mode==="native"){stopWatch();pause.disabled=true;status.textContent="動画を再生できませんでした。模擬値で比較できます。";}}
+ });
+ pause.addEventListener("click",()=>{v.pause();stopWatch();if(mode==="native"){pause.disabled=true;status.textContent="実APIモード：一時停止。最後の値を残しました。";}});
+ v.addEventListener("ended",()=>{stopWatch();pause.disabled=true;if(mode==="native")status.textContent="実APIモード：動画が終了しました。";});
+ sample.addEventListener("click",()=>{
+   mode="sample";v.pause();stopWatch();pause.disabled=true;
+   const i=index++%examples.length;
+   paint(showValues(...examples[i]));
+   status.textContent="模擬モード："+(i+1)+" / 3。表示はサンプル値で、ブラウザーによる計測ではありません。";
+ });
+}
+</script></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タイマーの指定時間と実測を比べる</title>
+<style>
+body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+button { font: inherit; padding: .5rem; margin: .25rem; }
+output { display: block; margin-top: 1rem; }
+</style>
+<main>
+<h1>タイマーの指定時間と実測を比べる</h1>
+<p>どちらも3秒で予約します。「4秒の同期処理あり」では、このページの操作が約4秒止まります。</p>
+<button type="button" data-work="0">同期処理なし</button>
+<button type="button" data-work="4000">4秒の同期処理あり</button>
+<output aria-live="polite">ボタンを選んでください。</output>
+</main>
+<script>
+const output = document.querySelector("output");
+const buttons = document.querySelectorAll("button");
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const delay = 3000;
+    const work = Number(button.dataset.work);
+    for (const control of buttons) control.disabled = true;
+    output.textContent = "計測中…";
+    const start = performance.now();
+    window.setTimeout(() => {
+      const elapsed = Math.round(performance.now() - start);
+      output.textContent = `指定 ${delay} ms ／ 実測 ${elapsed} ms ／ 差 ${elapsed - delay} ms`;
+      for (const control of buttons) control.disabled = false;
+    }, delay);
+    const end = performance.now() + work;
+    while (performance.now() < end) {
+      // 教材でのみ、同期処理が続く状態を再現する。
+    }
+  });
+}
+</script>
+</html>

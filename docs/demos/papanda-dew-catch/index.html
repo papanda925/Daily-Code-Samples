@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朝露キャッチ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf5e7;color:#193b2b;font:1rem/1.6 system-ui,sans-serif}main{margin:auto;max-width:420px;padding:20px}
+small{letter-spacing:.18em}h1{font-size:clamp(2rem,9vw,3rem);line-height:1.1;margin:.2em 0}
+#garden{position:relative;height:200px;background:linear-gradient(#f6fff4,#cde4c9);border:1px solid #61816b;border-radius:20px;overflow:hidden}
+#line{position:absolute;left:0;right:0;top:76%;height:11%;border-block:1px dashed #375942;background:#ecfbd6;text-align:right;padding-right:.6em;font-size:.75rem}
+#drop{position:absolute;left:calc(50% - 10px);width:20px;height:20px;top:0;background:#28738a;border-radius:2px 50% 50%;transform:translateY(-50%) rotate(45deg)}
+#basket{position:absolute;left:calc(50% - 30px);width:60px;bottom:5%;height:12%;background:#ad6435;border:2px solid #683c24;border-radius:3px 3px 14px 14px}
+#buttons{display:flex;gap:10px;margin-top:10px}button{flex:1;border:1px solid #1c553a;border-radius:12px;min-height:52px;font:700 1rem system-ui;color:white;background:#235b3c}button:disabled{color:#395345;background:#e0eae1}button:focus-visible{outline:3px solid #245680;outline-offset:2px}
+</style>
+<main>
+<small>DAILY CODE / 02</small><h1>朝露キャッチ</h1>
+<p>雫が受け止め線に入ったら「受ける」を一度。全6滴。成功が続くと連続記録が伸びます。</p>
+<div id="garden" aria-hidden="true"><div id="line">受け止め線</div><div id="basket"></div><div id="drop" hidden></div></div>
+<div id="buttons"><button id="start" type="button">スタート</button><button id="catch" type="button" disabled>受ける</button></div>
+<p id="phase">準備中</p><p id="score" role="status">連続 0 ／ 最高 0</p>
+</main>
+<script>
+'use strict';
+const COUNT=6, FALL=1.65, GAP=.7, OPEN=.76, CLOSE=.87;
+let index=0, combo=0, best=0, time=0, prev=null, frame=null, playing=false, judged=false;
+const el=id=>document.getElementById(id);
+const start=el('start'), basket=el('catch'), drop=el('drop'), phase=el('phase'), score=el('score');
+function display(message){
+  score.textContent=message+' 連続 '+combo+' ／ 最高 '+best;
+}
+function award(ok, message=ok?'キャッチ！':'受け損ねました。'){
+  if(judged||!playing)return;
+  judged=true;
+  combo=ok?combo+1:0;
+  best=Math.max(best,combo);
+  display(message);
+}
+function attempt(){
+  if(!playing||judged||document.hidden)return;
+  const progress=time/FALL;
+  award(progress>=OPEN&&progress<=CLOSE,progress<OPEN?'まだ早い！':progress>CLOSE?'少し遅い！':'キャッチ！');
+}
+function render(){
+  const progress=time/FALL;
+  drop.hidden=!playing||judged||progress>CLOSE;
+  drop.style.top=(Math.min(1,progress)*100)+'%';
+  const msg=!playing?(index>=COUNT?'全6滴 終了':'準備中'):judged?'次の雫まで待ってください':progress>=OPEN?'いま！':'落下中';
+  if(phase.textContent!==msg)phase.textContent=msg;
+}
+function tick(now){
+  frame=null;
+  if(!playing||document.hidden)return;
+  time+=prev===null?0:Math.min(.05,(now-prev)/1000);
+  prev=now;
+  if(time/FALL>CLOSE&&!judged)award(false);
+  if(time>=FALL+GAP){
+    index++; time=0; judged=false;
+    if(index>=COUNT){
+      playing=false;basket.disabled=true;start.disabled=false;
+      start.textContent='もう一度';display('終了。');
+    }
+  }
+  render();
+  if(playing)frame=requestAnimationFrame(tick);
+}
+function begin(){
+  if(playing)return;
+  index=0;combo=0;best=0;time=0;prev=null;judged=false;playing=true;
+  start.disabled=true;basket.disabled=false;
+  display('スタート。');render();basket.focus();
+  if(!document.hidden)frame=requestAnimationFrame(tick);
+}
+start.addEventListener('click',begin);
+basket.addEventListener('click',attempt);
+basket.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{
+  prev=null;
+  if(frame!==null){cancelAnimationFrame(frame);frame=null;}
+  if(playing&&!document.hidden)frame=requestAnimationFrame(tick);
+});
+render();
+</script>
+</html>

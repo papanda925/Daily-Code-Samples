@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屋台のひっくり返し</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:1rem;display:grid;place-items:center;background:#281529;color:#fff4df;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100%,32rem);padding:clamp(1rem,4vw,2rem);border:2px solid #ffb968;border-radius:1.5rem;background:#421f36}
+h1{line-height:1.25;margin:.25em 0}small{color:#ffce97}.griddle{display:grid;place-items:center;height:7rem;border-radius:1rem;background:#221b26;border:3px solid #76556f}
+#cake{width:5rem;aspect-ratio:1;border-radius:50%;border:6px solid #9d5433;background:radial-gradient(circle at 40% 40%,#ffdc8b,#c5713a)}#cake.flipped{background:radial-gradient(circle at 40% 40%,#ffbb66,#812e26);border-color:#632c25}
+.track{position:relative;margin:1rem .45rem 0;height:2.4rem;background:#725270;border-radius:.5rem}.zone{position:absolute;inset:0 auto 0 45%;width:20%;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#f9bc61 0 7px,#ffe096 7px 14px);color:#341b28;font-weight:800}
+#marker{position:absolute;top:-.25rem;bottom:-.25rem;left:0;width:6px;background:white;box-shadow:0 0 0 2px #271529;transform:translateX(-50%);border-radius:5px}
+button{width:100%;min-height:3rem;border:0;border-radius:.6rem;background:#ffce83;color:#301927;font:inherit;font-weight:800}button:focus-visible{outline:3px solid white;outline-offset:3px}
+</style>
+<main><small>パパンダ夜市｜1枚勝負</small><h1>屋台のひっくり返し</h1>
+<p>針が目印の帯に入ったら「返す」を押そう。成功は <strong>45〜65（端も含む）</strong>。</p>
+<div class="griddle" aria-hidden="true"><div id="cake"></div></div>
+<div class="track" aria-hidden="true"><span class="zone">帯</span><i id="marker"></i></div>
+<p>焼き色メーター：<b id="value">0</b> / 100</p>
+<p id="result" role="status">「焼き始める」でスタート。</p>
+<button id="play" type="button">焼き始める</button></main>
+<script>
+const LOW=45, HIGH=65, DURATION=4200;
+const get=id=>document.getElementById(id);
+const button=get("play"), marker=get("marker"), gauge=get("value"), result=get("result"), cake=get("cake");
+let state="ready", shown=0, started=0, frame=0;
+function classify(value){
+  if (value >= LOW && value <= HIGH) return "ちょうどいい！";
+  return value < LOW ? "まだ早い！" : "焼きすぎ！";
+}
+function paint(value){
+  shown=value; gauge.textContent=value; marker.style.left=value+"%";
+}
+function finish(message, flipped=false){
+  cancelAnimationFrame(frame); state="done";
+  cake.classList.toggle("flipped",flipped);
+  result.textContent=message; button.textContent="もう一度焼く";
+}
+function tick(now){
+  if(state!=="baking") return;
+  paint(Math.min(100,Math.max(0,Math.floor((now-started)*100/DURATION))));
+  if(shown===100) finish("時間切れ。もう一度試そう。");
+  else frame=requestAnimationFrame(tick);
+}
+button.addEventListener("keydown",e=>{
+  if(e.repeat && (e.key==="Enter" || e.key===" ")) e.preventDefault();
+});
+button.addEventListener("click",()=>{
+  if(state==="baking"){finish(shown+"： "+classify(shown),true);return;}
+  cake.classList.toggle("flipped",false); paint(0); state="baking";
+  result.textContent="帯に入ったら返そう。"; button.textContent="返す";
+  started=performance.now(); frame=requestAnimationFrame(tick);
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden && state==="baking") finish("画面を離れたので中断しました。");
+});
+</script></html>

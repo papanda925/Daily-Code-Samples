@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネオン避け | Papanda Daily Code</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b0b21;color:#f8f7ff}
+*{box-sizing:border-box} body{margin:0;padding:16px}
+main{max-width:420px;margin:auto} header{border-top:3px solid #6fffea;padding-top:10px}
+small{letter-spacing:.16em;color:#6fffea} h1{margin:.15em 0;font-size:clamp(2rem,9vw,3.5rem)}
+p{margin:.6em 0;line-height:1.5} #readout{font-variant-numeric:tabular-nums;color:#9cfbf0}
+canvas{display:block;width:100%;height:auto;border:1px solid #595381;border-radius:14px;background:#171331}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+button{border:1px solid #b9aff5;border-radius:12px;min-height:48px;font:inherit;font-weight:700;color:#f8f7ff;background:#29234d}
+button[data-dir]{touch-action:none;user-select:none}button:focus-visible{outline:3px solid #6fffea;outline-offset:2px}
+#start{width:100%;margin-top:10px;color:#0b2227;background:#8cf4e5}button:disabled{opacity:.55}
+</style>
+<main>
+<header><small>DAILY CODE / 01</small><h1>ネオン避け</h1></header>
+<p id="instructions">光が来ないレーンへ。矢印キーか画面の左右ボタンで、30秒間かわそう。</p>
+<p id="readout" aria-live="off">あと 30 秒</p>
+<canvas id="board" width="360" height="300" aria-label="3レーンのゲーム画面。接近する光と自分の位置は下にも文字で表示します。"></canvas>
+<p id="position" aria-live="off">自分：中央</p>
+<div class="controls">
+<button type="button" data-dir="-1" disabled aria-label="左へ移動">← 左</button>
+<button type="button" data-dir="1" disabled aria-label="右へ移動">右 →</button>
+</div>
+<button type="button" id="start">スタート</button>
+<p id="status" role="status">スタートを押してください。</p>
+</main>
+<script>
+'use strict';
+const LIMIT = 30, REPEAT = .24;
+const laneNames = ['左','中央','右'];
+const bars = Array.from({length:11}, (_,i)=>({at:3+i*2.4,lane:[1,0,2,1,2,0][i%6]}));
+const start = document.getElementById('start');
+const current = document.getElementById('readout');
+const position = document.getElementById('position');
+const status = document.getElementById('status');
+const board = document.getElementById('board');
+const ctx = board.getContext('2d');
+const buttons = Array.from(document.querySelectorAll('[data-dir]'));
+let phase='idle', lane=1, elapsed=0, prev=null, frame=null;
+const held=new Map();
+
+function move(dir){ if(phase==='play') lane=Math.max(0,Math.min(2,lane+dir)); }
+function press(id,dir){
+  if(phase!=='play'||held.has(id)) return;
+  move(dir);
+  held.set(id,{dir,next:elapsed+REPEAT});
+}
+function clearHeld(){held.clear();prev=null;}
+function draw(){
+  ctx.fillStyle='#171331';ctx.fillRect(0,0,360,300);
+  ctx.fillStyle='#353059';ctx.fillRect(119,0,2,300);ctx.fillRect(239,0,2,300);
+  ctx.fillStyle='#a6a0c5';ctx.fillRect(0,248,360,2);
+  const next=bars.find(b=>b.at+.30>elapsed);
+  for(const b of bars){
+    const remaining=b.at-elapsed;
+    if(remaining>1.75||remaining<-.30)continue;
+    ctx.fillStyle='#ff86c3';
+    ctx.fillRect(b.lane*120+9,248-remaining*138,102,16);
+  }
+  ctx.fillStyle='#6fffea';
+  ctx.beginPath();ctx.arc(lane*120+60,256,14,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#142827';ctx.fillRect(lane*120+56,252,8,8);
+  const time='あと '+Math.max(0,Math.ceil(LIMIT-elapsed))+' 秒';
+  if(current.textContent!==time)current.textContent=time;
+  const hint='自分：'+laneNames[lane]+(phase==='play'&&next?' ／ 次の光：'+laneNames[next.lane]:'');
+  if(position.textContent!==hint)position.textContent=hint;
+}
+function finish(won){
+  phase='end';clearHeld();
+  status.textContent=won?'クリア：30秒間かわしました。':'光に触れました。';
+  start.textContent='もう一度';start.disabled=false;
+  buttons.forEach(b=>b.disabled=true);
+}
+function tick(now){
+  frame=null;
+  if(phase!=='play'||document.hidden)return;
+  const dt=prev===null?0:Math.min(.05,(now-prev)/1000);
+  prev=now;elapsed=Math.min(LIMIT,elapsed+dt);
+  const active=[...held.values()].at(-1);
+  if(active&&elapsed>=active.next){move(active.dir);active.next=elapsed+REPEAT;}
+  if(bars.some(b=>b.lane===lane && elapsed>=b.at && elapsed<b.at+.12))finish(false);
+  else if(elapsed>=LIMIT)finish(true);
+  draw();
+  if(phase==='play')frame=requestAnimationFrame(tick);
+}
+function begin(){
+  if(phase==='play')return;
+  if(frame!==null)cancelAnimationFrame(frame);
+  clearHeld();phase='play';lane=1;elapsed=0;
+  start.disabled=true;buttons.forEach(b=>b.disabled=false);
+  status.textContent='ゲーム開始。';
+  draw();frame=requestAnimationFrame(tick);
+}
+start.addEventListener('click',begin);
+const keys=new Map([['ArrowLeft',-1],['ArrowRight',1]]);
+window.addEventListener('keydown',e=>{
+  if(phase!=='play'||!keys.has(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();if(!e.repeat){press('k'+e.key,keys.get(e.key));draw();}
+});
+window.addEventListener('keyup',e=>held.delete('k'+e.key));
+for(const b of buttons){
+  const dir=Number(b.dataset.dir);
+  b.addEventListener('pointerdown',e=>{
+    if(e.button!==0||phase!=='play')return;
+    b.setPointerCapture(e.pointerId);
+    press('p'+e.pointerId,dir);draw();
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    b.addEventListener(name,e=>held.delete('p'+e.pointerId));
+  }
+  b.addEventListener('click',e=>{
+    if(e.detail===0&&!e.pointerType){move(dir);draw();}
+  });
+}
+window.addEventListener('blur',clearHeld);
+document.addEventListener('visibilitychange',()=>{
+  clearHeld();
+  if(frame!==null){cancelAnimationFrame(frame);frame=null;}
+  if(phase==='play'&&!document.hidden)frame=requestAnimationFrame(tick);
+});
+draw();
+</script>
+</html>

@@ -22,7 +22,54 @@ $("play").onclick=()=>{
 };
 ```
 
-## 2. 最小の一周
+## 2. HP・得点・当たり判定
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-08-game-words/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-08-game-words/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {hp:3,score:0};
+  if(!s.hp)return s;
+  return a==='gem'?{...s,score:s.score+10}:a==='hit'?{...s,hp:s.hp-1}:s;
+}
+```
+
+## 3. 未確定条件の質問
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-09-ask-first/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-09-ask-first/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {goal:false,input:false,retry:false};
+  return ['goal','input','retry'].includes(a)?{...s,[a]:!s[a]}:s;
+}
+```
+
+## 4. 画面設計
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-10-wireframe/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-10-wireframe/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {wide:false,hidden:false};
+  if(a==='phone'||a==='wide')return {...s,wide:a==='wide'};
+  return a==='bad'?{...s,hidden:!s.hidden}:s;
+}
+```
+
+## 5. 段階分け
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-11-small-tasks/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-11-small-tasks/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {done:0,message:'ルールから始めよう'};
+  const order=['rule','play','art'];
+  return a===order[s.done]?{done:s.done+1,message:'完了した仕事を保存'}:{...s,message:'まだ前の仕事が残っている'};
+}
+```
+
+## 6. 最小の一周
 
 [操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-first-play-loop/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99b02cdeddf87ea6179a613cda26e45c47397d44/docs/demos/papanda-skill-first-play-loop/index.html)
 
@@ -53,7 +100,7 @@ $("play").onclick=()=>act("light");
 $("retry").onclick=()=>act("retry");
 ```
 
-## 3. PC・スマホの入力
+## 7. PC・スマホの入力
 
 [操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-input-actions/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99b02cdeddf87ea6179a613cda26e45c47397d44/docs/demos/papanda-skill-input-actions/index.html)
 
@@ -86,7 +133,205 @@ $("game").addEventListener("keydown",e=>{
 });
 ```
 
-## 4. 共通の状態と検査
+## 8. 主人公の形
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-12-character-shape/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-12-character-shape/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {hat:0,scarf:0,small:false};
+  if(a==='hat'||a==='scarf')return {...s,[a]:1-s[a]};
+  return a==='size'?{...s,small:!s.small}:s;
+}
+```
+
+## 9. 表情
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-13-character-emotion/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-13-character-emotion/index.html)
+
+```javascript
+function step(s, a) {
+  return {face:{happy:'happy',surprise:'surprise',rest:'rest',reset:'normal'}[a]||s.face};
+}
+```
+
+## 10. 歩くコマ
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-14-walk-frames/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-14-walk-frames/index.html)
+
+```javascript
+function step(s, a) {
+  return {frame:a==='reset'?0:(s.frame+(a==='next'?1:a==='back'?3:0))%4};
+}
+```
+
+## 11. 背景
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-15-background-layers/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-15-background-layers/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {x:0,same:false};
+  return a==='same'?{...s,same:!s.same}:a==='step'?{...s,x:(s.x+10)%100}:s;
+}
+```
+
+## 12. 座標
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-17-coordinates/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-17-coordinates/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {x:1,y:1};
+  let d={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]}[a]||[0,0];
+  return {x:Math.max(0,Math.min(3,s.x+d[0])),y:Math.max(0,Math.min(2,s.y+d[1]))};
+}
+```
+
+## 13. マス地図
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-16-tile-map/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-16-tile-map/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {x:0,y:0};
+  let d={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]}[a];
+  if(!d)return s;
+  let x=s.x+d[0],y=s.y+d[1];
+  return x>=0&&x<4&&y>=0&&y<3&&!(x===1&&y<2)?{x,y}:s;
+}
+```
+
+## 14. 当たり判定
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-18-hitbox/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-18-hitbox/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {x:0,wide:false};
+  if(a==='wide')return {...s,wide:!s.wide};
+  return {...s,x:Math.max(0,Math.min(100,s.x+(a==='right'?10:a==='left'?-10:0)))};
+}
+```
+
+## 15. ジャンプ
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-19-jump/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-19-jump/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {h:0,v:0};
+  if(a==='jump'&&s.h===0&&s.v===0)return {h:0,v:4};
+  if(a!=='tick')return s;
+  let h=s.h+s.v;
+  return h<=0?{h:0,v:0}:{h,v:s.v-1};
+}
+```
+
+## 16. 敵の往復
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-20-enemy-patrol/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-20-enemy-patrol/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {x:0,dir:1};
+  if(a!=='tick')return s;
+  let x=s.x+s.dir;
+  return {x,dir:x===4?-1:x===0?1:s.dir};
+}
+```
+
+## 17. HPと無敵時間
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-21-health-shield/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-21-health-shield/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {hp:3,wait:0};
+  if(s.hp===0)return s;
+  if(a==='tick')return {...s,wait:Math.max(0,s.wait-1)};
+  return a==='hit'&&s.wait===0?{hp:s.hp-1,wait:2}:s;
+}
+```
+
+## 18. 得点ルール
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-22-score-rules/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-22-score-rules/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {score:0,bonus:false};
+  if(a==='bonus')return {...s,bonus:!s.bonus};
+  return {...s,score:s.score+(a==='red'?1:a==='blue'?(s.bonus?5:1):0)};
+}
+```
+
+## 19. 難易度
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-23-difficulty/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-23-difficulty/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {limit:s.limit,turn:0,score:0};
+  if(a==='easy'||a==='hard')return {limit:a==='easy'?5:3,turn:0,score:0};
+  if(s.score===3||s.turn>=s.limit)return s;
+  return ['take','miss'].includes(a)?{...s,turn:s.turn+1,score:s.score+(a==='take'?1:0)}:s;
+}
+```
+
+## 20. 保存と復元
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-24-save-load/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-24-save-load/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {score:0,saved:null,message:'未保存'};
+  if(a==='plus')return {...s,score:s.score+1};
+  if(a==='save')return {...s,saved:JSON.stringify({score:s.score}),message:'保存した'};
+  if(a==='bad')return {...s,saved:'{"score":-1}',message:'壊れた例'};
+  if(a==='load'){try{let p=JSON.parse(s.saved);
+  if(!p||!Number.isInteger(p.score)||p.score<0)throw Error();
+  return {...s,score:p.score,message:'読み込んだ'}}catch{return {...s,message:'保存を読めないので現在の点数を維持'}}}return s;
+}
+```
+
+## 21. 画面幅
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-25-responsive/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-25-responsive/index.html)
+
+```javascript
+function step(s, a) {
+  return {width:a==='wide'?480:240};
+}
+```
+
+## 22. 色以外の目印
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-26-color-and-labels/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-26-color-and-labels/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {result:'未選択',mono:false};
+  if(a==='mono')return {...s,mono:!s.mono};
+  return {...s,result:a==='win'?'成功':a==='lose'?'失敗':s.result};
+}
+```
+
+## 23. 版の比較
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-29-version-compare/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-29-version-compare/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {goal:3,saved:3};
+  if(a==='modify')return {...s,goal:2};
+  if(a==='save')return {...s,saved:s.goal};
+  if(a==='restore')return {...s,goal:s.saved};
+  return s;
+}
+```
+
+## 24. 共通の状態と検査
 
 [操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-common-game-tests/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99ef6a86c93a6b8f07b5a22494d7f472bca9c2ba/docs/demos/papanda-skill-common-game-tests/index.html)
 
@@ -112,38 +357,7 @@ s=transition("star",s,"start");
 console.log(s.phase==="playing" && s.score===0 && s.turn===0);
 ```
 
-## 5. 入力の中断
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-pointercancel-scope/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99ef6a86c93a6b8f07b5a22494d7f472bca9c2ba/docs/demos/papanda-skill-pointercancel-scope/index.html)
-
-```javascript
-function initial(){return {position:0,held:false,id:null}}
-function reduce(s,event,fixed){
-  if(event.type==="reset")return initial();
-  if(event.type==="down"&&s.id===null)
-    return {...s,held:true,id:event.id};
-  if(event.type==="up"&&s.id===event.id)
-    return {...s,held:false,id:null};
-  if(event.type==="cancel"&&fixed&&s.id===event.id)
-    return {...s,held:false,id:null};
-  if(event.type==="tick"&&s.held)
-    return {...s,position:Math.min(12,s.position+1)};
-  return s;
-}
-```
-
-```javascript
-function stop(id){
-  real=reduce(real,{type:"cancel",id},true);
-  if(!real.held&&timer!==null){
-    clearInterval(timer);
-    timer=null;
-  }
-  render();
-}
-```
-
-## 6. 配色変更
+## 25. 配色変更
 
 [操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-palette-invariance/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99ef6a86c93a6b8f07b5a22494d7f472bca9c2ba/docs/demos/papanda-skill-palette-invariance/index.html)
 
@@ -199,7 +413,75 @@ function replay(inputs){
 }
 ```
 
-## 7. 完成確認
+## 26. 不具合の再現
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-27-bug-replay/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-27-bug-replay/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {score:0,bug:false,log:'開始'};
+  if(a==='bug')return {...s,bug:!s.bug};
+  if(a==='take')return {...s,score:s.score+1,log:s.log+' → 星'};
+  if(a==='retry')return {...s,score:s.bug?s.score:0,log:s.log+' → 再挑戦'};
+  if(a==='replay')return ['take','take','retry'].reduce((state,action)=>step(state,action),{...s,score:0,log:'開始'});
+  return s;
+}
+```
+
+## 27. 入力の中断
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-pointercancel-scope/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99ef6a86c93a6b8f07b5a22494d7f472bca9c2ba/docs/demos/papanda-skill-pointercancel-scope/index.html)
+
+```javascript
+function initial(){return {position:0,held:false,id:null}}
+function reduce(s,event,fixed){
+  if(event.type==="reset")return initial();
+  if(event.type==="down"&&s.id===null)
+    return {...s,held:true,id:event.id};
+  if(event.type==="up"&&s.id===event.id)
+    return {...s,held:false,id:null};
+  if(event.type==="cancel"&&fixed&&s.id===event.id)
+    return {...s,held:false,id:null};
+  if(event.type==="tick"&&s.held)
+    return {...s,position:Math.min(12,s.position+1)};
+  return s;
+}
+```
+
+```javascript
+function stop(id){
+  real=reduce(real,{type:"cancel",id},true);
+  if(!real.held&&timer!==null){
+    clearInterval(timer);
+    timer=null;
+  }
+  render();
+}
+```
+
+## 28. 機能追加
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-28-add-feature/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-28-add-feature/index.html)
+
+```javascript
+function step(s, a) {
+  if(a==='reset')return {...s,count:0};
+  if(a==='effect')return {...s,effect:!s.effect};
+  return a==='take'&&s.count<3?{...s,count:s.count+1}:s;
+}
+```
+
+## 29. 画像で修正
+
+[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-30-visual-feedback/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-30-visual-feedback/index.html)
+
+```javascript
+function step(s, a) {
+  return {overlap:a==='fix'?false:true};
+}
+```
+
+## 30. 完成確認
 
 [操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-skill-verification-matrix/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/99ef6a86c93a6b8f07b5a22494d7f472bca9c2ba/docs/demos/papanda-skill-verification-matrix/index.html)
 
@@ -225,288 +507,6 @@ function runStatic(){
       ok:lamps.length===3&&lamps.every(b=>
         b.tagName==="BUTTON"&&b.hasAttribute("aria-pressed"))}
   ];
-}
-```
-
-## 8. HP・得点・当たり判定
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-08-game-words/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-08-game-words/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {hp:3,score:0};
-  if(!s.hp)return s;
-  return a==='gem'?{...s,score:s.score+10}:a==='hit'?{...s,hp:s.hp-1}:s;
-}
-```
-
-## 9. 未確定条件の質問
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-09-ask-first/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-09-ask-first/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {goal:false,input:false,retry:false};
-  return ['goal','input','retry'].includes(a)?{...s,[a]:!s[a]}:s;
-}
-```
-
-## 10. 画面設計
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-10-wireframe/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-10-wireframe/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {wide:false,hidden:false};
-  if(a==='phone'||a==='wide')return {...s,wide:a==='wide'};
-  return a==='bad'?{...s,hidden:!s.hidden}:s;
-}
-```
-
-## 11. 段階分け
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-11-small-tasks/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-11-small-tasks/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {done:0,message:'ルールから始めよう'};
-  const order=['rule','play','art'];
-  return a===order[s.done]?{done:s.done+1,message:'完了した仕事を保存'}:{...s,message:'まだ前の仕事が残っている'};
-}
-```
-
-## 12. 主人公の形
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-12-character-shape/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-12-character-shape/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {hat:0,scarf:0,small:false};
-  if(a==='hat'||a==='scarf')return {...s,[a]:1-s[a]};
-  return a==='size'?{...s,small:!s.small}:s;
-}
-```
-
-## 13. 表情
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-13-character-emotion/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-13-character-emotion/index.html)
-
-```javascript
-function step(s, a) {
-  return {face:{happy:'happy',surprise:'surprise',rest:'rest',reset:'normal'}[a]||s.face};
-}
-```
-
-## 14. 歩くコマ
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-14-walk-frames/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-14-walk-frames/index.html)
-
-```javascript
-function step(s, a) {
-  return {frame:a==='reset'?0:(s.frame+(a==='next'?1:a==='back'?3:0))%4};
-}
-```
-
-## 15. 背景
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-15-background-layers/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-15-background-layers/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {x:0,same:false};
-  return a==='same'?{...s,same:!s.same}:a==='step'?{...s,x:(s.x+10)%100}:s;
-}
-```
-
-## 16. マス地図
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-16-tile-map/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-16-tile-map/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {x:0,y:0};
-  let d={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]}[a];
-  if(!d)return s;
-  let x=s.x+d[0],y=s.y+d[1];
-  return x>=0&&x<4&&y>=0&&y<3&&!(x===1&&y<2)?{x,y}:s;
-}
-```
-
-## 17. 座標
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-17-coordinates/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-17-coordinates/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {x:1,y:1};
-  let d={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]}[a]||[0,0];
-  return {x:Math.max(0,Math.min(3,s.x+d[0])),y:Math.max(0,Math.min(2,s.y+d[1]))};
-}
-```
-
-## 18. 当たり判定
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-18-hitbox/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-18-hitbox/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {x:0,wide:false};
-  if(a==='wide')return {...s,wide:!s.wide};
-  return {...s,x:Math.max(0,Math.min(100,s.x+(a==='right'?10:a==='left'?-10:0)))};
-}
-```
-
-## 19. ジャンプ
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-19-jump/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-19-jump/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {h:0,v:0};
-  if(a==='jump'&&s.h===0&&s.v===0)return {h:0,v:4};
-  if(a!=='tick')return s;
-  let h=s.h+s.v;
-  return h<=0?{h:0,v:0}:{h,v:s.v-1};
-}
-```
-
-## 20. 敵の往復
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-20-enemy-patrol/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-20-enemy-patrol/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {x:0,dir:1};
-  if(a!=='tick')return s;
-  let x=s.x+s.dir;
-  return {x,dir:x===4?-1:x===0?1:s.dir};
-}
-```
-
-## 21. HPと無敵時間
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-21-health-shield/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-21-health-shield/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {hp:3,wait:0};
-  if(s.hp===0)return s;
-  if(a==='tick')return {...s,wait:Math.max(0,s.wait-1)};
-  return a==='hit'&&s.wait===0?{hp:s.hp-1,wait:2}:s;
-}
-```
-
-## 22. 得点ルール
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-22-score-rules/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-22-score-rules/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {score:0,bonus:false};
-  if(a==='bonus')return {...s,bonus:!s.bonus};
-  return {...s,score:s.score+(a==='red'?1:a==='blue'?(s.bonus?5:1):0)};
-}
-```
-
-## 23. 難易度
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-23-difficulty/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-23-difficulty/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {limit:s.limit,turn:0,score:0};
-  if(a==='easy'||a==='hard')return {limit:a==='easy'?5:3,turn:0,score:0};
-  if(s.score===3||s.turn>=s.limit)return s;
-  return ['take','miss'].includes(a)?{...s,turn:s.turn+1,score:s.score+(a==='take'?1:0)}:s;
-}
-```
-
-## 24. 保存と復元
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-24-save-load/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-24-save-load/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {score:0,saved:null,message:'未保存'};
-  if(a==='plus')return {...s,score:s.score+1};
-  if(a==='save')return {...s,saved:JSON.stringify({score:s.score}),message:'保存した'};
-  if(a==='bad')return {...s,saved:'{"score":-1}',message:'壊れた例'};
-  if(a==='load'){try{let p=JSON.parse(s.saved);
-  if(!p||!Number.isInteger(p.score)||p.score<0)throw Error();
-  return {...s,score:p.score,message:'読み込んだ'}}catch{return {...s,message:'保存を読めないので現在の点数を維持'}}}return s;
-}
-```
-
-## 25. 画面幅
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-25-responsive/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-25-responsive/index.html)
-
-```javascript
-function step(s, a) {
-  return {width:a==='wide'?480:240};
-}
-```
-
-## 26. 色以外の目印
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-26-color-and-labels/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-26-color-and-labels/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {result:'未選択',mono:false};
-  if(a==='mono')return {...s,mono:!s.mono};
-  return {...s,result:a==='win'?'成功':a==='lose'?'失敗':s.result};
-}
-```
-
-## 27. 不具合の再現
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-27-bug-replay/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-27-bug-replay/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {score:0,bug:false,log:'開始'};
-  if(a==='bug')return {...s,bug:!s.bug};
-  if(a==='take')return {...s,score:s.score+1,log:s.log+' → 星'};
-  if(a==='retry')return {...s,score:s.bug?s.score:0,log:s.log+' → 再挑戦'};
-  if(a==='replay')return ['take','take','retry'].reduce((state,action)=>step(state,action),{...s,score:0,log:'開始'});
-  return s;
-}
-```
-
-## 28. 機能追加
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-28-add-feature/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-28-add-feature/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {...s,count:0};
-  if(a==='effect')return {...s,effect:!s.effect};
-  return a==='take'&&s.count<3?{...s,count:s.count+1}:s;
-}
-```
-
-## 29. 版の比較
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-29-version-compare/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-29-version-compare/index.html)
-
-```javascript
-function step(s, a) {
-  if(a==='reset')return {goal:3,saved:3};
-  if(a==='modify')return {...s,goal:2};
-  if(a==='save')return {...s,saved:s.goal};
-  if(a==='restore')return {...s,goal:s.saved};
-  return s;
-}
-```
-
-## 30. 画像で修正
-
-[操作デモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ai-game-basic-30-visual-feedback/) · [HTML本体](https://github.com/papanda925/Daily-Code-Samples/blob/faa3aebb652524e1d170553104587fee50e61751/docs/demos/papanda-ai-game-basic-30-visual-feedback/index.html)
-
-```javascript
-function step(s, a) {
-  return {overlap:a==='fix'?false:true};
 }
 ```
 

@@ -4,6 +4,10 @@
 
 - [AIゲーム制作スキル 基本のキ（連載の教材）](docs/guides/ai-game-skill-basics/README.md)
 
+## 一般記事の体験教材
+
+- [OneDriveの雲と緑チェック：ファイルの保存先を体験](windows/onedrive-files-on-demand-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/onedrive-files-on-demand-lab/)
+
 ## 技術別の教材
 
 ### Office / Excel・Power Query

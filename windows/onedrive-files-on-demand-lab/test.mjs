@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";import {initial,totals,transition} from "../../docs/demos/onedrive-files-on-demand-lab/model.mjs";
+test("初期状態：クラウド140MB・端末128MB・2件開ける",()=>assert.deepEqual(totals(initial()),{cloud:140,local:128,count:3,offline:2}));
+test("ネット切断中のオンラインのみは開けない",()=>{let s=transition(initial(),"network").state;let r=transition(s,"open");assert.equal(r.state.files[0].state,"cloud");assert.match(r.message,/開けません/);});
+test("オンラインで開くと端末に中身が増える",()=>{let s=transition(initial(),"open").state;assert.equal(totals(s).local,140);assert.equal(s.files[0].state,"local");});
+test("常時保持後はオフラインでも開ける",()=>{let s=transition(initial(),"pin").state;s=transition(s,"network").state;let r=transition(s,"open");assert.match(r.message,/開けました/);assert.equal(r.state.files[0].state,"pinned");});
+test("解放はクラウドを残す",()=>{let s=transition(initial(),"free","photo").state;assert.equal(totals(s).cloud,140);assert.equal(totals(s).local,8);});
+test("同期後の削除模擬は両方から減る",()=>{let s=transition(initial(),"delete","photo").state;assert.equal(totals(s).cloud,20);assert.equal(totals(s).local,8);assert.equal(totals(s).count,2);});
+test("オフラインでは削除を模擬しない",()=>{let s=transition(initial(),"network").state;assert.equal(transition(s,"delete","photo").state.files[1].state,"local");});
+test("状態遷移は元のオブジェクトを変更しない",()=>{let s=initial();transition(s,"delete","photo");assert.equal(s.files[1].state,"local");});
+test("リセットはすべて戻す",()=>assert.deepEqual(transition(transition(initial(),"delete","photo").state,"reset").state,initial()));

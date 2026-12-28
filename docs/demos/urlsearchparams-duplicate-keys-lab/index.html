@@ -1,30 +1,61 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>URLSearchParams: getAllとsetで同じキーを調べる</title>
+<title>URLSearchParams：選んだ色を失わない検索条件ラボ</title>
 <style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#18304b;background:#f2f6fb}body{max-width:800px;margin:auto;padding:20px;line-height:1.65}
-h1{font-size:clamp(1.3rem,4vw,2rem)}.panel{background:white;border:1px solid #cbd9e8;border-radius:12px;margin:15px 0;padding:16px}
-label{display:block;font-weight:650;margin:12px 0 5px}input,textarea{width:100%;box-sizing:border-box;border:1px solid #8799af;border-radius:8px;font:inherit;padding:10px}
-textarea{min-height:88px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-button{border:1px solid #245590;border-radius:8px;padding:10px 13px;background:#245590;color:#fff;font:inherit;cursor:pointer}
-button.secondary{background:#fff;color:#245590}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ecb029;outline-offset:2px}
-p,pre,td{overflow-wrap:anywhere}pre{background:#eef3f9;padding:12px;border-radius:8px;white-space:pre-wrap}.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce4ed;padding:8px}th{background:#eef3f9}
-.note{font-size:.93rem;color:#415775}
+:root{font-family:system-ui,-apple-system,sans-serif;color:#172d44;background:#f1f5f9;line-height:1.65;--ink:#172d44;--blue:#235a98;--muted:#4a6178;--line:#d3dee9;--green:#257047;--amber:#92400e}
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:clamp(12px,3vw,28px)}main{min-width:0}
+.hero{background:linear-gradient(120deg,#102c50,#215e91);color:white;padding:clamp(20px,4vw,36px);border-radius:20px;box-shadow:0 10px 28px #172d4417}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.12em;color:#cce4ff;margin:0}h1{font-size:clamp(1.5rem,4.5vw,2.25rem);line-height:1.3;margin:.5rem 0}.hero p{margin:.6rem 0}.hero .purpose{border-left:3px solid #9ed4ff;padding-left:12px;font-size:1.03rem}
+h2{font-size:1.2rem;margin:0 0 .75rem}h3{font-size:1rem;margin:.7rem 0 .35rem}p{margin:.5rem 0}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:clamp(14px,3vw,22px);box-shadow:0 5px 18px #172d4409;min-width:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.step{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;min-width:0}.step b{display:block;color:var(--blue);margin-bottom:4px}
+.note{font-size:.9rem;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:700;margin:10px 0 4px}input,textarea{width:100%;min-width:0;border:1px solid #8799af;border-radius:9px;font:inherit;padding:10px;color:var(--ink);background:#fff}
+textarea{min-height:86px;resize:vertical}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}button{border:1px solid var(--blue);border-radius:10px;min-height:44px;padding:10px 13px;background:var(--blue);color:#fff;font:inherit;font-weight:650;cursor:pointer}button.add{background:var(--green);border-color:var(--green)}button.replace{background:var(--amber);border-color:var(--amber)}button.secondary{background:#fff;color:var(--blue)}
+button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #b45309;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:14px;min-width:0}.card.primary{border-color:#6794c8;background:#edf5ff}.card.keep{border-color:#93bda5;background:#eff9f2}.card.replace{border-color:#d8b582;background:#fff5e6}.label{font-size:.82rem;font-weight:750;color:var(--muted)}.count{font-size:1.3rem;font-weight:800;margin:.35rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-items:flex-start}.chip{border:1px solid #9bb0c7;border-radius:999px;background:#fff;color:#162b44;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;max-width:100%;overflow-wrap:anywhere;font-size:.94rem}.dot{display:inline-block;width:11px;height:11px;flex:none;border:1px solid #40566d;border-radius:50%;background:#91a3b8}.dot.red{background:#e35b64}.dot.blue{background:#568dde}.dot.green{background:#43a36a}
+#operation{margin-top:12px;border-left:4px solid var(--blue);background:#edf5ff;padding:10px 12px;border-radius:6px;overflow-wrap:anywhere}.empty{color:var(--muted);font-size:.9rem}
+p,pre,td{overflow-wrap:anywhere}pre{background:#eef3f9;padding:12px;border-radius:8px;white-space:pre-wrap}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #dce4ed;padding:8px}th{background:#eef3f9}.raw{margin-top:10px}summary{font-weight:650;cursor:pointer}a{color:#174e89}
+@media(max-width:620px){.steps{grid-template-columns:1fr}.step{padding:9px 12px}.grid,.fields{grid-template-columns:1fr}.buttons button{flex:1 1 42%}.panel{margin:12px 0}}
 </style></head><body><main>
-<h1>同じURLパラメーターが2回あるとどうなる？</h1>
-<p>架空データで <code>get()</code>、<code>getAll()</code>、<code>append()</code>、<code>set()</code> の違いを体験します。</p>
-<section class="panel"><h2>1. 入力</h2>
-<p class="note">実際のトークン・氏名・URLは入力しないでください。ここではクエリー文字列だけを扱います。</p>
+<header class="hero">
+<p class="eyebrow">DAILY CODE　検索条件ラボ</p>
+<h1>赤と青を選んだのに、赤しか残らない？</h1>
+<p class="purpose"><strong>目的：</strong> 同じ名前の検索条件が複数あるとき、どの値を読み取り、どの値が残るかを比べる。</p>
+<p>検索画面の複数選択を例に、4つのJavaScriptの操作を試します。色だけでなく、値と件数を見比べましょう。</p>
+</header>
+<div class="steps" aria-label="試す順番">
+<div class="step"><b>01　読む</b>赤・青の違いを2枚のカードで確認。</div>
+<div class="step"><b>02　予想する</b>緑を足す場合と置き換える場合を比べる。</div>
+<div class="step"><b>03　確かめる</b>実際にボタンを押し、残った値を確認。</div>
+</div>
+<section class="panel"><h2>1. 検索条件を用意する</h2>
+<p class="note">架空のサンプルが入っています。実際のトークン・氏名・URLは入力しないでください。</p>
 <label for="query">クエリー文字列（最大2000文字）</label><textarea id="query" maxlength="2000"></textarea>
-<label for="key">検索するキー</label><input id="key" type="text" maxlength="80">
-<label for="value">追加・置換する値</label><input id="value" type="text" maxlength="120">
-<div class="buttons"><button id="parse" type="button">解析</button><button id="append" type="button">appendで追加</button><button id="set" type="button">setで置換</button><button id="reset" type="button" class="secondary">サンプルに戻す</button></div>
+<div class="fields"><div><label for="key">読み取る条件の名前</label><input id="key" type="text" maxlength="80"></div>
+<div><label for="value">追加・置換する値</label><input id="value" type="text" maxlength="120"></div></div>
+<div class="buttons"><button id="parse" type="button">解析</button><button id="reset" type="button" class="secondary">サンプルに戻す</button></div>
 </section>
-<section class="panel"><h2>2. 結果を観察</h2><p id="summary" role="status" aria-live="polite"></p>
-<h3>toString()の結果</h3><pre id="encoded"></pre>
-<h3>全パラメーター（入力順）</h3><div class="table-wrap"><table><thead><tr><th scope="col">順</th><th scope="col">キー</th><th scope="col">値</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<p class="note">外部ライブラリなし。入力はブラウザー内のメモリーだけで処理されます。GitHub Pages表示にはページ取得の通信が必要です。<a href="https://github.com/papanda925/Daily-Code-Samples/tree/main/web/urlsearchparams-duplicate-keys-lab">解説README</a></p>
+<section class="panel"><h2>2. 同じ入力を2通りで読む</h2><p>どちらも同じ検索条件を調べます。左と右の件数を見比べてください。</p>
+<div class="grid">
+<div class="card"><div class="label">get()　最初の値</div><p class="count" id="first-count"></p><div class="chips" id="first-values"></div><p class="note">先頭にある値だけを取り出す。</p></div>
+<div class="card primary"><div class="label">getAll()　すべての値</div><p class="count" id="all-count"></p><div class="chips" id="all-values"></div><p class="note">同じ名前の値を順番に全部取り出す。</p></div>
+</div>
+<p id="summary" role="status" aria-live="polite"></p>
+</section>
+<section class="panel"><h2>3. 次の操作を選ぶ</h2><p>次の2枚は<strong>今の入力から操作した場合の予想結果</strong>です。まだ元の入力は変わっていません。</p>
+<div class="grid">
+<div class="card keep"><div class="label">append()　残して追加</div><p class="count" id="append-count"></p><div class="chips" id="append-values"></div><button id="append" class="add" type="button">appendで追加</button></div>
+<div class="card replace"><div class="label">set()　同じ名前を置換</div><p class="count" id="set-count"></p><div class="chips" id="set-values"></div><button id="set" class="replace" type="button">setで置換</button></div>
+</div>
+<div id="operation" role="status" aria-live="polite">どちらかの操作を選ぶと、前後の件数がここに表示されます。</div>
+<p class="note">追加と置換を同じ初期状態で比べたいときは、サンプルに戻してからもう一方を選びます。</p>
+</section>
+<section class="panel"><h2>4. ほかの条件は残ったか</h2><p>更新した条件以外は、全パラメーターの表で確かめます。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">順</th><th scope="col">キー</th><th scope="col">値</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details class="raw"><summary>URL用の文字列（toString）を見る</summary><pre id="encoded"></pre></details>
+</section>
+<p class="note">入力はブラウザー内だけで処理します。ページ取得以外の通信や外部ライブラリはありません。<a href="https://github.com/papanda925/Daily-Code-Samples/tree/main/web/urlsearchparams-duplicate-keys-lab">ソース・教材README</a></p>
 </main><script type="module" src="./app.mjs"></script></body></html>

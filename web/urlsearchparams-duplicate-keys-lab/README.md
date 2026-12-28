@@ -8,6 +8,10 @@
 
 [HTML](../../docs/demos/urlsearchparams-duplicate-keys-lab/index.html) ／ [画面コード](../../docs/demos/urlsearchparams-duplicate-keys-lab/app.mjs) ／ [解析ロジック](../../docs/demos/urlsearchparams-duplicate-keys-lab/query-utils.mjs) ／ [Nodeテスト](test.mjs)
 
+## この教材で確かめたいこと
+
+赤と青を選んだ検索画面で、get()が赤だけを返す場合とgetAll()が両方を返す場合を、値の札と件数で比べます。次に、同じ入力から追加・置換した場合の予想結果を並べます。実際に一方を押し、操作前後の件数と全パラメーターを確かめてください。比較をやり直すときは「サンプルに戻す」を押します。
+
 ## まず試す
 
 1. ページを開き、初期入力 `tag=red&tag=blue&task=check+only&empty=` と検索キー `tag` を確認します。
@@ -33,6 +37,15 @@
 
 ## 実装の仕組み
 
+| 部品 | 役割 |
+|---|---|
+| `inspectQuery()` | 現在の入力から先頭の値と全値を取り出す |
+| `chips()` | 配列に含まれる値を札にして見せる |
+| `render()` | 同じ入力から追加・置換の予想結果を別々に計算する |
+| `change()` | ボタンを押した場合だけ入力を書き換え、前後の件数を表示する |
+
+予想を表示する処理と、実際に変更する処理を分けた点が大切です。色だけではなく札の文字と件数でも区別しています。
+
 `query-utils.mjs`は`new URLSearchParams()`とそのメソッドを包み、`inspectQuery()`が最初の値・全値・パラメーターの並びを返し、`updateQuery()`が追加・置換後のクエリー文字列を返します。`app.mjs`はボタンのイベントを受け取り、`textContent`で結果を表示します。入力されたHTML風文字列をタグとしてDOMへ挿入しません。
 
 `URLSearchParams`はURL全体を解析する道具ではありません。入力するのはURLの`?`より後ろのクエリー部分だけです。デモは実URLの`location.search`を読み取ったり、サイトへ送信したりしません。
@@ -48,7 +61,7 @@
 
 ## テストと未確認
 
-Node.jsが利用できれば、リポジトリ直下で`node --test web/urlsearchparams-duplicate-keys-lab/test.mjs`を実行できます。入力が重複、空値、欠落、追加、置換、エンコード、他キー保持の場合を扱います。実ブラウザーDOM、GitHub Pages実配信、画面の操作、スマートフォン、スクリーンリーダー、WordPress表示は**未確認**と区別します。
+Node.jsが利用できれば、リポジトリ直下で`node --test web/urlsearchparams-duplicate-keys-lab/test.mjs web/urlsearchparams-duplicate-keys-lab/ui-test.mjs`を実行できます。ロジック8件とDOM代用環境でのUI配線5件を確認済みです。UI配線のテストは実ブラウザー描画の確認ではありません。入力が重複、空値、欠落、追加、置換、エンコード、他キー保持の場合を扱います。GitHub Pagesの実配信、実機スマートフォン、スクリーンリーダー、WordPress表示は未確認です。
 
 ## 公式情報
 

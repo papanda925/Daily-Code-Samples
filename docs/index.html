@@ -2,30 +2,44 @@
 <html lang="ja">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="パパンダブログのブラウザーで試せる教材一覧"><title>Daily Code Samples | ライブデモ一覧</title>
 <style>
-:root{font-family:system-ui,sans-serif;color-scheme:light dark;line-height:1.6;--accent:#2563eb}body{max-width:1080px;margin:auto;padding:28px 18px 64px}header{border-bottom:1px solid #8885;padding-bottom:20px}h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.2;margin:.4em 0}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--accent)}nav{display:flex;gap:1rem;flex-wrap:wrap}label{display:block;font-weight:700;margin-top:20px}input{width:100%;max-width:540px;box-sizing:border-box;padding:.7rem .9rem;font:inherit;border:1px solid #888;border-radius:.6rem}h2{font-size:1.3rem;margin:2rem 0 .7rem}h2 span{font-size:.8rem;font-weight:400;color:inherit;opacity:.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}.card{border:1px solid #8886;border-radius:10px;padding:14px;overflow-wrap:anywhere}.card a{font-weight:650}.card small{display:block;opacity:.75;margin-top:.35rem;font-size:.75rem}.card[hidden],.group[hidden]{display:none}.note{font-size:.9rem;border-top:1px solid #8885;margin-top:2rem;padding-top:1rem}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-</style></head><body><main><header><h1>Daily Code Samples</h1><p>ゲーム、Web技術、データ処理など、ブラウザーで操作して仕組みを学ぶ教材です。</p><nav aria-label="関連資料"><a href="https://github.com/papanda925/Daily-Code-Samples/blob/main/CATALOG.md">コード教材カタログ</a><a href="https://github.com/papanda925/Daily-Code-Samples/blob/main/docs/guides/ai-game-skill-basics/README.md">AIゲーム制作スキル</a><a href="https://papanda925.com/">パパンダブログ</a></nav><label for="search">教材を検索</label><input id="search" type="search" placeholder="ゲーム、写真、CSV、Canvasなど"><p id="count" aria-live="polite">333件</p></header>
-<section class="group"><h2>ゲーム・AIゲーム制作 <span>89件</span></h2><ul class="grid"><li class="card"><a href="./demos/papanda-ai-game-basic-32-lighthouse-adventure/">AIと一緒に一本のゲームを完成させよう：灯台パンダの冒険</a><small>papanda-ai-game-basic-32-lighthouse-adventure</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-12-character-shape/">AIにオリジナルの主人公を作ってもらう：形と色を指定する</a><small>papanda-ai-game-basic-12-character-shape</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-19-jump/">AIにジャンプを作らせる：上へ進む速さと落ちる速さ</a><small>papanda-ai-game-basic-19-jump</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-09-ask-first/">AIに作らせる前に質問してもらう：決めていない条件を見つける</a><small>papanda-ai-game-basic-09-ask-first</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-28-add-feature/">AIに新機能を足してもらう：前からある遊びを壊さない</a><small>papanda-ai-game-basic-28-add-feature</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-11-small-tasks/">AIに全部一度に頼まない：作る順番と小さな完成を決める</a><small>papanda-ai-game-basic-11-small-tasks</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-31-test-vs-eyes/">AIのテストは何を保証する？ 正しい点数と美しい画面は別</a><small>papanda-ai-game-basic-31-test-vs-eyes</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-29-version-compare/">AIの修正を取り消せるようにする：元の版と新しい版を比べる</a><small>papanda-ai-game-basic-29-version-compare</small></li>
-<li class="card"><a href="./demos/papanda-skill-request-card/">AIへの依頼カード</a><small>papanda-skill-request-card</small></li>
+:root{font-family:system-ui,sans-serif;color-scheme:light dark;line-height:1.6;--accent:#2563eb}body{max-width:1080px;margin:auto;padding:28px 18px 64px}header{border-bottom:1px solid #8885;padding-bottom:20px}h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.2;margin:.4em 0}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--accent)}nav{display:flex;gap:1rem;flex-wrap:wrap}label{display:block;font-weight:700;margin-top:20px}input{width:100%;max-width:540px;box-sizing:border-box;padding:.7rem .9rem;font:inherit;border:1px solid #888;border-radius:.6rem}h2{font-size:1.3rem;margin:2rem 0 .7rem}h2 span{font-size:.8rem;font-weight:400;color:inherit;opacity:.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}.card{border:1px solid #8886;border-radius:10px;padding:14px;overflow-wrap:anywhere}.card a{font-weight:650}.episode{display:block;font-size:.78rem;font-weight:700;margin-bottom:.4rem;color:inherit}.card small{display:block;opacity:.75;margin-top:.35rem;font-size:.75rem}.card[hidden],.group[hidden]{display:none}.note{font-size:.9rem;border-top:1px solid #8885;margin-top:2rem;padding-top:1rem}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style></head><body><main><header><h1>Daily Code Samples</h1><p>ゲーム、Web技術、データ処理など、ブラウザーで操作して仕組みを学ぶ教材です。</p><nav aria-label="関連資料"><a href="https://github.com/papanda925/Daily-Code-Samples/blob/main/CATALOG.md">コード教材カタログ</a><a href="https://github.com/papanda925/Daily-Code-Samples/blob/main/docs/guides/ai-game-skill-basics/README.md">AIゲーム制作スキル</a><a href="https://papanda925.com/">パパンダブログ</a></nav><label for="search">教材を検索</label><input id="search" type="search" placeholder="ゲーム、写真、CSV、第2回など"><p id="count" aria-live="polite">333件</p></header>
+<section class="group"><h2>ゲーム・AIゲーム制作 <span>89件</span></h2><p>「AIゲーム制作 基本のキ」は第1〜32回の順に並んでいます。その後にその他のゲーム教材が続きます。</p><ul class="grid"><li class="card"><span class="episode">AIゲーム制作 基本のキ 第1回</span><a href="./demos/papanda-skill-request-card/">AIへの依頼カード</a><small>papanda-skill-request-card</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第2回</span><a href="./demos/papanda-ai-game-basic-08-game-words/">ゲームの言葉を知らなくても大丈夫：画面でHP・得点・当たり判定を覚える</a><small>papanda-ai-game-basic-08-game-words</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第3回</span><a href="./demos/papanda-ai-game-basic-09-ask-first/">AIに作らせる前に質問してもらう：決めていない条件を見つける</a><small>papanda-ai-game-basic-09-ask-first</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第4回</span><a href="./demos/papanda-ai-game-basic-10-wireframe/">絵が描けなくてもAIに画面を伝える：ゲーム画面の見取り図</a><small>papanda-ai-game-basic-10-wireframe</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第5回</span><a href="./demos/papanda-ai-game-basic-11-small-tasks/">AIに全部一度に頼まない：作る順番と小さな完成を決める</a><small>papanda-ai-game-basic-11-small-tasks</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第6回</span><a href="./demos/papanda-skill-first-play-loop/">灯台を完成させる</a><small>papanda-skill-first-play-loop</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第7回</span><a href="./demos/papanda-skill-input-actions/">星の通り道</a><small>papanda-skill-input-actions</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第8回</span><a href="./demos/papanda-ai-game-basic-12-character-shape/">AIにオリジナルの主人公を作ってもらう：形と色を指定する</a><small>papanda-ai-game-basic-12-character-shape</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第9回</span><a href="./demos/papanda-ai-game-basic-13-character-emotion/">同じ主人公に喜び・驚き・休憩の表情を作る</a><small>papanda-ai-game-basic-13-character-emotion</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第10回</span><a href="./demos/papanda-ai-game-basic-14-walk-frames/">主人公が歩いて見える絵を作る：一コマずつ動かす</a><small>papanda-ai-game-basic-14-walk-frames</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第11回</span><a href="./demos/papanda-ai-game-basic-15-background-layers/">ゲームの背景に奥行きを作る：遠い山と近い床を別々に動かす</a><small>papanda-ai-game-basic-15-background-layers</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第12回</span><a href="./demos/papanda-ai-game-basic-17-coordinates/">ゲームの場所を数字で伝える：横と縦の座標</a><small>papanda-ai-game-basic-17-coordinates</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第13回</span><a href="./demos/papanda-ai-game-basic-16-tile-map/">ステージをマスで作る：床・壁・ゴールをAIに伝える</a><small>papanda-ai-game-basic-16-tile-map</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第14回</span><a href="./demos/papanda-ai-game-basic-18-hitbox/">絵が触れたら本当に当たった？ 当たり判定の箱を表示する</a><small>papanda-ai-game-basic-18-hitbox</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第15回</span><a href="./demos/papanda-ai-game-basic-19-jump/">AIにジャンプを作らせる：上へ進む速さと落ちる速さ</a><small>papanda-ai-game-basic-19-jump</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第16回</span><a href="./demos/papanda-ai-game-basic-20-enemy-patrol/">ゲームの敵に動きをつける：決まりに従って往復させる</a><small>papanda-ai-game-basic-20-enemy-patrol</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第17回</span><a href="./demos/papanda-ai-game-basic-21-health-shield/">何度も当たり続けてすぐ負けない仕組み：HPと無敵時間</a><small>papanda-ai-game-basic-21-health-shield</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第18回</span><a href="./demos/papanda-ai-game-basic-22-score-rules/">スコアの付け方を考える：同じ宝石でも得点を変える</a><small>papanda-ai-game-basic-22-score-rules</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第19回</span><a href="./demos/papanda-ai-game-basic-23-difficulty/">ゲームを簡単に・難しくする：数字を一つだけ変えて比べる</a><small>papanda-ai-game-basic-23-difficulty</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第20回</span><a href="./demos/papanda-ai-game-basic-24-save-load/">途中でやめても続きから遊ぶ：セーブとロードを分ける</a><small>papanda-ai-game-basic-24-save-load</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第21回</span><a href="./demos/papanda-ai-game-basic-25-responsive/">スマホでも遊べる画面にする：横幅を変えたときの配置</a><small>papanda-ai-game-basic-25-responsive</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第22回</span><a href="./demos/papanda-ai-game-basic-26-color-and-labels/">色が分からなくても遊べるゲーム：文字・形・色を合わせる</a><small>papanda-ai-game-basic-26-color-and-labels</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第23回</span><a href="./demos/papanda-ai-game-basic-29-version-compare/">AIの修正を取り消せるようにする：元の版と新しい版を比べる</a><small>papanda-ai-game-basic-29-version-compare</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第24回</span><a href="./demos/papanda-skill-common-game-tests/">ふたつの遊び、同じ検収表</a><small>papanda-skill-common-game-tests</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第25回</span><a href="./demos/papanda-skill-palette-invariance/">色を変えても、遊びは同じ</a><small>papanda-skill-palette-invariance</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第26回</span><a href="./demos/papanda-ai-game-basic-27-bug-replay/">バグが起きた順番をAIに伝える：同じ操作で再現する</a><small>papanda-ai-game-basic-27-bug-replay</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第27回</span><a href="./demos/papanda-skill-pointercancel-scope/">止まる派、止まらない派</a><small>papanda-skill-pointercancel-scope</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第28回</span><a href="./demos/papanda-ai-game-basic-28-add-feature/">AIに新機能を足してもらう：前からある遊びを壊さない</a><small>papanda-ai-game-basic-28-add-feature</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第29回</span><a href="./demos/papanda-ai-game-basic-30-visual-feedback/">スクリーンショットでAIに直してもらう：画面のどこが困るか伝える</a><small>papanda-ai-game-basic-30-visual-feedback</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第30回</span><a href="./demos/papanda-skill-verification-matrix/">検証結果を、混ぜない。</a><small>papanda-skill-verification-matrix</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第31回</span><a href="./demos/papanda-ai-game-basic-31-test-vs-eyes/">AIのテストは何を保証する？ 正しい点数と美しい画面は別</a><small>papanda-ai-game-basic-31-test-vs-eyes</small></li>
+<li class="card"><span class="episode">AIゲーム制作 基本のキ 第32回</span><a href="./demos/papanda-ai-game-basic-32-lighthouse-adventure/">AIと一緒に一本のゲームを完成させよう：灯台パンダの冒険</a><small>papanda-ai-game-basic-32-lighthouse-adventure</small></li>
 <li class="card"><a href="./demos/papanda-fair-cake-slices/">ケーキを公平に｜JavaScript：面積と飾りの配分を別々に計算</a><small>papanda-fair-cake-slices</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-08-game-words/">ゲームの言葉を知らなくても大丈夫：画面でHP・得点・当たり判定を覚える</a><small>papanda-ai-game-basic-08-game-words</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-17-coordinates/">ゲームの場所を数字で伝える：横と縦の座標</a><small>papanda-ai-game-basic-17-coordinates</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-20-enemy-patrol/">ゲームの敵に動きをつける：決まりに従って往復させる</a><small>papanda-ai-game-basic-20-enemy-patrol</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-15-background-layers/">ゲームの背景に奥行きを作る：遠い山と近い床を別々に動かす</a><small>papanda-ai-game-basic-15-background-layers</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-23-difficulty/">ゲームを簡単に・難しくする：数字を一つだけ変えて比べる</a><small>papanda-ai-game-basic-23-difficulty</small></li>
 <li class="card"><a href="./demos/papanda-socket-order-lights/">コンセントの席替え｜JavaScriptで点灯順の配列と先入れ先出しを試す</a><small>papanda-socket-order-lights</small></li>
 <li class="card"><a href="./demos/papanda-bookmark-page-stop/">しおり留め｜JavaScriptで経過値の商と剰余でページを選ぶを試す</a><small>papanda-bookmark-page-stop</small></li>
 <li class="card"><a href="./demos/papanda-shutter-bird/">シャッター一枚  Daily Code</a><small>papanda-shutter-bird</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-30-visual-feedback/">スクリーンショットでAIに直してもらう：画面のどこが困るか伝える</a><small>papanda-ai-game-basic-30-visual-feedback</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-22-score-rules/">スコアの付け方を考える：同じ宝石でも得点を変える</a><small>papanda-ai-game-basic-22-score-rules</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-16-tile-map/">ステージをマスで作る：床・壁・ゴールをAIに伝える</a><small>papanda-ai-game-basic-16-tile-map</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-25-responsive/">スマホでも遊べる画面にする：横幅を変えたときの配置</a><small>papanda-ai-game-basic-25-responsive</small></li>
 <li class="card"><a href="./demos/papanda-slow-motion-corridor/">スローモーション回廊｜JavaScript：時間の倍率と残量制限</a><small>papanda-slow-motion-corridor</small></li>
 <li class="card"><a href="./demos/papanda-self-record-ghost-race/">セルフチェック旅｜JavaScript：操作の履歴と再生</a><small>papanda-self-record-ghost-race</small></li>
 <li class="card"><a href="./demos/phaser-target-score/">ターゲットを押して得点を増やす｜Phaser</a><small>phaser-target-score</small></li>
@@ -33,13 +47,11 @@
 <li class="card"><a href="./demos/chess-legal-moves/">チェスで移動できるマスを可視化する｜chess.js</a><small>chess-legal-moves</small></li>
 <li class="card"><a href="./demos/papanda-table-light-no-direct-lamps/">テーブルの光と影｜JavaScript：全マスの照明とランプの相互条件</a><small>papanda-table-light-no-direct-lamps</small></li>
 <li class="card"><a href="./demos/papanda-neon-dodge/">ネオン避け  Papanda Daily Code</a><small>papanda-neon-dodge</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-27-bug-replay/">バグが起きた順番をAIに伝える：同じ操作で再現する</a><small>papanda-ai-game-basic-27-bug-replay</small></li>
 <li class="card"><a href="./demos/papanda-parasol-angle-landing/">パラソルふわり｜JavaScriptで角度を横方向の移動量にする三角関数を試す</a><small>papanda-parasol-angle-landing</small></li>
 <li class="card"><a href="./demos/papanda-balance-bridge-cargo/">バランス橋｜JavaScriptで左右の重さの差と許容範囲を試す</a><small>papanda-balance-bridge-cargo</small></li>
 <li class="card"><a href="./demos/papanda-sheep-fence-guide/">ひつじを追わない牧場｜JavaScriptで条件によって変わる位置の更新を試す</a><small>papanda-sheep-fence-guide</small></li>
 <li class="card"><a href="./demos/papanda-one-breath-charge/">ひと息チャージ｜JavaScriptで押した時刻と離した時刻の差を試す</a><small>papanda-one-breath-charge</small></li>
 <li class="card"><a href="./demos/papanda-single-line-skate/">ひと筆スケート｜JavaScriptで座標の履歴と衝突判定を試す</a><small>papanda-single-line-skate</small></li>
-<li class="card"><a href="./demos/papanda-skill-common-game-tests/">ふたつの遊び、同じ検収表</a><small>papanda-skill-common-game-tests</small></li>
 <li class="card"><a href="./demos/papanda-game-persistent-save/">ブラウザーを閉じても星を保存する練習</a><small>papanda-game-persistent-save</small></li>
 <li class="card"><a href="./demos/papanda-cloud-broom-platform/">ほうきで雲掃除｜JavaScript：オーバーレイ状態と下の足場</a><small>papanda-cloud-broom-platform</small></li>
 <li class="card"><a href="./demos/papanda-floating-dock-sync-height/">ゆらゆら波止場｜JavaScriptで三角関数による高さと差を試す</a><small>papanda-floating-dock-sync-height</small></li>
@@ -48,36 +60,24 @@
 <li class="card"><a href="./demos/papanda-shadow-display-blocks/">影絵の展示台｜JavaScript：物体の高さと影の投影の計算</a><small>papanda-shadow-display-blocks</small></li>
 <li class="card"><a href="./demos/papanda-rooftop-laundry-wind-queue/">屋上の洗濯物｜JavaScriptで配列の順序と先頭の取り出しを試す</a><small>papanda-rooftop-laundry-wind-queue</small></li>
 <li class="card"><a href="./demos/papanda-stall-flip/">屋台のひっくり返し</a><small>papanda-stall-flip</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-21-health-shield/">何度も当たり続けてすぐ負けない仕組み：HPと無敵時間</a><small>papanda-ai-game-basic-21-health-shield</small></li>
 <li class="card"><a href="./demos/papanda-rotating-seal-angle/">回転印章｜JavaScriptで剰余と角度差を試す</a><small>papanda-rotating-seal-angle</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-18-hitbox/">絵が触れたら本当に当たった？ 当たり判定の箱を表示する</a><small>papanda-ai-game-basic-18-hitbox</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-10-wireframe/">絵が描けなくてもAIに画面を伝える：ゲーム画面の見取り図</a><small>papanda-ai-game-basic-10-wireframe</small></li>
 <li class="card"><a href="./demos/papanda-galaxy-gap/">銀河のすき間  Daily Code</a><small>papanda-galaxy-gap</small></li>
 <li class="card"><a href="./demos/papanda-moon-cablecar-station-stop/">月見ケーブルカー｜JavaScriptで加速度と駅の位置の比較を試す</a><small>papanda-moon-cablecar-station-stop</small></li>
 <li class="card"><a href="./demos/papanda-moonlight-cart-shadow/">月面ライト便｜JavaScriptで時刻区間に応じた入力の有効化を試す</a><small>papanda-moonlight-cart-shadow</small></li>
-<li class="card"><a href="./demos/papanda-skill-verification-matrix/">検証結果を、混ぜない。</a><small>papanda-skill-verification-matrix</small></li>
 <li class="card"><a href="./demos/papanda-dog-shadow-lit-floor/">犬と影の追いかけっこ｜JavaScript：キャラクターごとに違う移動条件</a><small>papanda-dog-shadow-lit-floor</small></li>
 <li class="card"><a href="./demos/papanda-glowing-window-call/">光る窓番｜JavaScriptで先頭の番号と選択の厳密等価を試す</a><small>papanda-glowing-window-call</small></li>
 <li class="card"><a href="./demos/papanda-slope-checkpoint-braking/">坂道チェックポイント｜JavaScriptで速度・位置の更新と範囲判定を試す</a><small>papanda-slope-checkpoint-braking</small></li>
-<li class="card"><a href="./demos/papanda-skill-pointercancel-scope/">止まる派、止まらない派</a><small>papanda-skill-pointercancel-scope</small></li>
 <li class="card"><a href="./demos/papanda-paper-plane-ring-route/">紙飛行機の通学路｜JavaScriptで上下移動と複数座標の通過判定を試す</a><small>papanda-paper-plane-ring-route</small></li>
 <li class="card"><a href="./demos/papanda-game-idea-card/">自分のゲームの企画カード</a><small>papanda-game-idea-card</small></li>
 <li class="card"><a href="./demos/papanda-photo-frame-tile-connectivity/">写真立てモザイク｜JavaScript：隣接マスとつながり判定</a><small>papanda-photo-frame-tile-connectivity</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-14-walk-frames/">主人公が歩いて見える絵を作る：一コマずつ動かす</a><small>papanda-ai-game-basic-14-walk-frames</small></li>
 <li class="card"><a href="./demos/papanda-rotating-pot-circle/">巡回する鉢植え｜JavaScript：配列の循環シフト</a><small>papanda-rotating-pot-circle</small></li>
 <li class="card"><a href="./demos/pathfinding-wall-detour/">障害物を避ける最短経路を探す｜PathFinding.js</a><small>pathfinding-wall-detour</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-26-color-and-labels/">色が分からなくても遊べるゲーム：文字・形・色を合わせる</a><small>papanda-ai-game-basic-26-color-and-labels</small></li>
-<li class="card"><a href="./demos/papanda-skill-palette-invariance/">色を変えても、遊びは同じ</a><small>papanda-skill-palette-invariance</small></li>
 <li class="card"><a href="./demos/papanda-signal-reaction/">信号が変わるまで</a><small>papanda-signal-reaction</small></li>
-<li class="card"><a href="./demos/papanda-skill-input-actions/">星の通り道</a><small>papanda-skill-input-actions</small></li>
 <li class="card"><a href="./demos/papanda-switchback-stairs-route/">折り返す階段｜JavaScript：方向によって変わる遷移表</a><small>papanda-switchback-stairs-route</small></li>
 <li class="card"><a href="./demos/papanda-window-cables-no-cross/">窓辺のケーブル｜JavaScript：経路の座標集合と重なり判定</a><small>papanda-window-cables-no-cross</small></li>
 <li class="card"><a href="./demos/papanda-bookshelf-minimal-transfer/">棚板の長さ｜JavaScript：合計の保存と隣接移動の回数</a><small>papanda-bookshelf-minimal-transfer</small></li>
 <li class="card"><a href="./demos/papanda-dew-catch/">朝露キャッチ</a><small>papanda-dew-catch</small></li>
 <li class="card"><a href="./demos/papanda-suspension-bridge-relay/">吊り橋リレー｜JavaScript：二人の位置と橋を開く条件</a><small>papanda-suspension-bridge-relay</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-24-save-load/">途中でやめても続きから遊ぶ：セーブとロードを分ける</a><small>papanda-ai-game-basic-24-save-load</small></li>
-<li class="card"><a href="./demos/papanda-skill-first-play-loop/">灯台を完成させる</a><small>papanda-skill-first-play-loop</small></li>
-<li class="card"><a href="./demos/papanda-ai-game-basic-13-character-emotion/">同じ主人公に喜び・驚き・休憩の表情を作る</a><small>papanda-ai-game-basic-13-character-emotion</small></li>
 <li class="card"><a href="./demos/papanda-ice-cracks-timed-step/">氷のひび｜JavaScriptで経過時間と消える足場の判定を試す</a><small>papanda-ice-cracks-timed-step</small></li>
 <li class="card"><a href="./demos/papanda-ice-cleaning-robot-slide/">氷のルンバ｜JavaScript：衝突するまで続けるループ</a><small>papanda-ice-cleaning-robot-slide</small></li>
 <li class="card"><a href="./demos/papanda-windmill-corridor-rotation/">風車の回廊｜JavaScript：回転状態と出口方向の一致</a><small>papanda-windmill-corridor-rotation</small></li>
@@ -341,5 +341,6 @@
 <p class="note">位置情報・マイク・カメラなどを扱う教材は、個別ページの権限や外部通信の注意をご確認ください。実機・ブラウザーの動作条件は教材によって異なります。</p></main>
 <script>
 const input=document.querySelector('#search'),groups=[...document.querySelectorAll('.group')],count=document.querySelector('#count');
-input.addEventListener('input',()=>{const tokens=input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;for(const g of groups){let local=0;for(const card of g.querySelectorAll('.card')){const t=card.textContent.toLowerCase();const show=tokens.every(x=>t.includes(x));card.hidden=!show;if(show)local++}g.hidden=local===0;n+=local}count.textContent=n+'件';});
+const normalize=value=>value.normalize('NFKC').toLowerCase();
+input.addEventListener('input',()=>{const tokens=normalize(input.value).trim().split(/\s+/).filter(Boolean);let n=0;for(const g of groups){let local=0;const category=normalize(g.querySelector('h2').firstChild.textContent);for(const card of g.querySelectorAll('.card')){const t=category+' '+normalize(card.textContent);const show=tokens.every(x=>t.includes(x));card.hidden=!show;if(show)local++}g.hidden=local===0;n+=local}count.textContent=n+'件';});
 </script></body></html>

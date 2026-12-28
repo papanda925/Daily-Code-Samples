@@ -28,4 +28,4 @@ Stageは画面、Layerは描画層、Rectは図形。draggableを有効にしdra
 ## 検証・出典
 公式資料：https://konvajs.org/docs/drag_and_drop/Drag_and_Drop.html
 依存URL：https://cdn.jsdelivr.net/npm/konva@10.3.0/konva.min.js
-生成時にHTMLの入力ID・コード・説明を静的に照合。実行可能な検査：node --check app.js。Node検査およびブラウザー実行、CDN応答、モバイル、WordPressは未確認。外部通信先に通常の接続情報は伝わるが、教材コードは入力をアップロードしない。依存ライセンスは正式納品時に確認する。記事IDは未採番。
+生成時にHTMLの入力ID・コード・説明を静的に照合。実行可能な検査：node --check app.js。Node検査およびブラウザー実行、CDN応答、モバイル、WordPressは未確認。外部通信先に通常の接続情報は伝わるが、教材コードは入力をアップロードしない。依存ライセンスの適用条件は未確認です。利用・再配布前に確認してください。

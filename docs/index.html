@@ -1,67 +1,345 @@
 <!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Daily Code Samples のブラウザで動かせるライブデモ一覧です。">
-  <title>Daily Code Samples - Live Demos</title>
-  <style>
-    :root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
-    body { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.7; }
-    h1 { margin-bottom: .35rem; }
-    .lead { margin-top: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
-    .card { border: 1px solid currentColor; border-radius: 12px; padding: 20px; }
-    .card h2 { margin-top: 0; font-size: 1.2rem; }
-    .card a { font-weight: 700; }
-    .note { margin-top: 32px; font-size: .95rem; opacity: .8; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Daily Code Samples</h1>
-    <p class="lead">ブラウザでそのまま試せるライブデモをまとめています。</p>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="パパンダブログのブラウザーで試せる教材一覧"><title>Daily Code Samples | ライブデモ一覧</title>
+<style>
+:root{font-family:system-ui,sans-serif;color-scheme:light dark;line-height:1.6;--accent:#2563eb}body{max-width:1080px;margin:auto;padding:28px 18px 64px}header{border-bottom:1px solid #8885;padding-bottom:20px}h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.2;margin:.4em 0}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--accent)}nav{display:flex;gap:1rem;flex-wrap:wrap}label{display:block;font-weight:700;margin-top:20px}input{width:100%;max-width:540px;box-sizing:border-box;padding:.7rem .9rem;font:inherit;border:1px solid #888;border-radius:.6rem}h2{font-size:1.3rem;margin:2rem 0 .7rem}h2 span{font-size:.8rem;font-weight:400;color:inherit;opacity:.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}.card{border:1px solid #8886;border-radius:10px;padding:14px;overflow-wrap:anywhere}.card a{font-weight:650}.card small{display:block;opacity:.75;margin-top:.35rem;font-size:.75rem}.card[hidden],.group[hidden]{display:none}.note{font-size:.9rem;border-top:1px solid #8885;margin-top:2rem;padding-top:1rem}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style></head><body><main><header><h1>Daily Code Samples</h1><p>ゲーム、Web技術、データ処理など、ブラウザーで操作して仕組みを学ぶ教材です。</p><nav aria-label="関連資料"><a href="https://github.com/papanda925/Daily-Code-Samples/blob/main/CATALOG.md">コード教材カタログ</a><a href="https://github.com/papanda925/Daily-Code-Samples/blob/main/docs/guides/ai-game-skill-basics/README.md">AIゲーム制作スキル</a><a href="https://papanda925.com/">パパンダブログ</a></nav><label for="search">教材を検索</label><input id="search" type="search" placeholder="ゲーム、写真、CSV、Canvasなど"><p id="count" aria-live="polite">333件</p></header>
+<section class="group"><h2>ゲーム・AIゲーム制作 <span>89件</span></h2><ul class="grid"><li class="card"><a href="./demos/papanda-ai-game-basic-32-lighthouse-adventure/">AIと一緒に一本のゲームを完成させよう：灯台パンダの冒険</a><small>papanda-ai-game-basic-32-lighthouse-adventure</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-12-character-shape/">AIにオリジナルの主人公を作ってもらう：形と色を指定する</a><small>papanda-ai-game-basic-12-character-shape</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-19-jump/">AIにジャンプを作らせる：上へ進む速さと落ちる速さ</a><small>papanda-ai-game-basic-19-jump</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-09-ask-first/">AIに作らせる前に質問してもらう：決めていない条件を見つける</a><small>papanda-ai-game-basic-09-ask-first</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-28-add-feature/">AIに新機能を足してもらう：前からある遊びを壊さない</a><small>papanda-ai-game-basic-28-add-feature</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-11-small-tasks/">AIに全部一度に頼まない：作る順番と小さな完成を決める</a><small>papanda-ai-game-basic-11-small-tasks</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-31-test-vs-eyes/">AIのテストは何を保証する？ 正しい点数と美しい画面は別</a><small>papanda-ai-game-basic-31-test-vs-eyes</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-29-version-compare/">AIの修正を取り消せるようにする：元の版と新しい版を比べる</a><small>papanda-ai-game-basic-29-version-compare</small></li>
+<li class="card"><a href="./demos/papanda-skill-request-card/">AIへの依頼カード</a><small>papanda-skill-request-card</small></li>
+<li class="card"><a href="./demos/papanda-fair-cake-slices/">ケーキを公平に｜JavaScript：面積と飾りの配分を別々に計算</a><small>papanda-fair-cake-slices</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-08-game-words/">ゲームの言葉を知らなくても大丈夫：画面でHP・得点・当たり判定を覚える</a><small>papanda-ai-game-basic-08-game-words</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-17-coordinates/">ゲームの場所を数字で伝える：横と縦の座標</a><small>papanda-ai-game-basic-17-coordinates</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-20-enemy-patrol/">ゲームの敵に動きをつける：決まりに従って往復させる</a><small>papanda-ai-game-basic-20-enemy-patrol</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-15-background-layers/">ゲームの背景に奥行きを作る：遠い山と近い床を別々に動かす</a><small>papanda-ai-game-basic-15-background-layers</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-23-difficulty/">ゲームを簡単に・難しくする：数字を一つだけ変えて比べる</a><small>papanda-ai-game-basic-23-difficulty</small></li>
+<li class="card"><a href="./demos/papanda-socket-order-lights/">コンセントの席替え｜JavaScriptで点灯順の配列と先入れ先出しを試す</a><small>papanda-socket-order-lights</small></li>
+<li class="card"><a href="./demos/papanda-bookmark-page-stop/">しおり留め｜JavaScriptで経過値の商と剰余でページを選ぶを試す</a><small>papanda-bookmark-page-stop</small></li>
+<li class="card"><a href="./demos/papanda-shutter-bird/">シャッター一枚  Daily Code</a><small>papanda-shutter-bird</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-30-visual-feedback/">スクリーンショットでAIに直してもらう：画面のどこが困るか伝える</a><small>papanda-ai-game-basic-30-visual-feedback</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-22-score-rules/">スコアの付け方を考える：同じ宝石でも得点を変える</a><small>papanda-ai-game-basic-22-score-rules</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-16-tile-map/">ステージをマスで作る：床・壁・ゴールをAIに伝える</a><small>papanda-ai-game-basic-16-tile-map</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-25-responsive/">スマホでも遊べる画面にする：横幅を変えたときの配置</a><small>papanda-ai-game-basic-25-responsive</small></li>
+<li class="card"><a href="./demos/papanda-slow-motion-corridor/">スローモーション回廊｜JavaScript：時間の倍率と残量制限</a><small>papanda-slow-motion-corridor</small></li>
+<li class="card"><a href="./demos/papanda-self-record-ghost-race/">セルフチェック旅｜JavaScript：操作の履歴と再生</a><small>papanda-self-record-ghost-race</small></li>
+<li class="card"><a href="./demos/phaser-target-score/">ターゲットを押して得点を増やす｜Phaser</a><small>phaser-target-score</small></li>
+<li class="card"><a href="./demos/papanda-double-balloon-alpha-overlap/">ダブル気球の輪郭｜JavaScript：半透明の重なりと合成アルファ</a><small>papanda-double-balloon-alpha-overlap</small></li>
+<li class="card"><a href="./demos/chess-legal-moves/">チェスで移動できるマスを可視化する｜chess.js</a><small>chess-legal-moves</small></li>
+<li class="card"><a href="./demos/papanda-table-light-no-direct-lamps/">テーブルの光と影｜JavaScript：全マスの照明とランプの相互条件</a><small>papanda-table-light-no-direct-lamps</small></li>
+<li class="card"><a href="./demos/papanda-neon-dodge/">ネオン避け  Papanda Daily Code</a><small>papanda-neon-dodge</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-27-bug-replay/">バグが起きた順番をAIに伝える：同じ操作で再現する</a><small>papanda-ai-game-basic-27-bug-replay</small></li>
+<li class="card"><a href="./demos/papanda-parasol-angle-landing/">パラソルふわり｜JavaScriptで角度を横方向の移動量にする三角関数を試す</a><small>papanda-parasol-angle-landing</small></li>
+<li class="card"><a href="./demos/papanda-balance-bridge-cargo/">バランス橋｜JavaScriptで左右の重さの差と許容範囲を試す</a><small>papanda-balance-bridge-cargo</small></li>
+<li class="card"><a href="./demos/papanda-sheep-fence-guide/">ひつじを追わない牧場｜JavaScriptで条件によって変わる位置の更新を試す</a><small>papanda-sheep-fence-guide</small></li>
+<li class="card"><a href="./demos/papanda-one-breath-charge/">ひと息チャージ｜JavaScriptで押した時刻と離した時刻の差を試す</a><small>papanda-one-breath-charge</small></li>
+<li class="card"><a href="./demos/papanda-single-line-skate/">ひと筆スケート｜JavaScriptで座標の履歴と衝突判定を試す</a><small>papanda-single-line-skate</small></li>
+<li class="card"><a href="./demos/papanda-skill-common-game-tests/">ふたつの遊び、同じ検収表</a><small>papanda-skill-common-game-tests</small></li>
+<li class="card"><a href="./demos/papanda-game-persistent-save/">ブラウザーを閉じても星を保存する練習</a><small>papanda-game-persistent-save</small></li>
+<li class="card"><a href="./demos/papanda-cloud-broom-platform/">ほうきで雲掃除｜JavaScript：オーバーレイ状態と下の足場</a><small>papanda-cloud-broom-platform</small></li>
+<li class="card"><a href="./demos/papanda-floating-dock-sync-height/">ゆらゆら波止場｜JavaScriptで三角関数による高さと差を試す</a><small>papanda-floating-dock-sync-height</small></li>
+<li class="card"><a href="./demos/papanda-ropeway-swaying-cargo/">ロープウェイの積み荷｜JavaScript：揺れの加算と範囲を守る調整</a><small>papanda-ropeway-swaying-cargo</small></li>
+<li class="card"><a href="./demos/papanda-one-button-climbing-hands/">一ボタン山登り｜JavaScriptで真偽値の反転と交互の入力を試す</a><small>papanda-one-button-climbing-hands</small></li>
+<li class="card"><a href="./demos/papanda-shadow-display-blocks/">影絵の展示台｜JavaScript：物体の高さと影の投影の計算</a><small>papanda-shadow-display-blocks</small></li>
+<li class="card"><a href="./demos/papanda-rooftop-laundry-wind-queue/">屋上の洗濯物｜JavaScriptで配列の順序と先頭の取り出しを試す</a><small>papanda-rooftop-laundry-wind-queue</small></li>
+<li class="card"><a href="./demos/papanda-stall-flip/">屋台のひっくり返し</a><small>papanda-stall-flip</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-21-health-shield/">何度も当たり続けてすぐ負けない仕組み：HPと無敵時間</a><small>papanda-ai-game-basic-21-health-shield</small></li>
+<li class="card"><a href="./demos/papanda-rotating-seal-angle/">回転印章｜JavaScriptで剰余と角度差を試す</a><small>papanda-rotating-seal-angle</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-18-hitbox/">絵が触れたら本当に当たった？ 当たり判定の箱を表示する</a><small>papanda-ai-game-basic-18-hitbox</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-10-wireframe/">絵が描けなくてもAIに画面を伝える：ゲーム画面の見取り図</a><small>papanda-ai-game-basic-10-wireframe</small></li>
+<li class="card"><a href="./demos/papanda-galaxy-gap/">銀河のすき間  Daily Code</a><small>papanda-galaxy-gap</small></li>
+<li class="card"><a href="./demos/papanda-moon-cablecar-station-stop/">月見ケーブルカー｜JavaScriptで加速度と駅の位置の比較を試す</a><small>papanda-moon-cablecar-station-stop</small></li>
+<li class="card"><a href="./demos/papanda-moonlight-cart-shadow/">月面ライト便｜JavaScriptで時刻区間に応じた入力の有効化を試す</a><small>papanda-moonlight-cart-shadow</small></li>
+<li class="card"><a href="./demos/papanda-skill-verification-matrix/">検証結果を、混ぜない。</a><small>papanda-skill-verification-matrix</small></li>
+<li class="card"><a href="./demos/papanda-dog-shadow-lit-floor/">犬と影の追いかけっこ｜JavaScript：キャラクターごとに違う移動条件</a><small>papanda-dog-shadow-lit-floor</small></li>
+<li class="card"><a href="./demos/papanda-glowing-window-call/">光る窓番｜JavaScriptで先頭の番号と選択の厳密等価を試す</a><small>papanda-glowing-window-call</small></li>
+<li class="card"><a href="./demos/papanda-slope-checkpoint-braking/">坂道チェックポイント｜JavaScriptで速度・位置の更新と範囲判定を試す</a><small>papanda-slope-checkpoint-braking</small></li>
+<li class="card"><a href="./demos/papanda-skill-pointercancel-scope/">止まる派、止まらない派</a><small>papanda-skill-pointercancel-scope</small></li>
+<li class="card"><a href="./demos/papanda-paper-plane-ring-route/">紙飛行機の通学路｜JavaScriptで上下移動と複数座標の通過判定を試す</a><small>papanda-paper-plane-ring-route</small></li>
+<li class="card"><a href="./demos/papanda-game-idea-card/">自分のゲームの企画カード</a><small>papanda-game-idea-card</small></li>
+<li class="card"><a href="./demos/papanda-photo-frame-tile-connectivity/">写真立てモザイク｜JavaScript：隣接マスとつながり判定</a><small>papanda-photo-frame-tile-connectivity</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-14-walk-frames/">主人公が歩いて見える絵を作る：一コマずつ動かす</a><small>papanda-ai-game-basic-14-walk-frames</small></li>
+<li class="card"><a href="./demos/papanda-rotating-pot-circle/">巡回する鉢植え｜JavaScript：配列の循環シフト</a><small>papanda-rotating-pot-circle</small></li>
+<li class="card"><a href="./demos/pathfinding-wall-detour/">障害物を避ける最短経路を探す｜PathFinding.js</a><small>pathfinding-wall-detour</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-26-color-and-labels/">色が分からなくても遊べるゲーム：文字・形・色を合わせる</a><small>papanda-ai-game-basic-26-color-and-labels</small></li>
+<li class="card"><a href="./demos/papanda-skill-palette-invariance/">色を変えても、遊びは同じ</a><small>papanda-skill-palette-invariance</small></li>
+<li class="card"><a href="./demos/papanda-signal-reaction/">信号が変わるまで</a><small>papanda-signal-reaction</small></li>
+<li class="card"><a href="./demos/papanda-skill-input-actions/">星の通り道</a><small>papanda-skill-input-actions</small></li>
+<li class="card"><a href="./demos/papanda-switchback-stairs-route/">折り返す階段｜JavaScript：方向によって変わる遷移表</a><small>papanda-switchback-stairs-route</small></li>
+<li class="card"><a href="./demos/papanda-window-cables-no-cross/">窓辺のケーブル｜JavaScript：経路の座標集合と重なり判定</a><small>papanda-window-cables-no-cross</small></li>
+<li class="card"><a href="./demos/papanda-bookshelf-minimal-transfer/">棚板の長さ｜JavaScript：合計の保存と隣接移動の回数</a><small>papanda-bookshelf-minimal-transfer</small></li>
+<li class="card"><a href="./demos/papanda-dew-catch/">朝露キャッチ</a><small>papanda-dew-catch</small></li>
+<li class="card"><a href="./demos/papanda-suspension-bridge-relay/">吊り橋リレー｜JavaScript：二人の位置と橋を開く条件</a><small>papanda-suspension-bridge-relay</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-24-save-load/">途中でやめても続きから遊ぶ：セーブとロードを分ける</a><small>papanda-ai-game-basic-24-save-load</small></li>
+<li class="card"><a href="./demos/papanda-skill-first-play-loop/">灯台を完成させる</a><small>papanda-skill-first-play-loop</small></li>
+<li class="card"><a href="./demos/papanda-ai-game-basic-13-character-emotion/">同じ主人公に喜び・驚き・休憩の表情を作る</a><small>papanda-ai-game-basic-13-character-emotion</small></li>
+<li class="card"><a href="./demos/papanda-ice-cracks-timed-step/">氷のひび｜JavaScriptで経過時間と消える足場の判定を試す</a><small>papanda-ice-cracks-timed-step</small></li>
+<li class="card"><a href="./demos/papanda-ice-cleaning-robot-slide/">氷のルンバ｜JavaScript：衝突するまで続けるループ</a><small>papanda-ice-cleaning-robot-slide</small></li>
+<li class="card"><a href="./demos/papanda-windmill-corridor-rotation/">風車の回廊｜JavaScript：回転状態と出口方向の一致</a><small>papanda-windmill-corridor-rotation</small></li>
+<li class="card"><a href="./demos/papanda-balloon-thread/">風船の毛糸  Daily Code</a><small>papanda-balloon-thread</small></li>
+<li class="card"><a href="./demos/papanda-wall-following-robot-turn/">壁つたいロボ｜JavaScriptで進行方向の循環と壁座標の判定を試す</a><small>papanda-wall-following-robot-turn</small></li>
+<li class="card"><a href="./demos/papanda-one-glowing-face-box-roll/">片面だけ光る箱｜JavaScript：転がす箱の面の置換</a><small>papanda-one-glowing-face-box-roll</small></li>
+<li class="card"><a href="./demos/papanda-tide-sand-path/">満ち潮の砂浜｜JavaScriptで時間制限と移動できるマスを試す</a><small>papanda-tide-sand-path</small></li>
+<li class="card"><a href="./demos/papanda-fog-lantern-walk/">霧の点灯散歩｜JavaScriptで訪問済み座標と表示範囲の分離を試す</a><small>papanda-fog-lantern-walk</small></li>
+<li class="card"><a href="./demos/papanda-lost-weathercock-maze/">迷子の風見鶏｜JavaScriptで移動後の向きの自動更新を試す</a><small>papanda-lost-weathercock-maze</small></li>
+<li class="card"><a href="./demos/papanda-night-train-coupling/">夜行便の連結｜JavaScriptで位置差と速度差のAND条件を試す</a><small>papanda-night-train-coupling</small></li>
+<li class="card"><a href="./demos/papanda-postbox-window/">郵便ポストの口  Daily Code</a><small>papanda-postbox-window</small></li>
+<li class="card"><a href="./demos/rot-dungeon-seed/">乱数の種からダンジョンを生成する｜ROT.js</a><small>rot-dungeon-seed</small></li>
+<li class="card"><a href="./demos/papanda-flowing-label/">流れるラベル  Daily Code</a><small>papanda-flowing-label</small></li>
+<li class="card"><a href="./demos/papanda-travel-bag-rotate-pack/">旅行かばんの隙間｜JavaScript：形状の回転と占有マスの衝突</a><small>papanda-travel-bag-rotate-pack</small></li>
+<li class="card"><a href="./demos/papanda-tatami-furniture-slide/">和室の家具替え｜JavaScript：平行移動後の占有領域の判定</a><small>papanda-tatami-furniture-slide</small></li></ul></section>
+<section class="group"><h2>Web技術・UI・操作 <span>127件</span></h2><ul class="grid"><li class="card"><a href="./demos/i18next-plural-count/">「1件」と「複数件」のメッセージを切り替える｜i18next  Daily Code</a><small>i18next-plural-count</small></li>
+<li class="card"><a href="./demos/subject-includes/">「確認不要」も一致する？ 件名検索で文字と意味を分ける</a><small>subject-includes</small></li>
+<li class="card"><a href="./demos/menu-join/">1行ずつの材料を、連絡用の一行にまとめる</a><small>menu-join</small></li>
+<li class="card"><a href="./demos/packing-ceil/">23冊の資料を送るには何箱？ 余りが出たら1箱足す</a><small>packing-ceil</small></li>
+<li class="card"><a href="./demos/nouislider-price-range/">2つのつまみで価格範囲を絞る｜noUiSlider</a><small>nouislider-price-range</small></li>
+<li class="card"><a href="./demos/floor-time/">47分から、完了した15分枠と端数を分ける</a><small>floor-time</small></li>
+<li class="card"><a href="./demos/abortsignal-any-timeout-lab/">AbortSignal.any と timeout 実験</a><small>abortsignal-any-timeout-lab</small></li>
+<li class="card"><a href="./demos/msw-status-response/">API障害時の画面表示を本番に触らず確認する｜Mock Service Worker  Daily Code</a><small>msw-status-response</small></li>
+<li class="card"><a href="./demos/css-grid-auto-fit-fill-lab/">CSS Gridの空き列実験</a><small>css-grid-auto-fit-fill-lab</small></li>
+<li class="card"><a href="./demos/view-transition-card-morph/">CSS View Transitions：カードが変身する  Daily Code</a><small>view-transition-card-morph</small></li>
+<li class="card"><a href="./demos/css-escape-selector-lab/">CSS.escape：特殊文字を含むID検索の比較</a><small>css-escape-selector-lab</small></li>
+<li class="card"><a href="./demos/dagre-workflow-rank-direction/">Dagreで受付の工程を自動配置する</a><small>dagre-workflow-rank-direction</small></li>
+<li class="card"><a href="./demos/browser-library-labs/">Daily Code 原稿60本</a><small>browser-library-labs</small></li>
+<li class="card"><a href="./demos/details-faq-group/">FAQを一度に一つだけ開く｜details  Daily Code</a><small>details-faq-group</small></li>
+<li class="card"><a href="./demos/gsap-story-cards/">GSAPで動く物語カード：Timelineと動きを減らす設定を学ぶ</a><small>gsap-story-cards</small></li>
+<li class="card"><a href="./demos/intersection-observer-visibility-lab/">IntersectionObserver：スクロールで可視率を観察</a><small>intersection-observer-visibility-lab</small></li>
+<li class="card"><a href="./demos/marked-heading-html/">Markdownの見出しがどのHTMLになるか見る｜marked  Daily Code</a><small>marked-heading-html</small></li>
+<li class="card"><a href="./demos/marked-dompurify-preview/">MarkedとDOMPurifyでMarkdownライブプレビュー：HTMLの無害化を体験</a><small>marked-dompurify-preview</small></li>
+<li class="card"><a href="./demos/mutation-observer-card-log/">MutationObserverでカードの変化を観察</a><small>mutation-observer-card-log</small></li>
+<li class="card"><a href="./demos/semver-npm-caret/">npmの「^1.2.3」はどこまで更新できる？ 0.xとの違いをsemverで試す  Daily Code</a><small>semver-npm-caret</small></li>
+<li class="card"><a href="./demos/pica-small-label/">Picaの縮小ラボ｜架空ラベルAB12</a><small>pica-small-label</small></li>
+<li class="card"><a href="./demos/pointer-neon-drawing/">Pointer Events：光るお絵描き  Daily Code</a><small>pointer-neon-drawing</small></li>
+<li class="card"><a href="./demos/promise-withresolvers-queue-lab/">Promise.withResolvers() 完了通知実験</a><small>promise-withresolvers-queue-lab</small></li>
+<li class="card"><a href="./demos/pyodide-python-playground/">Pyodide：ブラウザーでPythonを実行  Daily Code</a><small>pyodide-python-playground</small></li>
+<li class="card"><a href="./demos/qrcodejs-event-invite/">QRCode.jsでイベント案内QRを作る：入っている文字を見える化</a><small>qrcodejs-event-invite</small></li>
+<li class="card"><a href="./demos/resize-observer-card-layout/">ResizeObserverでカード幅を観察する</a><small>resize-observer-card-layout</small></li>
+<li class="card"><a href="./demos/roughjs-sketch-compare/">Rough.js 手描き風図形の比較</a><small>roughjs-sketch-compare</small></li>
+<li class="card"><a href="./demos/service-worker-offline-lab/">Service Worker：オフラインページを体験する  Daily Code</a><small>service-worker-offline-lab</small></li>
+<li class="card"><a href="./demos/set-intersection-access-lab/">Set.intersection() 権限照合ラボ</a><small>set-intersection-access-lab</small></li>
+<li class="card"><a href="./demos/sha256-one-character-lab/">SHA-256を1文字違いで比較  Daily Code</a><small>sha256-one-character-lab</small></li>
+<li class="card"><a href="./demos/structuredclone-transfer-buffer/">structuredClone transfer比較教材</a><small>structuredclone-transfer-buffer</small></li>
+<li class="card"><a href="./demos/tabulator-ticket-triage/">Tabulatorで障害チケットを整理する  Daily Code</a><small>tabulator-ticket-triage</small></li>
+<li class="card"><a href="./demos/undo-redo-branch-lab/">Undo・Redo：新しく編集すると未来はどうなる？</a><small>undo-redo-branch-lab</small></li>
+<li class="card"><a href="./demos/web-animations-parcel-controls/">Web Animations APIで荷物カードを動かす</a><small>web-animations-parcel-controls</small></li>
+<li class="card"><a href="./demos/web-components-color-badge/">Web Components：自作バッジを組み立てる  Daily Code</a><small>web-components-color-badge</small></li>
+<li class="card"><a href="./demos/template-card-clone/">カードのひな形を複製して別々の内容を入れる｜template  Daily Code</a><small>template-card-clone</small></li>
+<li class="card"><a href="./demos/keyboard-focus-order-lab/">キーボード操作：見える順番とTab順がずれると困る</a><small>keyboard-focus-order-lab</small></li>
+<li class="card"><a href="./demos/codemirror-line-wrap/">コードの行番号と折り返しを切り替える｜CodeMirror</a><small>codemirror-line-wrap</small></li>
+<li class="card"><a href="./demos/cinema-seat-map/">スクリーンと通路で座席を選ぶ</a><small>cinema-seat-map</small></li>
+<li class="card"><a href="./demos/settimeout-delay-vs-execution/">タイマーの指定時間と実測を比べる</a><small>settimeout-delay-vs-execution</small></li>
+<li class="card"><a href="./demos/gridstack-dashboard-layout/">ダッシュボードのカードを並べ替える｜GridStack</a><small>gridstack-dashboard-layout</small></li>
+<li class="card"><a href="./demos/checkbox-label-pair/">チェックボックスの文字を押せる範囲を比べる</a><small>checkbox-label-pair</small></li>
+<li class="card"><a href="./demos/ticket-details-single-or-many/">チケットを2枚、同時に開く？ HTMLだけで開き方を変える</a><small>ticket-details-single-or-many</small></li>
+<li class="card"><a href="./demos/jsbarcode-width-lab/">バーコードの線の太さを比較する｜JsBarcode</a><small>jsbarcode-width-lab</small></li>
+<li class="card"><a href="./demos/html-color-desk-sign/">ブラウザーで案内札の色を試す</a><small>html-color-desk-sign</small></li>
+<li class="card"><a href="./demos/recipe-ingredients-sheet/">レシピ風の材料カードと手順</a><small>recipe-ingredients-sheet</small></li>
+<li class="card"><a href="./demos/html-ruby-guide-sign/">案内札のふりがなを比べる  Daily Code</a><small>html-ruby-guide-sign</small></li>
+<li class="card"><a href="./demos/sessionstorage-tab-notes/">一時入力の保存範囲を再読み込みと別タブで確認する｜sessionStorage  Daily Code</a><small>sessionstorage-tab-notes</small></li>
+<li class="card"><a href="./demos/html-submitevent-submitter-choices/">下書きか確認かを見分ける｜Daily Code</a><small>html-submitevent-submitter-choices</small></li>
+<li class="card"><a href="./demos/news-editorial-hierarchy/">架空のニュース面｜最重要と続報</a><small>news-editorial-hierarchy</small></li>
+<li class="card"><a href="./demos/map-pin-detail-sheet/">架空の街の地図｜ピンの下にお店のカードを出す</a><small>map-pin-detail-sheet</small></li>
+<li class="card"><a href="./demos/fullcalendar-event-move/">架空の予定をカレンダー上で移動する｜FullCalendar</a><small>fullcalendar-event-move</small></li>
+<li class="card"><a href="./demos/color-thief-palette-representative/">画像の代表色とパレットを比べる｜Daily Code</a><small>color-thief-palette-representative</small></li>
+<li class="card"><a href="./demos/html-img-loading-decoding-guide/">画像を取りに行く指定と復号のヒントを比べる</a><small>html-img-loading-decoding-guide</small></li>
+<li class="card"><a href="./demos/replaceall-notice/">会議室名を案内文で一括変更する：replaceAllで置換漏れを防ぐ</a><small>replaceall-notice</small></li>
+<li class="card"><a href="./demos/select-optgroup-venue/">会場の選択肢をグループで分ける  Daily Code</a><small>select-optgroup-venue</small></li>
+<li class="card"><a href="./demos/survey-answer-preview/">回答の見直し｜社内ミニ勉強会</a><small>survey-answer-preview</small></li>
+<li class="card"><a href="./demos/ajv-required-fields/">外部連携の入力仕様をJSON Schemaで共有する｜Ajv  Daily Code</a><small>ajv-required-fields</small></li>
+<li class="card"><a href="./demos/dialog-focus-return/">確認画面を閉じた後のフォーカスを追う｜dialog  Daily Code</a><small>dialog-focus-return</small></li>
+<li class="card"><a href="./demos/html-inert-confirm-task-area/">確認中だけ操作を休止する｜Daily Code</a><small>html-inert-confirm-task-area</small></li>
+<li class="card"><a href="./demos/flatpickr-closed-days/">休業日を予約の候補から外す｜flatpickr  Daily Code</a><small>flatpickr-closed-days</small></li>
+<li class="card"><a href="./demos/splitjs-document-preview/">旧版と新版を仕切って比べる  Daily Code</a><small>splitjs-document-preview</small></li>
+<li class="card"><a href="./demos/web-share-fallback/">共有画面へ渡せる端末とコピーで共有する端末を扱う｜Web Share API  Daily Code</a><small>web-share-fallback</small></li>
+<li class="card"><a href="./demos/exif-gps-check/">共有写真に位置情報があるか確認する｜ExifReader  Daily Code</a><small>exif-gps-check</small></li>
+<li class="card"><a href="./demos/month-day-calendar/">月表から一日の予定を見る</a><small>month-day-calendar</small></li>
+<li class="card"><a href="./demos/highlightjs-language-detection/">言語を明示するとコード表示はどう変わるか｜highlight.js  Daily Code</a><small>highlightjs-language-detection</small></li>
+<li class="card"><a href="./demos/tfjs-matrix-weight/">行列と重みの計算を可視化する｜TensorFlow.js</a><small>tfjs-matrix-weight</small></li>
+<li class="card"><a href="./demos/openseadragon-detail-zoom/">高解像度画像の細部を拡大する｜OpenSeadragon</a><small>openseadragon-detail-zoom</small></li>
+<li class="card"><a href="./demos/mathjs-unit-conversion/">混在する寸法の単位をそろえる｜math.js  Daily Code</a><small>mathjs-unit-conversion</small></li>
+<li class="card"><a href="./demos/chat-new-messages-hold-position/">作業の会話｜新着で読んでいる位置を動かさない</a><small>chat-new-messages-hold-position</small></li>
+<li class="card"><a href="./demos/html-ol-reversed-worklist/">作業リストの番号だけを変える｜Daily Code</a><small>html-ol-reversed-worklist</small></li>
+<li class="card"><a href="./demos/comparison-sticky-headers/">四つの備品を比較する｜項目名と機種名を残す</a><small>comparison-sticky-headers</small></li>
+<li class="card"><a href="./demos/interact-resize-box/">四角のサイズをドラッグで変更する｜Interact.js</a><small>interact-resize-box</small></li>
+<li class="card"><a href="./demos/uplot-sample-window/">時系列グラフの表示区間を変える｜uPlot</a><small>uplot-sample-window</small></li>
+<li class="card"><a href="./demos/fast-check-counterexample/">失敗するテスト入力を最小化する｜fast-check  Daily Code</a><small>fast-check-counterexample</small></li>
+<li class="card"><a href="./demos/cropper-aspect-ratio/">写真を用途別の縦横比で切り抜く｜Cropper.js  Daily Code</a><small>cropper-aspect-ratio</small></li>
+<li class="card"><a href="./demos/docx-heading-styles/">手順書の構成をWordファイルに書き出す｜docx  Daily Code</a><small>docx-heading-styles</small></li>
+<li class="card"><a href="./demos/jsdiff-procedure-changes/">手順書の変更点を行と文字で見分ける｜jsdiff  Daily Code</a><small>jsdiff-procedure-changes</small></li>
+<li class="card"><a href="./demos/signature-pad-line-lab/">手書きの線をPNG画像に変える｜Signature Pad</a><small>signature-pad-line-lab</small></li>
+<li class="card"><a href="./demos/html-inputmode-reception-number/">受付番号のキーボードと形式を比べる｜Daily Code</a><small>html-inputmode-reception-number</small></li>
+<li class="card"><a href="./demos/html-week-roster-boundary/">週番号から当番表を開く  Daily Code</a><small>html-week-roster-boundary</small></li>
+<li class="card"><a href="./demos/worker-responsive-count/">集計中も画面のボタンを操作できるようにする｜Web Workers  Daily Code</a><small>worker-responsive-count</small></li>
+<li class="card"><a href="./demos/reactflow-edge-switch/">処理フローの接続先を切り替える｜React Flow</a><small>reactflow-edge-switch</small></li>
+<li class="card"><a href="./demos/driverjs-guided-tour/">初めて使う画面の操作手順を順番に示す｜Driver.js  Daily Code</a><small>driverjs-guided-tour</small></li>
+<li class="card"><a href="./demos/css-starting-style-fade-in/">初回表示の比較</a><small>css-starting-style-fade-in</small></li>
+<li class="card"><a href="./demos/contrast-lab/">色の組合せで読みやすさを比べる｜WCAGコントラスト実験</a><small>contrast-lab</small></li>
+<li class="card"><a href="./demos/meyda-rms-amplitude/">信号の振幅とRMSを比べる｜Meyda</a><small>meyda-rms-amplitude</small></li>
+<li class="card"><a href="./demos/dayjs-london-meeting/">深夜の会議を海外拠点の現地時刻に換算する｜Day.js  Daily Code</a><small>dayjs-london-meeting</small></li>
+<li class="card"><a href="./demos/makerjs-rectangle-dimensions/">寸法を変えて設計図を生成する｜Maker.js</a><small>makerjs-rectangle-dimensions</small></li>
+<li class="card"><a href="./demos/reverse-duty/">清掃当番を最後の班から確認する：reverseで元の順番を残す</a><small>reverse-duty</small></li>
+<li class="card"><a href="./demos/jsqr-local-decode/">生成QRコードの文字列を読み取る｜jsQR</a><small>jsqr-local-decode</small></li>
+<li class="card"><a href="./demos/html-hidden-until-found-floor-info/">折り畳んだ案内をページ内検索で探す</a><small>html-hidden-until-found-floor-info</small></li>
+<li class="card"><a href="./demos/paperjs-smooth-shape/">折れ線を滑らかな曲線に変える｜Paper.js</a><small>paperjs-smooth-shape</small></li>
+<li class="card"><a href="./demos/settings-unsaved-changes/">設定の作業台｜未保存の差が見える練習</a><small>settings-unsaved-changes</small></li>
+<li class="card"><a href="./demos/survey-designer-required-preview/">設問の作業台｜必須のプレビュー</a><small>survey-designer-required-preview</small></li>
+<li class="card"><a href="./demos/progress-known-total/">全体量が判明した時点で進捗を切り替える｜progress  Daily Code</a><small>progress-known-total</small></li>
+<li class="card"><a href="./demos/deckgl-point-radius/">大量の点の表示半径を変える｜deck.gl</a><small>deckgl-point-radius</small></li>
+<li class="card"><a href="./demos/xterm-color-log/">端末の色付きログの仕組みを確かめる｜xterm.js  Daily Code</a><small>xterm-color-log</small></li>
+<li class="card"><a href="./demos/abortcontroller-cancel-wait/">遅い読み込みを取り消して待機表示を解除する｜AbortController  Daily Code</a><small>abortcontroller-cancel-wait</small></li>
+<li class="card"><a href="./demos/html-wbr-product-label/">長い品番の折り返しを比べる｜Daily Code</a><small>html-wbr-product-label</small></li>
+<li class="card"><a href="./demos/jscad-cuboid-volume/">直方体の寸法と体積を比べる｜JSCAD</a><small>jscad-cuboid-volume</small></li>
+<li class="card"><a href="./demos/pptx-monthly-summary/">定型の月次サマリーをPowerPointで作る｜PptxGenJS  Daily Code</a><small>pptx-monthly-summary</small></li>
+<li class="card"><a href="./demos/album-by-day-empty-state/">展示準備の記録｜架空のアルバム</a><small>album-by-day-empty-state</small></li>
+<li class="card"><a href="./demos/mail-list-and-message/">展示準備の受信箱｜架空のメール</a><small>mail-list-and-message</small></li>
+<li class="card"><a href="./demos/imask-record-number/">伝票番号の画面表示と保存値を分ける｜IMask  Daily Code</a><small>imask-record-number</small></li>
+<li class="card"><a href="./demos/reader-toc-bookmark/">電子書籍風：目次とページ内しおり</a><small>reader-toc-bookmark</small></li>
+<li class="card"><a href="./demos/track-language-switch/">動画で日本語と英語の字幕を切り替える｜track  Daily Code</a><small>track-language-switch</small></li>
+<li class="card"><a href="./demos/colorjs-interpolation-space/">同じ2色を異なる色空間で混ぜる｜Color.js</a><small>colorjs-interpolation-space</small></li>
+<li class="card"><a href="./demos/prettier-line-width/">同じコードを異なる行幅で整形する｜Prettier  Daily Code</a><small>prettier-line-width</small></li>
+<li class="card"><a href="./demos/broadcastchannel-theme/">同じサイトの別タブに表示テーマを伝える｜BroadcastChannel  Daily Code</a><small>broadcastchannel-theme</small></li>
+<li class="card"><a href="./demos/web-locks-tab-work-queue/">二つのタブの作業順を比べる｜Daily Code</a><small>web-locks-tab-work-queue</small></li>
+<li class="card"><a href="./demos/popover-input-hint/">入力を続けながら補足ヘルプを表示する｜popover  Daily Code</a><small>popover-input-hint</small></li>
+<li class="card"><a href="./demos/visibility-active-time/">背景タブでカウンターを止める｜Page Visibility API  Daily Code</a><small>visibility-active-time</small></li>
+<li class="card"><a href="./demos/slice-shopping/">買い物メモの先頭3件だけを表示する：sliceで元のリストを守る</a><small>slice-shopping</small></li>
+<li class="card"><a href="./demos/docs-current-heading/">備品の手引き｜技術ドキュメント風レイアウト</a><small>docs-current-heading</small></li>
+<li class="card"><a href="./demos/jstat-normal-spread/">標準偏差で正規分布の形を変える｜jStat</a><small>jstat-normal-spread</small></li>
+<li class="card"><a href="./demos/trim-label/">品名の空白、どこまで消える？</a><small>trim-label</small></li>
+<li class="card"><a href="./demos/abcjs-note-duration/">文字から楽譜を描いて音符の長さを比べる｜abcjs</a><small>abcjs-note-duration</small></li>
+<li class="card"><a href="./demos/font-size-localstorage-fallback/">文字サイズの保存を試す</a><small>font-size-localstorage-fallback</small></li>
+<li class="card"><a href="./demos/opentype-path-bounds/">文字のような輪郭と外接矩形を比べる｜OpenType.js</a><small>opentype-path-bounds</small></li>
+<li class="card"><a href="./demos/html-named-slot-desk-card/">名札の差し込みを比べる｜Daily Code</a><small>html-named-slot-desk-card</small></li>
+<li class="card"><a href="./demos/html-bdi-name-count/">名前と件数の読み順を比べる｜Daily Code</a><small>html-bdi-name-count</small></li>
+<li class="card"><a href="./demos/finite-state-approval-lab/">有限状態機械：承認できるのは申請のあと</a><small>finite-state-approval-lab</small></li>
+<li class="card"><a href="./demos/meter-capacity-threshold/">容量の警戒値をゲージで表す｜meter  Daily Code</a><small>meter-capacity-threshold</small></li>
+<li class="card"><a href="./demos/zdog-rotation-depth/">立体風イラストを回転させる｜Zdog</a><small>zdog-rotation-depth</small></li>
+<li class="card"><a href="./demos/pixijs-particle-count/">粒子の数を変えて動かす｜PixiJS</a><small>pixijs-particle-count</small></li>
+<li class="card"><a href="./demos/fieldset-legend-group/">枠線と入力グループの違い  Daily Code</a><small>fieldset-legend-group</small></li></ul></section>
+<section class="group"><h2>データ処理・入力・検索 <span>53件</span></h2><ul class="grid"><li class="card"><a href="./demos/bigjs-decimal-compare/">0.1 + 0.2 を照合する  Daily Code</a><small>bigjs-decimal-compare</small></li>
+<li class="card"><a href="./demos/array-fromasync-stream-lab/">Array.fromAsync() 非同期データ収集ラボ</a><small>array-fromasync-stream-lab</small></li>
+<li class="card"><a href="./demos/container-query-resize-lab/">CSS Container Queries：幅で変わるカード  Daily Code</a><small>container-query-resize-lab</small></li>
+<li class="card"><a href="./demos/papaparse-csv-collisions/">CSVの引用符と重複ヘッダーをブラウザーで確かめる  Daily Code</a><small>papaparse-csv-collisions</small></li>
+<li class="card"><a href="./demos/minisearch-faq-ranking/">FAQの検索順位をタイトル優先に調整する｜MiniSearch  Daily Code</a><small>minisearch-faq-ranking</small></li>
+<li class="card"><a href="./demos/form-error-recovery/">form-error-recovery</a><small>form-error-recovery</small></li>
+<li class="card"><a href="./demos/fusejs-book-search/">Fuse.jsで誤字に強い図書検索：完全一致とあいまい検索を比較</a><small>fusejs-book-search</small></li>
+<li class="card"><a href="./demos/rfc6902-json-patch-review-status/">JSON Patchで下書きだけ変更する｜Daily Code</a><small>rfc6902-json-patch-review-status</small></li>
+<li class="card"><a href="./demos/jszip-local-bundle/">JSZipでファイルを1つにまとめる  Daily Code</a><small>jszip-local-bundle</small></li>
+<li class="card"><a href="./demos/object-groupby-category-lab/">Object.groupBy分類実験</a><small>object-groupby-category-lab</small></li>
+<li class="card"><a href="./demos/pdfjs-page-scale/">PDFのページと表示倍率を切り替える｜PDF.js</a><small>pdfjs-page-scale</small></li>
+<li class="card"><a href="./demos/pdf-lib-coordinate-lab/">PDFの文字位置を座標で変える｜pdf-lib</a><small>pdf-lib-coordinate-lab</small></li>
+<li class="card"><a href="./demos/regexp-escape-search-lab/">RegExp.escape()で文字列検索</a><small>regexp-escape-search-lab</small></li>
+<li class="card"><a href="./demos/form-requestsubmit-vs-submit/">requestSubmitとsubmitの違い</a><small>form-requestsubmit-vs-submit</small></li>
+<li class="card"><a href="./demos/sortablejs-kanban/">SortableJSでドラッグ式ミニかんばん：カード移動と件数管理</a><small>sortablejs-kanban</small></li>
+<li class="card"><a href="./demos/sqljs-sql-playground/">SQLite + WebAssembly：SQLで集計する  Daily Code</a><small>sqljs-sql-playground</small></li>
+<li class="card"><a href="./demos/array-tosorted-nonmutating-lab/">toSortedとsortの違い</a><small>array-tosorted-nonmutating-lab</small></li>
+<li class="card"><a href="./demos/url-canparse-input-check/">URL.canParse 入力チェック</a><small>url-canparse-input-check</small></li>
+<li class="card"><a href="./demos/urlsearchparams-duplicate-keys-lab/">URLSearchParams: getAllとsetで同じキーを調べる</a><small>urlsearchparams-duplicate-keys-lab</small></li>
+<li class="card"><a href="./demos/urlsearchparams-stable-sort-lab/">URLSearchParams.sort() 実験</a><small>urlsearchparams-stable-sort-lab</small></li>
+<li class="card"><a href="./demos/textdecoder-fatal-import/">UTF-8の置き換えと停止を比べる</a><small>textdecoder-fatal-import</small></li>
+<li class="card"><a href="./demos/textdecoder-stream-split/">UTF-8分割とTextDecoderのstream比較</a><small>textdecoder-stream-split</small></li>
+<li class="card"><a href="./demos/hash-collision-chaining-lab/">ハッシュ表：同じ箱に入ったAとEを取り違えない</a><small>hash-collision-chaining-lab</small></li>
+<li class="card"><a href="./demos/dexie-inventory-filter/">ブラウザーの備品メモを部署で絞る｜Dexie.js  Daily Code</a><small>dexie-inventory-filter</small></li>
+<li class="card"><a href="./demos/form-owner-external-button/">ボタンはどのフォームのもの？  Daily Code</a><small>form-owner-external-button</small></li>
+<li class="card"><a href="./demos/run-length-encoding-lab/">ランレングス圧縮：短くなる入力と長くなる入力</a><small>run-length-encoding-lab</small></li>
+<li class="card"><a href="./demos/quill-delta-format/">リッチテキストの装飾をDeltaで観察する｜Quill  Daily Code</a><small>quill-delta-format</small></li>
+<li class="card"><a href="./demos/urlsearchparams-filter/">一覧の絞り込みをURLで共有する｜URLSearchParams  Daily Code</a><small>urlsearchparams-filter</small></li>
+<li class="card"><a href="./demos/portal-shortcuts-and-search/">架空の社内ポータル｜検索候補とショートカット</a><small>portal-shortcuts-and-search</small></li>
+<li class="card"><a href="./demos/performance-layout-shift/">画像が読み込まれた瞬間のレイアウト移動を探す｜PerformanceObserver  Daily Code</a><small>performance-layout-shift</small></li>
+<li class="card"><a href="./demos/filter-tasks/">会議の準備、あと何が残ってる？</a><small>filter-tasks</small></li>
+<li class="card"><a href="./demos/datalist-department-suggestions/">既存の候補を表示しながら新しい値も受け付ける｜datalist  Daily Code</a><small>datalist-department-suggestions</small></li>
+<li class="card"><a href="./demos/javascript-intl-number-format-parts/">金額表示の分解ラボ  Daily Code</a><small>javascript-intl-number-format-parts</small></li>
+<li class="card"><a href="./demos/form-validity-email/">空欄と形式違いを一つずつ検出する｜フォーム制約検証  Daily Code</a><small>form-validity-email</small></li>
+<li class="card"><a href="./demos/flexsearch-guide-index/">手順書の索引を試す  Daily Code</a><small>flexsearch-guide-index</small></li>
+<li class="card"><a href="./demos/timetable-next-departure/">受付広場から次に出る架空便を探す</a><small>timetable-next-departure</small></li>
+<li class="card"><a href="./demos/html-table-scope-requests/">申請集計の数字に見出しを結びつける｜Daily Code</a><small>html-table-scope-requests</small></li>
+<li class="card"><a href="./demos/katex-formula-preview/">数式の入力と表示をリアルタイムで比較する｜KaTeX</a><small>katex-formula-preview</small></li>
+<li class="card"><a href="./demos/invoice-print-layout/">請求書風の紙面｜画面と印刷用の比較</a><small>invoice-print-layout</small></li>
+<li class="card"><a href="./demos/yaml-indentation/">設定ファイルのインデントで構造が変わる理由｜yaml  Daily Code</a><small>yaml-indentation</small></li>
+<li class="card"><a href="./demos/jsonata-department-totals/">注文明細から部署別の合計を抜き出す｜JSONata  Daily Code</a><small>jsonata-department-totals</small></li>
+<li class="card"><a href="./demos/markjs-search-highlights/">長い手順書で検索語がある場所を強調する｜Mark.js  Daily Code</a><small>markjs-search-highlights</small></li>
+<li class="card"><a href="./demos/fflate-gzip-pattern/">同じ長さの文字列の圧縮率を比べる｜fflate</a><small>fflate-gzip-pattern</small></li>
+<li class="card"><a href="./demos/binary-search-steps/">二分探索を動かして理解する｜数字を半分ずつ絞る</a><small>binary-search-steps</small></li>
+<li class="card"><a href="./demos/immer-nested-update/">入れ子の一項目だけ更新して元データを残す｜Immer  Daily Code</a><small>immer-nested-update</small></li>
+<li class="card"><a href="./demos/html-readonly-disabled-formdata/">入力できない受付番号は送る項目に残る？｜Daily Code</a><small>html-readonly-disabled-formdata</small></li>
+<li class="card"><a href="./demos/jszip-folder-archive/">配布資料をフォルダー付きZIPにまとめる｜JSZip  Daily Code</a><small>jszip-folder-archive</small></li>
+<li class="card"><a href="./demos/exceljs-sales-workbook/">売上表をExcelで開ける形にする｜ExcelJS  Daily Code</a><small>exceljs-sales-workbook</small></li>
+<li class="card"><a href="./demos/supply-catalog-filters/">備品カタログ｜在庫と価格の絞り込み</a><small>supply-catalog-filters</small></li>
+<li class="card"><a href="./demos/padstart-inventory/">備品番号の桁をそろえる</a><small>padstart-inventory</small></li>
+<li class="card"><a href="./demos/arquero-groupby-sales/">明細をカテゴリ別に集計する｜Arquero</a><small>arquero-groupby-sales</small></li>
+<li class="card"><a href="./demos/stable-priority-queue-lab/">優先度付きキュー：受付順と緊急優先を比べる</a><small>stable-priority-queue-lab</small></li>
+<li class="card"><a href="./demos/lodash-search-debounce/">連続入力で検索処理が何回走るか数える｜Lodash  Daily Code</a><small>lodash-search-debounce</small></li></ul></section>
+<section class="group"><h2>図解・データ可視化・地図 <span>20件</span></h2><ul class="grid"><li class="card"><a href="./demos/plotly-3d-data-explorer/">3D曲面の高さを変えるWebGLグラフ  Daily Code</a><small>plotly-3d-data-explorer</small></li>
+<li class="card"><a href="./demos/chartjs-pocket-money/">Chart.jsの棒グラフを操作する：金額・ゼロ・合計が見える体験</a><small>chartjs-pocket-money</small></li>
+<li class="card"><a href="./demos/echarts-service-load/">CPU使用率のグラフと警告しきい値を動かす  Daily Code</a><small>echarts-service-load</small></li>
+<li class="card"><a href="./demos/d3js-vote-bubbles/">D3.jsで動物人気投票を可視化：SVGと平方根スケールを体験</a><small>d3js-vote-bubbles</small></li>
+<li class="card"><a href="./demos/geolocation-leaflet/">Geolocation API + Leaflet 現在位置デモ</a><small>geolocation-leaflet</small></li>
+<li class="card"><a href="./demos/vis-timeline-window/">タイムラインの表示期間を切り替える｜vis-timeline</a><small>vis-timeline-window</small></li>
+<li class="card"><a href="./demos/turf-polygon-area-lab/">緯度経度の四角形の面積を比べる｜Turf.js</a><small>turf-polygon-area-lab</small></li>
+<li class="card"><a href="./demos/delivery-progress-timeline/">荷物の旅｜配送追跡レイアウトの練習</a><small>delivery-progress-timeline</small></li>
+<li class="card"><a href="./demos/satellite-historical-orbit/">過去の軌道データで衛星位置を計算する｜Satellite.js</a><small>satellite-historical-orbit</small></li>
+<li class="card"><a href="./demos/grapheme-counter/">絵文字は1文字？ Intl.Segmenterの書記素カウンター</a><small>grapheme-counter</small></li>
+<li class="card"><a href="./demos/bpmn-return-flow/">業務フローの差し戻し経路を保存する｜bpmn-js  Daily Code</a><small>bpmn-return-flow</small></li>
+<li class="card"><a href="./demos/modelviewer-orbit-angle/">自作3Dモデルの視点を変更する｜model-viewer</a><small>modelviewer-orbit-angle</small></li>
+<li class="card"><a href="./demos/geotiff-raster-values/">小さなGeoTIFFの画素値を読み取る｜GeoTIFF.js</a><small>geotiff-raster-values</small></li>
+<li class="card"><a href="./demos/cytoscape-service-dependencies/">障害が波及する依存関係をクリックで追う  Daily Code</a><small>cytoscape-service-dependencies</small></li>
+<li class="card"><a href="./demos/cytoscape-dependency-impact/">障害の影響確認で直接の依存先を探す｜Cytoscape.js  Daily Code</a><small>cytoscape-dependency-impact</small></li>
+<li class="card"><a href="./demos/mermaid-incident-flow/">障害連絡フローの分岐を図にする｜Mermaid  Daily Code</a><small>mermaid-incident-flow</small></li>
+<li class="card"><a href="./demos/panzoom-diagram-scale/">図面の拡大率と移動を操作する｜Panzoom</a><small>panzoom-diagram-scale</small></li>
+<li class="card"><a href="./demos/globegl-point-altitude/">地球儀上のデータを高さで表す｜Globe.gl</a><small>globegl-point-altitude</small></li>
+<li class="card"><a href="./demos/simplex-terrain-frequency/">地形の細かさをノイズで変える｜simplex-noise</a><small>simplex-terrain-frequency</small></li>
+<li class="card"><a href="./demos/maplibre-geojson-style/">地理データを変えずに線の色と幅を変える｜MapLibre GL JS</a><small>maplibre-geojson-style</small></li></ul></section>
+<section class="group"><h2>画像・音声・動画・動き <span>44件</span></h2><ul class="grid"><li class="card"><a href="./demos/canvas-gravity-bounce-lab/">Canvasで跳ねるボール：重力と反発を比べる</a><small>canvas-gravity-bounce-lab</small></li>
+<li class="card"><a href="./demos/canvas-toblob-png-jpeg-sign/">CanvasのPNGとJPEGを比べる</a><small>canvas-toblob-png-jpeg-sign</small></li>
+<li class="card"><a href="./demos/canvas-pixel-lab/">Canvasピクセル実験：明るさと白黒を動かす</a><small>canvas-pixel-lab</small></li>
+<li class="card"><a href="./demos/canvas-life-lab/">Canvasライフゲーム：1世代ずつ変化を見る</a><small>canvas-life-lab</small></li>
+<li class="card"><a href="./demos/canvas-fireworks-accessible/">Canvas花火実験：クリックで広がる粒子</a><small>canvas-fireworks-accessible</small></li>
+<li class="card"><a href="./demos/canvas-photo-filter-lab/">File API + Canvas：写真加工研究室  Daily Code</a><small>canvas-photo-filter-lab</small></li>
+<li class="card"><a href="./demos/webcodecs-image-decoder-gif-frames/">GIFを1コマずつ見る｜Daily Code</a><small>webcodecs-image-decoder-gif-frames</small></li>
+<li class="card"><a href="./demos/p5js-digital-aquarium/">p5.jsで魚が泳ぐデジタル水族館：クリックで増える動く絵</a><small>p5js-digital-aquarium</small></li>
+<li class="card"><a href="./demos/papanda-manga-viewer-vertical/">Papanda Manga Viewer - スマホ縦読み版</a><small>papanda-manga-viewer-vertical</small></li>
+<li class="card"><a href="./demos/papanda-manga-viewer/">Papanda Manga Viewer v0.1</a><small>papanda-manga-viewer</small></li>
+<li class="card"><a href="./demos/svg-water-ripple/">SVG Filters：水面がゆがむ  Daily Code</a><small>svg-water-ripple</small></li>
+<li class="card"><a href="./demos/svg-bezier-control-lab/">SVGベジェ曲線の操作実験｜架空のルートを曲げる</a><small>svg-bezier-control-lab</small></li>
+<li class="card"><a href="./demos/threejs-planet-lab/">Three.jsで3D惑星を作る：球体・光・回転速度をブラウザで体験</a><small>threejs-planet-lab</small></li>
+<li class="card"><a href="./demos/tonejs-four-notes/">Tone.jsでミニ作曲装置を作る：音階とテンポをクリックで学ぶ</a><small>tonejs-four-notes</small></li>
+<li class="card"><a href="./demos/audio-waveform-lab/">Web Audioの波形観察ラボ｜Daily Code</a><small>audio-waveform-lab</small></li>
+<li class="card"><a href="./demos/speech-synthesis-voice-lab/">Web Speech API：読み上げ声と速さを変える  Daily Code</a><small>speech-synthesis-voice-lab</small></li>
+<li class="card"><a href="./demos/lottie-frame-seek/">アニメーションのフレームを手動で動かす｜Lottie</a><small>lottie-frame-seek</small></li>
+<li class="card"><a href="./demos/imagetracerjs-sign-pixel-svg/">ピクセルの案内札をSVGの形に変える｜Daily Code</a><small>imagetracerjs-sign-pixel-svg</small></li>
+<li class="card"><a href="./demos/ink-overlay-isolation/">ポスターのインクが背景まで混ざる？ 色を混ぜる範囲を囲う</a><small>ink-overlay-isolation</small></li>
+<li class="card"><a href="./demos/papanda-blinking-sign-shape/">まばたき看板｜JavaScriptで厳密等価と条件の優先順位を試す</a><small>papanda-blinking-sign-shape</small></li>
+<li class="card"><a href="./demos/swipe-album-scroll-snap/">レコード棚を指でめくる。カードが止まる位置をCSSで決める</a><small>swipe-album-scroll-snap</small></li>
+<li class="card"><a href="./demos/tesseract-image-quality/">画像を縮小するとOCRはどう変わる？｜Tesseract.js  Daily Code</a><small>tesseract-image-quality</small></li>
+<li class="card"><a href="./demos/html-image-map-floor-guide/">館内イラストの一部をリンクにする｜Daily Code</a><small>html-image-map-floor-guide</small></li>
+<li class="card"><a href="./demos/svg-path-length-floor-guide/">館内のルートを距離でたどる｜Daily Code</a><small>svg-path-length-floor-guide</small></li>
+<li class="card"><a href="./demos/sharing-link-permission-lab/">共有リンク：誰が開けるかと、何ができるかを分ける</a><small>sharing-link-permission-lab</small></li>
+<li class="card"><a href="./demos/picture-art-direction/">狭い画面では主役が見える画像を選ぶ｜picture  Daily Code</a><small>picture-art-direction</small></li>
+<li class="card"><a href="./demos/fixed-playback-bar/">曲一覧と下に残る模擬再生バー</a><small>fixed-playback-bar</small></li>
+<li class="card"><a href="./demos/html-to-image-notice/">告知カードをPNGにして共有する｜html-to-image  Daily Code</a><small>html-to-image-notice</small></li>
+<li class="card"><a href="./demos/range-output-photo-padding/">写真の余白をスライダーで比べる  Daily Code</a><small>range-output-photo-padding</small></li>
+<li class="card"><a href="./demos/swiper-responsive-cards/">商品カードの表示枚数を画面幅で変える｜Swiper  Daily Code</a><small>swiper-responsive-cards</small></li>
+<li class="card"><a href="./demos/konva-drag-position/">図形を動かして座標を確認する｜Konva</a><small>konva-drag-position</small></li>
+<li class="card"><a href="./demos/photoswipe-generated-gallery/">生成画像のギャラリーを操作する｜PhotoSwipe</a><small>photoswipe-generated-gallery</small></li>
+<li class="card"><a href="./demos/file-image-preview/">選んだ画像のサイズを送信前に見る｜File API  Daily Code</a><small>file-image-preview</small></li>
+<li class="card"><a href="./demos/wavesurfer-seek/">長い録音を波形から頭出しする｜wavesurfer.js  Daily Code</a><small>wavesurfer-seek</small></li>
+<li class="card"><a href="./demos/concert-card-motion-choice/">動かなくても伝わる。ライブ告知カードの動きを切り替える</a><small>concert-card-motion-choice</small></li>
+<li class="card"><a href="./demos/video-frame-callback-time-guide/">動画の1コマと時計を見比べる｜Daily Code</a><small>video-frame-callback-time-guide</small></li>
+<li class="card"><a href="./demos/html-video-track-chapters/">動画の見たい章に移動する｜Daily Code</a><small>html-video-track-chapters</small></li>
+<li class="card"><a href="./demos/related-video-shelf/">動画棚のレイアウト｜関連カードを選ぶ</a><small>related-video-shelf</small></li>
+<li class="card"><a href="./demos/bezier-easing-one-second/">同じ1秒、進み方が違う  Daily Code</a><small>bezier-easing-one-second</small></li>
+<li class="card"><a href="./demos/three-directional-light/">同じ3Dモデルの影の付き方を照明で変える｜three.js  Daily Code</a><small>three-directional-light</small></li>
+<li class="card"><a href="./demos/anime-seek-timing/">同じ移動の速さの変化を比較する｜anime.js</a><small>anime-seek-timing</small></li>
+<li class="card"><a href="./demos/howler-rate-tone/">同じ音の再生速度を変える｜Howler.js</a><small>howler-rate-tone</small></li>
+<li class="card"><a href="./demos/poster-object-position/">同じ写真なのに主役が消える？ ポスターの切り抜き位置を変える</a><small>poster-object-position</small></li>
+<li class="card"><a href="./demos/twojs-same-points-svg-canvas/">同じ点、違う描き方  Two.js</a><small>twojs-same-points-svg-canvas</small></li></ul></section>
 
-    <section class="grid" aria-label="ライブデモ一覧">
-      <article class="card">
-        <h2>Geolocation API + Leaflet</h2>
-        <p>ブラウザの現在位置を取得し、Leaflet と OpenStreetMap で地図に表示します。</p>
-        <p><a href="./demos/geolocation-leaflet/">現在位置デモを開く</a></p>
-      </article>
-
-      <article class="card">
-        <h2>Papanda Manga Viewer v0.1</h2>
-        <p>4枚のPapanda画像とJSONの付帯データを読み込み、前へ・次へで1ページずつ切り替えます。</p>
-        <p><a href="./demos/papanda-manga-viewer/">横向きページ切り替え版を開く</a></p>
-      </article>
-
-      <article class="card">
-        <h2>Papanda Manga Viewer — スマホ縦読み版</h2>
-        <p>横向き版と同じ4枚の画像をJSONから読み、スマホ向けに上から順に並べて表示します。</p>
-        <p><a href="./demos/papanda-manga-viewer-vertical/">スマホ縦読み版を開く</a></p>
-      </article>
-    </section>
-
-
-    <h2>機能を触って覚える：新作ライブデモ10本</h2>
-    <p>最初は「カード変身」「ネオンお絵描き」「写真加工」がおすすめです。対応ブラウザーと利用時の注意は各ページをご覧ください。</p>
-    <section class="grid" aria-label="新作ライブデモ10本">
-      <article class="card"><h3>CSS View Transitions</h3><p>押すとカードが形を変える。</p><p><a href="./demos/view-transition-card-morph/">触ってみる</a></p></article>
-      <article class="card"><h3>Pointer Events</h3><p>指やマウスでネオンの線を描く。</p><p><a href="./demos/pointer-neon-drawing/">触ってみる</a></p></article>
-      <article class="card"><h3>Canvas写真フィルター</h3><p>選んだ写真の彩度・ぼかしを調整。</p><p><a href="./demos/canvas-photo-filter-lab/">触ってみる</a></p></article>
-      <article class="card"><h3>Pyodide Python</h3><p>ブラウザーでPython式を実行（CDN接続あり）。</p><p><a href="./demos/pyodide-python-playground/">触ってみる</a></p></article>
-      <article class="card"><h3>SVG水面フィルター</h3><p>ノイズで図形や文字をゆがませる。</p><p><a href="./demos/svg-water-ripple/">触ってみる</a></p></article>
-      <article class="card"><h3>Web Speech API</h3><p>声・速さ・高さを調整して読み上げ。</p><p><a href="./demos/speech-synthesis-voice-lab/">触ってみる</a></p></article>
-      <article class="card"><h3>SQLite + WebAssembly</h3><p>架空の売上をSQLで集計（CDN接続あり）。</p><p><a href="./demos/sqljs-sql-playground/">触ってみる</a></p></article>
-      <article class="card"><h3>CSS Container Queries</h3><p>枠の幅でカードが縦・横に変わる。</p><p><a href="./demos/container-query-resize-lab/">触ってみる</a></p></article>
-      <article class="card"><h3>Web Components</h3><p>独自HTMLタグでバッジの色と文字を変える。</p><p><a href="./demos/web-components-color-badge/">触ってみる</a></p></article>
-      <article class="card"><h3>Service Worker</h3><p>ネットを切ってキャッシュを観察。</p><p><a href="./demos/service-worker-offline-lab/">触ってみる</a></p></article>
-    </section>
-
-    <p class="note">
-      位置情報・カメラ・マイクなどの権限を使うデモは、ユーザー操作後にだけ権限を要求する方針です。
-      各デモの注意事項を確認してから利用してください。
-    </p>
-  </main>
-</body>
-</html>
+<p class="note">位置情報・マイク・カメラなどを扱う教材は、個別ページの権限や外部通信の注意をご確認ください。実機・ブラウザーの動作条件は教材によって異なります。</p></main>
+<script>
+const input=document.querySelector('#search'),groups=[...document.querySelectorAll('.group')],count=document.querySelector('#count');
+input.addEventListener('input',()=>{const tokens=input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;for(const g of groups){let local=0;for(const card of g.querySelectorAll('.card')){const t=card.textContent.toLowerCase();const show=tokens.every(x=>t.includes(x));card.hidden=!show;if(show)local++}g.hidden=local===0;n+=local}count.textContent=n+'件';});
+</script></body></html>

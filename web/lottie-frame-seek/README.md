@@ -32,4 +32,4 @@ Lottieは図形や変形などのアニメーション情報をJSONで表現し�
 - https://github.com/airbnb/lottie-web/wiki/loadAnimation-options
 - https://lottie.github.io/lottie-spec/latest/specs/shapes/
 依存URL：https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js
-実行可能な構文検査：node --check app.js。生成時の構成確認のみ。Node構文、実ライブラリ、CDN応答、実ブラウザー、モバイル、Pages、WordPress、依存ライセンスの最終確認は未実施。CDNに通常の通信情報は伝わるが、教材コードは入力を外部送信しない。正式納品前に検査する。
+実行可能な構文検査：node --check app.js。生成時の構成確認のみ。Node構文、実ライブラリ、CDN応答、実ブラウザー、モバイル、Pages、WordPress、依存ライセンスの最終確認は未実施。CDNに通常の通信情報は伝わるが、教材コードは入力を外部送信しない。

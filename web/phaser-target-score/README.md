@@ -31,4 +31,4 @@ SceneのcreateでRectangleを作り、setInteractiveとpointerdownで入力を�
 - https://docs.phaser.io/phaser/getting-started/making-your-first-phaser-game
 - https://docs.phaser.io/api-documentation/class/gameobjects-rectangle
 依存URL：https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js
-実行可能な構文検査：node --check app.js。生成時の構成確認のみ。Node構文、実ライブラリ、CDN応答、実ブラウザー、モバイル、Pages、WordPress、依存ライセンスの最終確認は未実施。CDNに通常の通信情報は伝わるが、教材コードは入力を外部送信しない。正式納品前に検査する。
+実行可能な構文検査：node --check app.js。生成時の構成確認のみ。Node構文、実ライブラリ、CDN応答、実ブラウザー、モバイル、Pages、WordPress、依存ライセンスの最終確認は未実施。CDNに通常の通信情報は伝わるが、教材コードは入力を外部送信しない。

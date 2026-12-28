@@ -28,4 +28,4 @@
 - 再挑戦で初期化・フレーム重複なし
 - 全て回避すると30秒でクリアして停止
 
-ブラウザーの実際のポインターキャプチャ・描画、フォーカスの見え方、Android/iPhone実機、公開画面は未確認。正式納品では [Daily Code仕様](https://github.com/papanda925/Blog-Ideas/blob/afe76e7ebb90b1dfa3a3d53f1e523c1098b8b497/docs/02-article-types.md#L242-L297) に従って配布先とリンクを確定します。
+ブラウザーの実際のポインターキャプチャ・描画、フォーカスの見え方、Android/iPhone実機、公開画面は未確認。

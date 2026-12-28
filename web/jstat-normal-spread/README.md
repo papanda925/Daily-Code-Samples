@@ -28,4 +28,4 @@ jStat.normal.pdf(x,0,sigma)で確率密度を計算し、各点をSVGのパス�
 ## 検証・出典
 公式資料：https://jstat.github.io/all.html
 依存URL：https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.6/jstat.min.js
-生成時にHTMLの入力ID・コード・説明を静的に照合。実行可能な検査：node --check app.js。Node検査およびブラウザー実行、CDN応答、モバイル、WordPressは未確認。外部通信先に通常の接続情報は伝わるが、教材コードは入力をアップロードしない。依存ライセンスは正式納品時に確認する。記事IDは未採番。
+生成時にHTMLの入力ID・コード・説明を静的に照合。実行可能な検査：node --check app.js。Node検査およびブラウザー実行、CDN応答、モバイル、WordPressは未確認。外部通信先に通常の接続情報は伝わるが、教材コードは入力をアップロードしない。依存ライセンスの適用条件は未確認です。利用・再配布前に確認してください。

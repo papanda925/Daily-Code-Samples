@@ -6,6 +6,7 @@
 
 ## 一般記事の体験教材
 
+- [Excel TEXTSPLIT：空欄を残すか詰めるか](office/excel-textsplit-empty-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-textsplit-empty-lab/)
 - [OneDriveの雲と緑チェック：ファイルの保存先を体験](windows/onedrive-files-on-demand-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/onedrive-files-on-demand-lab/)
 
 ## 技術別の教材

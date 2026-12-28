@@ -1,0 +1,8 @@
+import {splitSample} from "./model.mjs";
+const el=id=>document.getElementById(id),input=el("input");
+const samples=[["A001,,東京",["管理番号","担当者","地域"]],["EQ-014,担当A,,貸出中",["管理番号","担当者","保管場所","状態"]],["A001, ,東京",["管理番号","担当者","地域"]]];
+let headers=samples[0][1];
+function row(id,values,retained){const root=el(id);root.replaceChildren();let n=Math.min(20,Math.max(headers.length,retained.length,values.length));for(let i=0;i<n;i++){const card=document.createElement("div");card.className="cell"+(i>=values.length?" missing":values[i]===""?" empty":values[i]!==retained[i]?" shift":"");const name=document.createElement("b");name.textContent=(i+1)+"列目 "+(headers[i]??"");const val=document.createElement("span");val.textContent=i>=values.length?"出力なし":values[i]===""?"（空文字）":/^\s+$/.test(values[i])?"（空白文字）":values[i];card.append(name,val);root.append(card);}}
+function render(){try{let d=splitSample(input.value);row("keep",d.retained,d.retained);row("drop",d.compact,d.retained);el("keep-count").textContent=d.retained.length+"列";el("drop-count").textContent=d.compact.length+"列";el("note").textContent=d.removed?d.removed+"個の空欄を飛ばしました。後ろの項目が左に移る場合があります。列名と値を照合してください。":"空文字の項目はありません。半角スペースは空文字とは違います。";if(Math.max(d.retained.length,d.compact.length)>20)el("note").textContent+="（画面は先頭20列まで）";}catch(e){el("keep").replaceChildren();el("drop").replaceChildren();el("keep-count").textContent="";el("drop-count").textContent="";el("note").textContent=e.message;}}
+function choose(i){headers=samples[i][1];input.value=samples[i][0];render();}
+for(let i=0;i<3;i++)el("sample"+(i+1)).addEventListener("click",()=>choose(i));input.addEventListener("input",render);choose(0);

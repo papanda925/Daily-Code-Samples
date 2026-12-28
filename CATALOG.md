@@ -412,3 +412,7 @@
 - [URLエンコードをencodeURIComponentで観察する](web/url-encoding-observe/README.md)
 - [ユーザー環境変数を変更してGUIで答え合わせする](windows/environment-variable-user-scope/README.md)
 - [powercfgで画面オフ時間を確認する](windows/powercfg-monitor-timeout/README.md)
+
+## 既存記事からのコードサンプル
+
+- [2つのファイルが本当に同じ内容か確認する（SHA256）](samples/001-powershell-sha256/README.md)

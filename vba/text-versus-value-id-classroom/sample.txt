@@ -1,0 +1,25 @@
+Option Explicit
+
+Sub CompareDisplayedId()
+    Dim demoBook As Workbook
+    Dim demoSheet As Worksheet
+    Dim numericId As Range
+    Dim textId As Range
+
+    ' 既存の表には書き込まず、実験用の新規ブックを明示して使う。
+    Set demoBook = Application.Workbooks.Add(xlWBATWorksheet)
+    Set demoSheet = demoBook.Worksheets(1)
+    Set numericId = demoSheet.Range("A1")
+    Set textId = demoSheet.Range("A2")
+
+    demoSheet.Columns("A").ColumnWidth = 16
+    numericId.NumberFormat = "00000"
+    numericId.Value2 = 123
+    textId.NumberFormat = "@"
+    textId.Value2 = "00123"
+
+    MsgBox "A1: 表示 " & numericId.Text & " / 値 " & _
+        numericId.Value2 & " / 型 " & TypeName(numericId.Value2) & vbCrLf & _
+        "A2: 表示 " & textId.Text & " / 値 " & _
+        textId.Value2 & " / 型 " & TypeName(textId.Value2)
+End Sub

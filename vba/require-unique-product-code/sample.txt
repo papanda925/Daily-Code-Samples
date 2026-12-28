@@ -1,0 +1,40 @@
+Option Explicit
+
+Public Sub CheckUniqueProductCode()
+    Const WANTED As String = "AB-101"
+    Dim ws As Worksheet
+    Dim cell As Range
+    Dim raw As Variant
+    Dim hits As Long
+    Dim addresses As String
+
+    On Error GoTo Failed
+    Set ws = ThisWorkbook.Worksheets("練習")
+    For Each cell In ws.Range("A2:A6").Cells
+        raw = cell.Value2
+        ' 空の行は未登録。値を文字へ変換して台帳の不備を隠さない。
+        If IsError(raw) Then
+            Debug.Print "照合中止：エラー値 " & cell.Address(False, False)
+            Exit Sub
+        ElseIf Not IsEmpty(raw) Then
+            If VarType(raw) <> vbString Then
+                Debug.Print "照合中止：文字列でない品番 " & cell.Address(False, False)
+                Exit Sub
+            End If
+            If StrComp(CStr(raw), WANTED, vbBinaryCompare) = 0 Then
+                If hits > 0 Then addresses = addresses & ", "
+                addresses = addresses & cell.Address(False, False)
+                hits = hits + 1
+            End If
+        End If
+    Next cell
+
+    Select Case hits
+        Case 0: Debug.Print "0件：品番と対象範囲を再確認"
+        Case 1: Debug.Print "1件：" & addresses & "。品名や管理番号を照合"
+        Case Else: Debug.Print "複数：" & addresses & "。どの行も更新しない"
+    End Select
+    Exit Sub
+Failed:
+    Debug.Print "照合中止：" & Err.Number
+End Sub

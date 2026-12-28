@@ -1,0 +1,68 @@
+Option Explicit
+
+Public Sub PreviewFollowUp()
+    Dim ws As Worksheet
+    Dim data As Range, visible As Range, cell As Range
+    Dim dest As Range, hits As Long
+    Dim visibilityError As Long
+
+    On Error GoTo Failed
+    Set ws = ThisWorkbook.Worksheets("抽出練習")
+    ' 教材では見出しと1セル範囲を避け、明細範囲を固定する。
+    Set data = ws.Range("A2:A6")
+    If ws.Columns("A").Hidden Or ws.Columns("B").Hidden Or _
+       ws.Columns("C").Hidden Then
+        Debug.Print "A:C列を表示してから確認してください。"
+        Exit Sub
+    End If
+
+    ' 該当なしのときにエラーとなり得る呼び出しだけを捕捉。
+    On Error Resume Next
+    Set visible = data.SpecialCells(xlCellTypeVisible)
+    visibilityError = Err.Number
+    Err.Clear
+    On Error GoTo Failed
+
+    If visible Is Nothing Then
+        ' 全行非表示なら0件。それ以外は取得失敗として止める。
+        For Each cell In data.Cells
+            If Not cell.EntireRow.Hidden Then
+                Debug.Print "可視セルを取得できません。エラー番号: " & visibilityError
+                Exit Sub
+            End If
+        Next cell
+        Debug.Print "候補: 0件（表示中の明細なし）"
+        Exit Sub
+    End If
+
+    Set visible = Application.Intersect(visible, data)
+    If visible Is Nothing Then
+        Debug.Print "指定範囲を確認してください。"
+        Exit Sub
+    End If
+
+    ' 番号列のエラー値は、候補を一件も表示しないうちに検出する。
+    For Each cell In visible.Cells
+        If IsError(cell.Value2) Then
+            Debug.Print "候補判定を中止: 番号セル " & cell.Address(False, False) & " にエラー値があります。"
+            Exit Sub
+        End If
+    Next cell
+
+    For Each cell In visible.Cells
+        Set dest = ws.Cells(cell.Row, "C")
+        If Not IsError(ws.Cells(cell.Row, "B").Value2) Then
+            If Len(Trim$(CStr(cell.Value2))) > 0 And _
+               ws.Cells(cell.Row, "B").Value2 = "未提出" And _
+               Not dest.HasFormula And IsEmpty(dest.Value2) Then
+                Debug.Print cell.Value2 & " → " & dest.Address(False, False)
+                hits = hits + 1
+            End If
+        End If
+    Next cell
+    Debug.Print "候補: " & hits & "件（書込みなし）"
+    Exit Sub
+
+Failed:
+    Debug.Print "候補判定を中止: " & Err.Number & " " & Err.Description
+End Sub

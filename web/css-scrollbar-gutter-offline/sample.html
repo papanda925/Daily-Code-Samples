@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スクロールバーの余白を比較</title>
+<style>
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.log-list {
+  box-sizing: border-box;
+  block-size: 150px;
+  overflow: auto;
+  border: 1px solid #888;
+  padding: 8px;
+}
+
+.auto {
+  scrollbar-gutter: auto;
+}
+
+.stable {
+  scrollbar-gutter: stable;
+}
+
+.log-list p {
+  margin: 0 0 8px;
+}
+.panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 460px) { .panels { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<h1>スクロールバーの余白を比較</h1>
+<button id="addRows" type="button">ログを追加</button>
+<p id="widths" role="status"></p>
+
+<div class="panels">
+  <section>
+    <h2>auto</h2>
+    <div id="autoList" class="log-list auto"></div>
+  </section>
+  <section>
+    <h2>stable</h2>
+    <div id="stableList" class="log-list stable"></div>
+  </section>
+</div>
+<script>
+const autoList = document.querySelector("#autoList");
+const stableList = document.querySelector("#stableList");
+const widths = document.querySelector("#widths");
+let count = 3;
+
+function render() {
+  for (const list of [autoList, stableList]) {
+    list.replaceChildren();
+    for (let i = 1; i <= count; i++) {
+      const line = document.createElement("p");
+      line.textContent = "架空ログ " + String(i).padStart(2, "0") + "：注文 AO-2048 を確認";
+      list.append(line);
+    }
+  }
+
+  widths.textContent =
+    "auto: " + autoList.clientWidth + "px / stable: " + stableList.clientWidth + "px";
+}
+
+document.querySelector("#addRows").addEventListener("click", () => {
+  count = count === 3 ? 12 : 3;
+  render();
+});
+
+render();
+</script>

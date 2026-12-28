@@ -8,6 +8,10 @@
 
 ### Office / Excel・Power Query
 
+- [Power Queryで前月差を出す。2月がないとき、1月を前月にしない](office/power-query-monthly-delta-with-gaps/README.md)
+- [Power QueryのTable.Groupで、請求を集計しても明細を残す](office/power-query-group-keep-invoice-detail/README.md)
+- [Power Queryの請求集計で、「0円」と「金額未確認」を分ける](office/power-query-invoice-unconfirmed-amount/README.md)
+
 - [ExcelでAIを学ぶ 第3回：練習教材](office/excel-ai-training-part3/README.md)
 - [FILTERの該当なしとスピル失敗を分けるExcel教材](office/filter-if-empty-spill/README.md)
 - [発注明細と請求明細の突合](office/invoice-order-reconciliation/README.md)
@@ -15,6 +19,10 @@
 - [Power Query：列の品質を全データで確認する](office/power-query-date-profile/README.md)
 
 ### VBA / Office 自動化
+
+- [Excel VBAで、フィルター後に見えている未提出者だけを数える](vba/visible-pending-rows-preview/README.md)
+- [Excelの「00123」は数値か文字列か。VBAのTextとValue2で見分ける](vba/text-versus-value-id-classroom/README.md)
+- [台帳の品番を一件に特定できるか確認する](vba/require-unique-product-code/README.md)
 
 - [excel-range-find-explicit-parameters](vba/excel-range-find-explicit-parameters/README.md)
 - [FindNextで全一致を列挙（値を書き換えない）](vba/findnext-all-matches-readonly/README.md)
@@ -59,6 +67,11 @@
 - [深夜受付と空欄を、改訂後も同じ入力で試す](javascript/prompt-regression-night-intake/README.md)
 
 ### Web・ブラウザー
+
+- [JavaScriptで「資料2」を「資料10」より先に並べる](web/locale-number-sort-document-names/README.md)
+- [scrollbar-gutter：同じ一覧の幅を前後で比べる](web/css-scrollbar-gutter-offline/README.md)
+- [全角と半角の品番をJavaScriptで探す。同じ候補に見えても商品は分ける](web/product-id-normalization-review/README.md)
+- [請求一覧の絞り込み条件をURLで再現する](web/invoice-filter-url-replay/README.md)
 
 ブラウザーでそのまま試したい場合はライブデモ一覧も利用できます。
 

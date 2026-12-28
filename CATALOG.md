@@ -399,3 +399,16 @@
 - [ExcelのXLOOKUPで重複コードを検索｜最初と最後の一致を選ぶ方法](blog-samples/20261022-01/README.md)
 
 教材の動作条件は個別のREADMEをご確認ください。検証されていない環境での動作は保証されません。
+
+## コマンド・数式から試す教材
+
+実際のコマンド例・数式・コードをREADMEで確認し、手元の環境で試せます。
+
+- [DNSのA/AAAAレコードを観察する](network/dns-a-aaaa-observe/README.md)
+- [Resolve-DnsNameでCNAMEとAを見分ける](network/resolve-dns-cname-a/README.md)
+- [Excel FILTERで0件を安全に扱う](office/excel-filter-no-match/README.md)
+- [Excel UNIQUE + SORTで原本を残したままマスター候補を作る](office/excel-unique-sort-master-list/README.md)
+- [Compare-ObjectでCSVの差分を見る](powershell/compare-object-csv/README.md)
+- [URLエンコードをencodeURIComponentで観察する](web/url-encoding-observe/README.md)
+- [ユーザー環境変数を変更してGUIで答え合わせする](windows/environment-variable-user-scope/README.md)
+- [powercfgで画面オフ時間を確認する](windows/powercfg-monitor-timeout/README.md)

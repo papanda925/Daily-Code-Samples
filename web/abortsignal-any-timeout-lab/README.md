@@ -8,6 +8,10 @@ https://papanda925.github.io/Daily-Code-Samples/demos/abortsignal-any-timeout-la
 
 実装: [index.html](../../docs/demos/abortsignal-any-timeout-lab/index.html) / [app.js](../../docs/demos/abortsignal-any-timeout-lab/app.js)
 
+## 目的と実験の見方
+
+処理の進捗と時間制限を2本の棒で表示します。どちらが先に終わるか、手動の操作でどう止まるかを比べます。棒は経過時間から計算する目安です。
+
 ## まず試す
 
 1. 対応ブラウザーでデモを開きます。外部ライブラリ、ログイン、権限許可は不要です。
@@ -36,7 +40,7 @@ https://papanda925.github.io/Daily-Code-Samples/demos/abortsignal-any-timeout-la
 
 ## 安全・検証・出典
 
-架空の数値のみを扱い、ネットワーク送信・個人情報取得・保存・外部CDNはありません。ソースとロジックを静的確認。ブラウザー操作とPages公開到達は未検証です。
+架空の数値のみを扱い、ネットワーク送信・個人情報取得・保存・外部CDNはありません。Node.jsでタイマー、実際のAbortSignal.any/timeout、理由判定を6件確認済み。ブラウザー操作とPages公開到達は未検証です。
 
 - https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/any_static
 - https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static
@@ -44,3 +48,6 @@ https://papanda925.github.io/Daily-Code-Samples/demos/abortsignal-any-timeout-la
 - https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal
 
 対応ブログ記事ID: 20261121-05（公開URLはWordPress GET確認後に確定）。
+
+
+追加：`model.mjs` に計算処理を分離しました。 `node --test web/abortsignal-any-timeout-lab/test.mjs web/abortsignal-any-timeout-lab/ui-test.mjs` でロジックと操作配線（代用DOM）を検査できます。実ブラウザーでの表示テストではありません。

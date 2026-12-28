@@ -8,6 +8,10 @@ https://papanda925.github.io/Daily-Code-Samples/demos/url-canparse-input-check/
 
 実装は [index.html](../../docs/demos/url-canparse-input-check/index.html) と [app.js](../../docs/demos/url-canparse-input-check/app.js) です。
 
+## 目的と実験の見方
+
+4つの代表入力を選ぶだけで、形式解析、HTTP(S)か、安全性が未判定であることを別のカードに表示します。相対URLと基準URLの有無、mailtoで比較してみましょう。
+
 ## まず試す
 
 1. URL欄が `../guide?lang=ja`、基準URL欄が `https://example.com/docs/start` であることを確認します。
@@ -33,10 +37,13 @@ URL欄を `mailto:hello@example.com` にすると解析には成功しますが�
 
 ## 安全・検証・出典
 
-外部ライブラリ、CDN、外部通信、個人情報取得、永続保存はありません。入力は画面内でのみ処理します。静的コード確認済み。ブラウザー操作とPages URL到達は未確認です。ブラウザー実測結果ではなく仕様上の期待値を記載しています。
+外部ライブラリ、CDN、外部通信、個人情報取得、永続保存はありません。入力は画面内でのみ処理します。Node.jsでURL解析の実行確認5件に合格。ブラウザー操作とPages URL到達は未確認です。ブラウザー実測結果ではなく仕様上の期待値を記載しています。
 
 - https://developer.mozilla.org/en-US/docs/Web/API/URL/canParse_static
 - https://developer.mozilla.org/en-US/docs/Web/API/URL/URL
 - https://url.spec.whatwg.org/
 
 対応記事ID: 20261120-06。記事は仕組みと実務判断を、こちらは入力を変える実験を扱います。
+
+
+追加：`model.mjs` に計算処理を分離しました。 `node --test web/url-canparse-input-check/test.mjs web/url-canparse-input-check/ui-test.mjs` でロジックと操作配線（代用DOM）を検査できます。実ブラウザーでの表示テストではありません。

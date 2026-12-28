@@ -1,0 +1,2 @@
+export const valid=n=>Number.isInteger(n)&&n>=1&&n<=5;
+export function applyInput(current,n,mode,kind){if(!Number.isFinite(n))return {current,pending:null,message:"数値を入力してください。"};if(valid(n)||kind==="paste"||mode==="off")return {current:n,pending:null,message:valid(n)?"範囲内の値です。":"規則外の値が残りました。後から検査してください。"};if(mode==="stop")return {current,pending:null,message:"停止：規則外の直接入力を拒否しました。"};return {current,pending:n,message:mode==="warning"?"注意：続行か取り消しを選べます。":"情報：確認後に続行できます。"};}

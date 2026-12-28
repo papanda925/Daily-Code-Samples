@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {evaluate} from "../../docs/demos/excel-countifs-day-boundary-lab/model.mjs";
+for(const [mode,expected] of Object.entries({date:1,last:3,next:4,inclusive:5})){test(mode,()=>assert.equal(evaluate(mode).count,expected));}
+test("翌日未満は最初と最後を除外",()=>assert.deepEqual(evaluate("next").result.map(x=>x.include),[false,true,true,true,true,false]));

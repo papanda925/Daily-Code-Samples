@@ -6,6 +6,10 @@
 
 ## 一般記事の体験教材
 
+- [Excel COUNTIFS：日時の集計境界](office/excel-countifs-day-boundary-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-countifs-day-boundary-lab/)
+- [Excel 入力規則：停止・警告・事後検査](office/excel-validation-alert-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-validation-alert-lab/)
+- [Excel 中央表示と結合：セル構造の比較](office/excel-center-across-selection-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-center-across-selection-lab/)
+- [Word タブ・改行から表にする](office/word-text-to-table-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/word-text-to-table-lab/)
 - [Excel TEXTSPLIT：空欄を残すか詰めるか](office/excel-textsplit-empty-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-textsplit-empty-lab/)
 - [OneDriveの雲と緑チェック：ファイルの保存先を体験](windows/onedrive-files-on-demand-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/onedrive-files-on-demand-lab/)
 

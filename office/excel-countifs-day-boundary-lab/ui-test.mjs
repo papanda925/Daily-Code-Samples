@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";
+class E{constructor(){this.value="";this.textContent="";this.children=[];this.h={};this.attributes={};this.hidden=false;this.dataset={};}append(...v){this.children.push(...v);}replaceChildren(){this.children=[];}addEventListener(k,v){this.h[k]=v;}setAttribute(k,v){this.attributes[k]=v;}fire(k){this.h[k]?.();}}
+const map=new Map();const el=id=>{if(!map.has(id))map.set(id,new E());return map.get(id);};
+const btns=["date","last","next","inclusive"].map(mode=>{let x=new E();x.dataset.mode=mode;return x;});globalThis.document={getElementById:el,createElement:()=>new E(),querySelectorAll:()=>btns};await import("../../docs/demos/excel-countifs-day-boundary-lab/app.mjs");test("初期と各モードの件数・行描画",()=>{assert.equal(el("count").textContent,"1件");for(let i=0;i<4;i++){btns[i].fire("click");assert.equal(el("count").textContent,[1,3,4,5][i]+"件");assert.equal(el("rows").children.length,6);}});

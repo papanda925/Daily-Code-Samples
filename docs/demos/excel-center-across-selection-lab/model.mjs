@@ -1,0 +1,1 @@
+export function layout(mode){if(!["normal","across","merged"].includes(mode))throw new Error("mode");return {mode,renderAcross:mode!=="normal",logical:mode==="merged"?1:4,value:"A1：売上集計",message:mode==="merged"?"見た目の中央に加えて、結合範囲が一つできました。":mode==="across"?"文字は中央に見えても、A1:D1は独立したままです。":"文字はA1に置き、残りは空欄です。"};}

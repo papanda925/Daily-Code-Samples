@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";
+class E{constructor(){this.value="";this.textContent="";this.children=[];this.h={};this.attributes={};this.hidden=false;this.dataset={};}append(...v){this.children.push(...v);}replaceChildren(){this.children=[];}addEventListener(k,v){this.h[k]=v;}setAttribute(k,v){this.attributes[k]=v;}fire(k){this.h[k]?.();}}
+const map=new Map();const el=id=>{if(!map.has(id))map.set(id,new E());return map.get(id);};
+globalThis.document={getElementById:el,createElement:()=>new E()};el("delim").value="tab";await import("../../docs/demos/word-text-to-table-lab/app.mjs");test("サンプルと区切り変更で行・列が変わる",()=>{assert.equal(el("count").textContent,"4行 × 3列");el("spaces").fire("click");assert.equal(el("count").textContent,"4行 × 1列");el("comma").fire("click");el("delim").value="comma";el("convert").fire("click");assert.equal(el("count").textContent,"4行 × 3列");});

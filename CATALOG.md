@@ -5,6 +5,10 @@
 - [AIゲーム制作スキル 基本のキ（連載の教材）](docs/guides/ai-game-skill-basics/README.md)
 
 ## 一般記事の体験教材
+
+- [Excelの名前定義：ブックとシート](office/excel-name-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-name-scope-lab/)
+- [Wordの表：行の分割と高さ](office/word-table-row-pagination-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-table-row-pagination-lab/)
+- [Wordの目次：F9と更新範囲](office/word-field-update-f9-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-field-update-f9-lab/)
 - [Wordの文字数：数える範囲と空白](office/word-character-count-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-character-count-scope-lab/)
 - [Excelのセル内改行：SUBSTITUTEとCLEAN](office/excel-cell-linebreak-clean-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-cell-linebreak-clean-lab/)
 - [Excelの入力規則：貼り付け後の不正値を点検](office/excel-validation-circle-audit-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-validation-circle-audit-lab/)

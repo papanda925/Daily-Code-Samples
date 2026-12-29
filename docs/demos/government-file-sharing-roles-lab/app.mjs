@@ -1,0 +1,2 @@
+import {assess} from "./model.mjs";
+const $=id=>document.getElementById(id);export function render(){const result=assess(...["access","version","leak"].map(x=>$(x).checked));const out=$("result");out.replaceChildren();for(const [k,v] of Object.entries(result)){const box=document.createElement("div");box.className="card";const label=document.createElement("b");label.textContent=k;const detail=document.createElement("p");detail.textContent=v;box.append(label,detail);out.append(box);}}$("run").addEventListener("click",render);render();

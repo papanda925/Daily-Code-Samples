@@ -9,3 +9,11 @@ JavaScriptを有効にして、Aを開始→Bを開始→Aを終了します。�
 架空の状態表示のみ。外部通信、永続化、実アカウントはありません。Node.js v24.24.0の模擬キュー・代替DOMで7シナリオを確認。実ブラウザー、実Web Locks、別タブ間の動作は未確認です。
 
 保存先：`docs/demos/web-locks-tab-work-queue/index.html` と `web/web-locks-tab-work-queue/README.md`。
+
+## 比較教材の見方
+
+画面の1〜3を順に読み、Aが保持中のBの待機、終了・取消、その後に同じ初期値10のロックなし（11）と順番実行（12）を比較します。比較部分は純粋な計算模型で、実Web Locks APIの実測とは別です。
+
+- `makeModel` は一ページ内の模擬キュー。 `start` は実APIまたは模擬の申請、`stop` は待ち取消または保持終了。
+- `compareCounter` は読み取り・書き込みの順番を整数で模型化。実データを変更しません。
+- `node web/web-locks-tab-work-queue/test-live.mjs` で模擬DOMとキュー・比較を検査。

@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;background:#edf4f9;color:#18364d;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.2}.tag{background:#d7e9f7;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.panel{padding:clamp(.8rem,4vw,1.4rem);border-radius:1.05rem;background:#fff;box-shadow:0 .5rem 1.8rem #23465f20}.grid{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-top:.7rem}.card{padding:.65rem;border:1px solid #a7c1d1;border-radius:.65rem;background:#eef6fb}.card h2{font-size:1.12rem;margin:.1rem 0}.buttons{display:flex;gap:.4rem;flex-wrap:wrap}button{font:inherit;min-height:48px;padding:.4rem .55rem;border:2px solid #285d79;border-radius:.55rem;background:white;color:#214f6a}button:focus-visible{outline:3px solid #a84316;outline-offset:2px}button:disabled{color:#566f80;border-color:#a3bac9;background:#eef2f5}[hidden]{display:none!important}
 </style>
 <main><p><span class="tag">Daily Code · JavaScript</span></p><h1>同じ作業は、どちらのタブが先？</h1><p>架空の「控えの件数を整える作業」を、同じ名前のロックで順番待ちさせます。ファイルもデータも変更しません。</p>
-<section class="panel" aria-label="二つの作業の順番待ち">
+<section class="panel" aria-label="操作の目的"><h2>1. 何を試す？</h2><p><strong>目的：</strong>二つの処理が同じデータを更新するとき、順番待ちによって古い値で上書きする問題をどう避けるか説明できるようにする。</p><ol><li>Aを開始します。Aが作業中になるのを確認。</li><li>Bを開始し、Bが待機中と表示されるか見ます。</li><li>Aを終了すると、Bが作業中へ進みます。待機中にBを取り消す実験もできます。</li></ol><p>8秒の自動終了があるので、待機を見るには続けて押します。状態を見失ったら、先に実APIか模擬かを確認してください。</p></section><section class="panel" aria-label="二つの作業の順番待ち"><h2>2. 二つの作業で順番待ちを試す</h2>
 <p id="mode">JavaScriptを有効にすると順番待ちを試せます。</p>
 <button type="button" id="switch" hidden>実API／模擬を切り替える</button>
 <div class="grid">
@@ -15,9 +15,10 @@
 </div>
 <p>先にAを、続いてBを押し、Aを終了します。実APIで別タブを試すなら、同じURLを別タブでも開き、片方でA、もう片方でBを押します。各タブには自分の操作だけが表示されます。</p>
 <p>作業は開始後およそ8秒で終了する設定です。端末の都合でタイマーが遅れることがあります。模擬はこのページ内だけ有効です。</p>
-</section></main>
+</section><section class="panel"><h2>3. 同じ入力で、ロックなし・ありを比べる</h2><p>ここは実APIとは別の計算模型です。最初の件数は10。AもBも1件追加します。最終的に12になると予想してから、比較ボタンを押します。</p><button id="compare" type="button">二つの処理の結果を比べる</button><div class="grid"><article class="card"><h3>ロックなし</h3><p id="without">未計算</p></article><article class="card"><h3>順番に実行</h3><p id="with">未計算</p></article></div><p id="why" role="status">比較前です。</p><p>上の実験ではロック名を共有する処理を待たせました。実際の共有台帳を別の端末から更新する場合は、サーバー側での制御も必要です。Web Locksだけでは別端末の更新は止まりません。</p><h3>次に試す</h3><p>同じページを別タブで開き、実APIと表示されている場合にだけAとBを押してみてください。別タブでは相手のボタンや表示は共有しません。模擬モードはページ内のみなので、別タブの待機は再現しません。</p></section></main>
 <script>
 "use strict";
+function compareCounter(initial){const a=initial,b=initial;let without=a+1;without=b+1;let withLock=initial+1;withLock=withLock+1;return {without,withLock};}
 const label="papanda-daily-code-web-locks-fake-counter-v1";
 function makeModel(){
  let held=false;
@@ -45,6 +46,7 @@ function makeModel(){
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
  const canNative=globalThis.isSecureContext&&typeof navigator.locks?.request==="function";
+ $("compare").addEventListener("click",()=>{const r=compareCounter(10);$("without").textContent="AもBも10を読む → 11と11を書き込む → 最終 "+r.without;$("with").textContent="Aが10を読み11を書く → Bが11を読み12を書く → 最終 "+r.withLock;$("why").textContent="同じ1件追加でも、古い値を読んだ処理が後から上書きすると1件消えます。読み取りから書き込みまで同じロックで囲むと、この模型では12件になります。";});
  const model=makeModel(), toggle=$("switch");
  const records={a:null,b:null};
  let native=!!canNative;

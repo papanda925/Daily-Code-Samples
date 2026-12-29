@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [暗号化の鍵と閲覧権限を見分ける](concepts/envelope-encryption-shared-folder-keys-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/envelope-encryption-shared-folder-keys-lab/)
+
 - [共有ファイルの調査を分担する](concepts/government-file-sharing-roles-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/government-file-sharing-roles-lab/)
 
 - [Excelの名前定義：ブックとシート](office/excel-name-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-name-scope-lab/)

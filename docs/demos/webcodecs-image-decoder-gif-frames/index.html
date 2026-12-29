@@ -5,8 +5,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf4fa;color:#173c50;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.2}.tag{background:#d4edf1;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.panel{background:white;border-radius:1rem;padding:clamp(.85rem,4vw,1.5rem);box-shadow:0 .5rem 1.7rem #244e6120}.buttons{display:flex;gap:.48rem;flex-wrap:wrap;margin:.55rem 0}button{min-height:48px;font:inherit;color:#174c61;border:2px solid #285e73;border-radius:.55rem;padding:.45rem .6rem;background:#fff}button[aria-pressed=true]{background:#174c61;color:#fff}button:focus-visible{outline:3px solid #a74619;outline-offset:3px}button:disabled{background:#edf2f4;color:#516a79;border-color:#91a7b2}canvas{display:block;width:min(100%,22rem);height:auto;image-rendering:pixelated;border-radius:.5rem;background:#e2f0f0}output{font-weight:700}
 </style>
-<main><p><span class="tag">Daily Code · JavaScript</span></p><h1>動くGIFの「2コマ目」だけを見る</h1><p>四角が左・中央・右へ進む、架空の3コマを使います。自動では再生せず、見たいコマを選びます。</p>
-<section class="panel" aria-label="GIFフレームの比較">
+<main><p><span class="tag">Daily Code · JavaScript</span></p><h1>動くGIFの「2コマ目」だけを見る</h1><p><strong>目的：</strong>GIFから見たいコマだけを番号で取り出す仕組みと、復号と模擬表示の違いを理解する。</p><section class="panel"><h2>1. まず何を試す？</h2><ol><li>「2コマ目」を押す。中央の四角と <code>frameIndex=1</code> を見ます。</li><li>「3コマ目」「1コマ目」を順に押す。待ち時間なしで位置が変わることを確かめます。</li><li>実APIボタンが使えたら、同じ2コマ目のまま切り替え、状態ラベルを比べます。</li></ol><p>人は1から、APIは0から数えます。1コマ目→0、2コマ目→1、3コマ目→2。</p></section>
+<section class="panel" aria-label="GIFフレームの比較"><h2>2. コマ番号を選ぶ</h2><p>現在の表示方式と選んだ番号は別々に表示されます。実APIを押して失敗しても、選んだ番号は保ちます。</p>
 <button type="button" id="mode" disabled>実APIを試す／模擬に戻す</button>
 <p id="status" role="status">JavaScriptを有効にすると比較できます。</p>
 <div class="buttons" id="frames">
@@ -17,7 +17,7 @@
 <canvas id="canvas" width="48" height="32" role="img" aria-label="選んだコマの見本">表示できない場合は、下のコマ番号と位置の説明を参照してください。</canvas>
 <p><output id="description">未表示</output></p>
 <p>実APIは同梱したGIFのコマを復号します。模擬は位置の見本をCanvasに描くだけで、GIFを読みません。</p>
-</section></main>
+</section><section class="panel"><h2>3. 結果は何を意味する？</h2><p><strong>模擬：</strong>Canvasに決められた位置の四角を描くだけ。GIFの読み込み成功を証明しません。</p><p><strong>実API：</strong>同梱GIFを復号し、取り出した画像を描きます。番号と位置が一致するかを見ます。</p><h2>4. 実APIが使えないとき</h2><p>ブラウザー、HTTPS、安全なコンテキスト、GIF形式の対応が必要です。灰色のボタンや失敗の表示は故障の断定ではありません。模擬で番号の考え方を学べます。</p><p>次は中央のコマを選び直し、実APIと模擬の状態ラベルをもう一度比較しましょう。</p></section></main>
 <script>
 "use strict";
 const MIME="image/gif";

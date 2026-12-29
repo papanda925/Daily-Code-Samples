@@ -1,0 +1,1 @@
+export function total(item,count){const price={paper:120,case:300};if(!Object.hasOwn(price,item)||!Number.isInteger(count)||count<1||count>5)return null;return price[item]*count}

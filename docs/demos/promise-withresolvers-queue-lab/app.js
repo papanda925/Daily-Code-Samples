@@ -11,21 +11,24 @@ function append(message) {
   log.append(line);
 }
 async function run() {
+  if(button.disabled)return;
   log.replaceChildren();
-  button.disabled = true; // 二重実行による混乱を防ぐ
+  const status=document.querySelector("#status");status.textContent="準備中";
+  button.disabled = true;delayInput.disabled=true;failInput.disabled=true; // 二重実行による混乱を防ぐ
   let timer;
   try {
     if (typeof Promise.withResolvers !== "function") {
       throw new Error("このブラウザーはPromise.withResolvers()に未対応です");
     }
     const delay = Number(delayInput.value);
-    if (!Number.isInteger(delay) || delay < 0 || delay > 3000) {
+    if (delayInput.value.trim()==="" || !Number.isInteger(delay) || delay < 0 || delay > 3000) {
       throw new Error("待ち時間は0〜3000の整数を入力してください");
     }
+    const willFail=failInput.checked;
     const { promise, resolve, reject } = Promise.withResolvers();
-    append("1. Promise作成：まだ保留中");
+    append("1. Promise作成：まだ保留中");status.textContent="保留中（完了通知を待つ）";
     timer = setTimeout(() => {
-      if (failInput.checked) {
+      if (willFail) {
         append("2. rejectを呼び出し");
         reject(new Error("架空の処理が失敗しました"));
       } else {
@@ -35,12 +38,12 @@ async function run() {
     }, delay);
     // await はPromiseの確定まで待機し、失敗時はcatchへ進む。
     const result = await promise;
-    append("3. 成功：" + result);
+    append("3. 成功：" + result);status.textContent="成功（fulfilled）";
   } catch (error) {
-    append("3. 失敗：" + error.message);
+    append("3. 失敗：" + error.message);status.textContent=timer===undefined?"開始できません":"失敗（rejected）";
   } finally {
     clearTimeout(timer); // 例外発生時もタイマーを後始末
-    button.disabled = false;
+    button.disabled = false;delayInput.disabled=false;failInput.disabled=false;
   }
 }
 button.addEventListener("click", run);

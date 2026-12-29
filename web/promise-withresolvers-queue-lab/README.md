@@ -12,12 +12,12 @@ JavaScriptの非同期処理を初めて学ぶ方向けに、Promiseを作る場
 
 ## 手順と期待結果
 1. 待ち時間を初期値500のまま「処理を開始」を押す。
-2. 「1. Promise作成：まだ保留中」→「2. resolveを呼び出し」→「3. 成功：架空の処理が完了しました」の順に表示される設計です。
+2. 「1. Promise作成：まだ保留中」→「2. resolveを呼び出し」→「3. 成功：架空の処理が完了しました」の順に表示されます。上部の状態欄で保留・成功・失敗も確認できます。
 3. 「失敗させる」にチェックして再実行すると、2番目がreject、3番目が失敗の表示になります。
 4. 待ち時間を1000に変更し、表示順は同じで待機が長くなることを比較します。入力を4000にするとエラーを表示します。
 
 ## 仕組み
-`Promise.withResolvers()`は`{promise, resolve, reject}`を返します。`resolve`で成功、`reject`で失敗を通知し、`await promise`が結果を待ちます。教材は`setTimeout`で架空の完了通知を作ります。実際のネットワーク処理ではありません。例外時も`finally`でタイマーを片付け、ボタンを再び押せるようにします。
+`Promise.withResolvers()`は`{promise, resolve, reject}`を返します。`resolve`で成功、`reject`で失敗を通知し、`await promise`が結果を待ちます。教材は`setTimeout`で架空の完了通知を作ります。実際のネットワーク処理ではありません。例外時も`finally`でタイマーを片付け、ボタンと入力欄を再び操作できるようにします。開始時に失敗フラグを保存するので、実行途中の条件変更で結果が変わらない構造です。
 
 ## うまくいかないとき
 - `Promise.withResolvers is not a function`：対応ブラウザーを確認。未対応環境では従来の`new Promise((resolve,reject)=>...)`を使います。
@@ -26,9 +26,7 @@ JavaScriptの非同期処理を初めて学ぶ方向けに、Promiseを作る場
 - 失敗表示が出る：チェックボックスを外して再実行します。
 
 ## 安全・検証・出典
-入力は架空の待ち時間と成功/失敗フラグのみ。通信・永続保存・個人情報・外部依存はありません。2026-11-22にコードを作成。Node.js構文/ロジック検査と実ブラウザー操作、Pages到達は別に記録し、未実施をPASSとしません。
+入力は架空の待ち時間と成功/失敗フラグのみ。通信・永続保存・個人情報・外部依存はありません。実APIと簡易DOMによる検査は `node web/promise-withresolvers-queue-lab/test.cjs` で実行できます。実ブラウザー表示とPages到達は未確認です。
 - [ECMAScript Promise.withResolvers](https://tc39.es/ecma262/#sec-promise.withresolvers)
 - [MDN Promise.withResolvers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/withResolvers)
 
-## 対応記事
-記事ID：`20261123-04`。記事は考え方と最小コード、GitHub教材はボタン・ログ・失敗切替を含む完全版です。

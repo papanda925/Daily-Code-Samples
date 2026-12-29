@@ -1,0 +1,1 @@
+export function compare(a,b){return {ordinary:a.toUpperCase()===b.toUpperCase(),exact:a===b,len:[a.length,b.length]}};

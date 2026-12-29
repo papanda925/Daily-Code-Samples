@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [通話の修正と実際の通話結果を分ける](concepts/windows-phone-link-update-check-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-phone-link-update-check-lab/)
+
 - [荷受け帳と正式登録を照合する練習](concepts/logistics-receipt-reconciliation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/logistics-receipt-reconciliation-lab/)
 
 - [暗号化の鍵と閲覧権限を見分ける](concepts/envelope-encryption-shared-folder-keys-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/envelope-encryption-shared-folder-keys-lab/)

@@ -15,6 +15,8 @@ https://papanda925.github.io/Daily-Code-Samples/demos/urlsearchparams-stable-sor
 3. 変更後は `a=1&tag=red&tag=blue&tag=green&z=9`。tag値は red→blue→green の順を保ちます。
 4. 入力を `b=2&a=1&b=3` に変え、`a=1&b=2&b=3` になることを観察します。
 
+2列のカードは、解析後のキーと値を表示します。入力順を配列へ退避し、同じオブジェクトを `sort()` で変更して比較します。ボタン「tagの値順を変える」で、同じ名前でも値は入力順を保つことが分かります。「空白とプラスの違い」は復号と再符号化であり、ソートとは別の動作です。
+
 ## 仕組みと1か所変更
 
 `URLSearchParams` は重複キーを保持するリストです。`sort()` はキーをUTF-16コード単位順に**安定ソート**します。値でソートするものではありません。`get("tag")` は最初の値だけ、`getAll("tag")` は全値を順に返します。
@@ -30,11 +32,11 @@ https://papanda925.github.io/Daily-Code-Samples/demos/urlsearchparams-stable-sor
 
 ## 安全・検証・応用
 
-架空の文字列のみをブラウザー内で処理し、送信・保存・外部ライブラリはありません。Node.jsでの単体テストは別途実施し、ブラウザー実操作とPages到達は未確認です。署名付きURLや認証クエリを安易に並べ替えると署名が壊れることがあります。キャッシュキーや検索条件の正規化では、重複キーと値の順番が業務上意味を持つか確認してください。
+架空の文字列のみをブラウザー内で処理し、送信・保存・外部ライブラリはありません。Node.jsでの実APIテストと画面操作の簡易DOM検査を実行できます。`node web/urlsearchparams-stable-sort-lab/test.cjs` と `node web/urlsearchparams-stable-sort-lab/ui-test.cjs` を使います。ブラウザー実操作とPages到達は未確認です。署名付きURLや認証クエリを安易に並べ替えると署名が壊れることがあります。キャッシュキーや検索条件の正規化では、重複キーと値の順番が業務上意味を持つか確認してください。
 
 公式資料:
 - https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/sort
 - https://url.spec.whatwg.org/#dom-urlsearchparams-sort
 - https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/getAll
 
-対応ブログ記事ID: 20261122-06（公開URLはWordPress GET後に確定）。
+

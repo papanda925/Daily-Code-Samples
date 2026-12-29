@@ -6,6 +6,8 @@
 
 教材フォルダーで `python -m http.server 8000 --bind 127.0.0.1`、ブラウザーで `http://127.0.0.1:8000/` を開きます。終了時は Ctrl+C。**短い輪郭を省く**を押し、7→3のpath数と元画像・出力を比べます。外部CDN・入力画像・外部通信・保存は使いません。
 
+画面内に目的・番号付き操作・結果の理由を置きました。四すみの点を残したい場合と不要な場合を比べてください。
+
 ## 固定配布物
 
 [作者の公式README](https://github.com/jankovicsandras/imagetracerjs/blob/cb0c84a309df5e75614d3b5166cdc77a56f12a98/README.md)でブラウザー向けに指定され、公式package.jsonのmainでもある `imagetracer_v1.2.6.js` を作者GitHubの固定コミットから無改変で同梱。[Unlicense原文](https://github.com/jankovicsandras/imagetracerjs/blob/cb0c84a309df5e75614d3b5166cdc77a56f12a98/LICENSE)も同梱。GitHubのGit blobとNodeで再計算したGit blobが一致。npm tarballとraw URLはこの環境のタイムアウトにより比較していません。

@@ -30,9 +30,11 @@ if(typeof document!=="undefined"){
        result.hidden=false;
        status.textContent=`pathomit=${omit} ／ SVGのpath要素：${loop.paths}個。元の画素は同じです。`;
        button.setAttribute("aria-pressed",String(clean));
+       button.textContent=clean?"短い輪郭を残す":"短い輪郭を省く";
+       $("reason").textContent=clean?"短い点列の輪郭を省きました。四すみの点が必要なら残す設定を選びます。":"短い輪郭も残しました。四すみの点と札の主な形を確認できます。";
      }
      render(false);button.hidden=false;
      button.addEventListener("click",()=>render(button.getAttribute("aria-pressed")!=="true"));
-   }else status.textContent="同梱のImageTracerJSを読み込めなかったため、元の画素だけを表示します。";
+   }else {status.textContent="同梱のImageTracerJSを読み込めなかったため、元の画素だけを表示します。";$("reason").textContent="SVGの比較は未実施です。";}
  }
 }

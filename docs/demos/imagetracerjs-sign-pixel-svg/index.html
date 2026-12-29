@@ -5,8 +5,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf4f6;color:#183e49;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.45rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.2}.tag{background:#d6eced;padding:.3rem .7rem;border-radius:1rem;font-weight:700}.panel{background:#fff;border-radius:1rem;padding:clamp(.85rem,4vw,1.4rem);box-shadow:0 .5rem 1.7rem #1f4e5b21}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.6rem 0}.grid article{border:1px solid #abc3cb;border-radius:.65rem;padding:.45rem}.grid h2{font-size:1rem;margin:.12rem 0}.grid canvas,.grid img{display:block;width:100%;height:auto;border-radius:.45rem}.grid canvas{image-rendering:pixelated}button{font:inherit;min-height:48px;padding:.45rem .6rem;border:2px solid #1d5868;border-radius:.6rem;background:white;color:#184e5e}button[aria-pressed=true]{color:white;background:#1d5868}button:focus-visible{outline:3px solid #a44319;outline-offset:3px}[hidden]{display:none!important}
 </style>
-<main><p><span class="tag">Daily Code · ImageTracerJS</span></p><h1>案内札の画素をSVGの形に変える</h1><p>原画の画素を変えず、右のSVGに短い輪郭を残すか省くかを比べます。画像をアップロードする必要はありません。</p>
-<section class="panel" aria-label="ラスターとSVGの比較">
+<main><p><span class="tag">Daily Code · ImageTracerJS</span></p><h1>案内札の画素をSVGの形に変える</h1><p><strong>目的：</strong>画素と輪郭の違いを理解し、小さな形を残すか省くかを判断できるようにする。</p><section class="panel"><h2>1. 試す順番</h2><ol><li>左右の札と四すみの小さな点を見比べる。</li><li>「短い輪郭を省く」を押す。左はそのまま、右の点とpath数がどう変わるか見る。</li><li>「短い輪郭を残す」に戻す。同じ画像を二通りに変換していることを確かめる。</li></ol><p>画像のアップロードは不要です。点が大切な目印だとしたら、どちらがよいでしょうか。</p></section>
+<section class="panel" aria-label="ラスターとSVGの比較"><h2>2. 同じ原画を比較</h2>
 <button id="toggle" type="button" aria-pressed="false" hidden>短い輪郭を省く</button>
 <p id="status" role="status">この教材は同梱のJavaScriptを使います。</p>
 <div class="grid">
@@ -14,5 +14,5 @@
  <article><h2>ImageTracerJSのSVG</h2><img id="result" width="240" height="160" alt="同じ案内札の輪郭をSVGに変換した見本" hidden></article>
 </div>
 <p>左は画素を拡大した見本、右は輪郭に置き換えた結果です。SVGのpath数は、元の画素数や画像のファイルサイズではありません。</p>
-</section></main>
+<p id="reason" aria-live="polite">まだ変換していません。</p></section><section class="panel"><h2>3. 結果の意味</h2><p>pathomitは輪郭を構成する点列の長さのしきい値です。画素の面積を消す指定ではありません。短い輪郭を省くと点がなくなる一方、必要な記号まで消える場合があります。</p><p>path数が少ないことと、見やすさやファイル容量が小さいことは別です。札だけを残す目的と、四すみの点を残す目的で判断を変えます。</p><h2>4. SVGが出ない場合</h2><p>同梱スクリプトが読み込めない場合は元画像だけが表示されます。途中の値を推測せず、教材のREADMEで起動方法を確認してください。</p></section></main>
 <script src="vendor/imagetracer_v1.2.6.js"></script><script src="app.js"></script></html>

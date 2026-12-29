@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [固定ルールと今回の記録を分ける](concepts/fixed-prompt-prefix-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/fixed-prompt-prefix-lab/)
+
 - [相談件数の読み方](concepts/ipa-consultation-counts-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ipa-consultation-counts-lab/)
 
 - [採点AIの順序バイアス点検](concepts/llm-judge-position-bias-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/llm-judge-position-bias-lab/)

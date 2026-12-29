@@ -1,0 +1,8 @@
+import fs from "node:fs";import assert from "node:assert/strict";import vm from "node:vm";
+const html=fs.readFileSync(new URL("../../docs/demos/chat-new-messages-hold-position/index.html",import.meta.url),"utf8"),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const make=(name)=>({name,events:{},attrs:{},children:[],textContent:"",scrollTop:120,clientTop:1,addEventListener(n,f){this.events[n]=f},setAttribute(k,v){this.attrs[k]=v},append(...args){for(const x of args){if(x.name==="fragment")this.children.push(...x.children);else this.children.push(x)}},getBoundingClientRect(){return {top:name==="pane"?10:230}},focus(o){this.focused=o}});
+const nodes={};let n=id=>nodes[id]??=make(id);const document={getElementById:n,createDocumentFragment:()=>make("fragment"),createElement:make};vm.runInNewContext(script,{document});
+assert.equal(n("pending-count").textContent,"0");n("open").events.click();assert.equal(n("messages").children.length,0);
+n("add").events.click();n("add").events.click();assert.equal(n("pending-count").textContent,"2");assert.equal(n("messages").children.length,0);assert.equal(n("pane").scrollTop,120);assert.equal(n("shown-count").textContent,"0");
+n("open").events.click();assert.equal(n("messages").children.length,2);assert.equal(n("pending-count").textContent,"0");assert.equal(n("shown-count").textContent,"2");assert.equal(n("pane").scrollTop,331);assert.equal(n("messages").children[0].focused.preventScroll,true);
+n("add").events.click();assert.equal(n("pending-count").textContent,"1");assert.equal(n("shown-count").textContent,"2");console.log("13 assertions passed");

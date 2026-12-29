@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [病院BCP訓練：割合の分母を選ぶ](concepts/hospital-bcp-denominator-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/hospital-bcp-denominator-lab/)
+
 - [固定ルールと今回の記録を分ける](concepts/fixed-prompt-prefix-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/fixed-prompt-prefix-lab/)
 
 - [相談件数の読み方](concepts/ipa-consultation-counts-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ipa-consultation-counts-lab/)

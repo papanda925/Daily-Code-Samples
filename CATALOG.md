@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [荷受け帳と正式登録を照合する練習](concepts/logistics-receipt-reconciliation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/logistics-receipt-reconciliation-lab/)
+
 - [暗号化の鍵と閲覧権限を見分ける](concepts/envelope-encryption-shared-folder-keys-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/envelope-encryption-shared-folder-keys-lab/)
 
 - [共有ファイルの調査を分担する](concepts/government-file-sharing-roles-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/government-file-sharing-roles-lab/)

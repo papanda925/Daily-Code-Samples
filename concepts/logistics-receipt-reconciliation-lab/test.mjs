@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";import {cases,decide,summarize} from "../../docs/demos/logistics-receipt-reconciliation-lab/model.mjs";
+assert.deepEqual(cases.map(decide),["新規登録","既存IDへ対応","保留"]);
+assert.equal(decide({...cases[0],confirmed:false}),"保留");
+assert.equal(decide({...cases[1],confirmed:false}),"保留");
+assert.deepEqual(summarize(cases.map(decide)),{correct:true,unanswered:0,newCount:1,existing:1,held:1});
+assert.equal(summarize(["新規登録","新規登録","保留"]).correct,false);
+assert.equal(summarize(["","",""]).unanswered,3);
+const nodes=new Map(), el=()=>({value:"",textContent:"",events:{},addEventListener(n,f){this.events[n]=f},focus(){this.focused=true}});
+const selects=[el(),el(),el()];globalThis.document={querySelectorAll:()=>selects,querySelector(k){if(!nodes.has(k))nodes.set(k,el());return nodes.get(k)}};
+await import("../../docs/demos/logistics-receipt-reconciliation-lab/app.mjs");
+assert.match(nodes.get("#result").textContent,/あと3件/);
+selects.forEach((x,i)=>{x.value=decide(cases[i]);x.events.change()});
+assert.match(nodes.get("#result").textContent,/正解/);
+nodes.get("#reset").events.click();assert.equal(selects[0].value,"");assert.equal(selects[0].focused,true);assert.match(nodes.get("#result").textContent,/あと3件/);
+console.log("11 assertions passed");

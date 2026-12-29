@@ -8,3 +8,5 @@
 
 模擬DOM9条件・静的1条件で確認しました。実ブラウザーの検索、beforematch発火、公開URLは未確認です。JavaScriptが動かない場合は説明を表示します。
 
+
+両方を閉じるボタンと状態表示で比較をやり直せます。実際のJavaScriptを模擬DOMで検査：`node web/html-hidden-until-found-floor-info/test-live.mjs`。模擬イベントと実際のページ内検索は区別します。

@@ -3,18 +3,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>折り畳んだ案内をページ内検索で探す</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#193b34;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.8rem,4vw,2.4rem)}h1{font-size:clamp(1.45rem,5vw,2.4rem);line-height:1.2}.tag{border-radius:1rem;background:#d2e9df;padding:.25rem .65rem;font-weight:700}.card{background:white;border-radius:1rem;padding:clamp(.75rem,4vw,1.25rem);box-shadow:0 .45rem 1.2rem #20473515;margin:.7rem 0}.card h2{font-size:1.2rem;margin:.1rem 0}button{min-height:48px;padding:.45rem .7rem;border:2px solid #225848;border-radius:.6rem;background:white;color:#16483b;font:inherit}button:focus-visible{outline:3px solid #a74719;outline-offset:3px}button[hidden]{display:none!important}.inner{margin:.55rem 0 0;border-inline-start:.3rem solid #347b63;background:#edf7f1;padding:.4rem .65rem}.status{margin:.35rem 0}
+*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#193b34;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:44rem;margin:auto;padding:clamp(.8rem,4vw,2.4rem)}h1{font-size:clamp(1.45rem,5vw,2.4rem);line-height:1.2}.tag{border-radius:1rem;background:#d2e9df;padding:.25rem .65rem;font-weight:700}.card{background:white;border-radius:1rem;padding:clamp(.75rem,4vw,1.25rem);box-shadow:0 .45rem 1.2rem #20473515;margin:.7rem 0}.card h2{font-size:1.2rem;margin:.1rem 0}button{min-height:48px;padding:.45rem .7rem;border:2px solid #225848;border-radius:.6rem;background:white;color:#16483b;font:inherit}button:focus-visible{outline:3px solid #a74719;outline-offset:3px}button[hidden]{display:none!important}.inner{margin:.55rem 0 0;border-inline-start:.3rem solid #347b63;background:#edf7f1;padding:.4rem .65rem}.status{margin:.35rem 0;padding:.5rem;border-radius:.5rem;background:#edf1f5}.status[data-open=true]{background:#e5f7ec;color:#153a24}.status[data-open=false]{background:#fff0d5;color:#572b07}
 </style>
 <main><p><span class="tag">Daily Code · HTML</span></p><h1>たたんだ案内は、検索で見つかる？</h1><p>ブラウザーのページ内検索で「すみれ 受付」の空白を抜いた語を探します。見つからないときも、各ボタンで説明を読めます。</p>
-<p id="support">JavaScriptを使えない場合は説明を開いたままにします。</p>
+<p><strong>目的：</strong>折り畳んだ説明が、検索で見つかる設定と手で開く設定の違いを確かめます。</p><ol><li>両方の状態が「閉じています」になることを確認。</li><li>Ctrl+F（MacではCommand+F、スマホはページ内検索）で上の語を検索。</li><li>開いたカードの状態と、開かなかったカードを比較。</li></ol><button id="reset" type="button" hidden>両方を閉じて試し直す</button><p id="support">JavaScriptを使えない場合は説明を開いたままにします。</p>
 <section class="card" aria-labelledby="until-title"><h2 id="until-title">検索で開ける設定</h2>
 <button id="until-toggle" type="button" hidden aria-controls="until-body" aria-expanded="true">説明を閉じる</button>
-<p id="until-status" class="status">説明を表示しています。</p>
+<p id="until-status" class="status" role="status">説明を表示しています。</p>
 <div id="until-body"><p class="inner"><strong>すみれ受付</strong>は、架空の案内カウンターです。文具の貸し出し場所を案内します。</p></div>
 </section>
 <section class="card" aria-labelledby="plain-title"><h2 id="plain-title">普通に隠す設定</h2>
 <button id="plain-toggle" type="button" hidden aria-controls="plain-body" aria-expanded="true">説明を閉じる</button>
-<p id="plain-status" class="status">説明を表示しています。</p>
+<p id="plain-status" class="status" role="status">説明を表示しています。</p>
 <div id="plain-body"><p class="inner"><strong>すみれ受付</strong>の予備カウンターです。見学カードの見本を置いています。</p></div>
 </section></main>
 <script>
@@ -26,9 +26,11 @@ if(typeof document!=="undefined"){
    function refresh(reason){
      const open=!body.hasAttribute("hidden");
      button.setAttribute("aria-expanded",String(open));
+     status.dataset.open=String(open);
      button.textContent=open?"説明を閉じる":"説明を開く";
      status.textContent=reason||(open?"説明は開いています。":"説明は閉じています。");
    }
+   // 閉じる属性の値だけを変える。ブラウザーの検索自体は実装しない。
    function close(){
      body.setAttribute("hidden",attribute);refresh();
    }
@@ -44,9 +46,10 @@ if(typeof document!=="undefined"){
        },0);
      });
    }
-   close();button.hidden=false;
+   close();button.hidden=false;return close;
  }
- install("until","until-found");install("plain","");
+ const closeUntil=install("until","until-found"),closePlain=install("plain","");
+ const reset=$("reset");reset.hidden=false;reset.addEventListener("click",()=>{closeUntil();closePlain()});
  $("support").textContent="onbeforematch" in document.documentElement
     ?"検索による自動表示は、ブラウザーのページ内検索で試せます。"
     :"このブラウザーでは自動表示の機能を検出できませんでした。見つからないときはボタンで開いてください。";

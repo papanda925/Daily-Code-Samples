@@ -9,7 +9,7 @@
 `toSorted()` 対応の現代的ブラウザー、JavaScript有効。ライブラリ、CDN、ログイン、APIキー、特別な権限は不要です。
 1. ライブデモを開き、入力 `10,2,7,2` を確認します。
 2. 「比較する」を押します。
-3. `original`、`sortedCopy`、`sortedInPlace`、`unchanged` を見比べます。
+3. 左側の元配列と新配列、右側の同一配列の操作前後をカードで見比べます。比較方法から昇順、降順、比較関数なしを選べます。
 4. `10,2,7,2` を `3,20,1` に変えて再実行します。
 ローカル実行ならリポジトリのルートで `python3 -m http.server 8000` を起動し、`http://127.0.0.1:8000/docs/demos/array-tosorted-nonmutating-lab/` を開きます。終了はCtrl+Cです。
 
@@ -32,10 +32,8 @@
 - `10,2` が `10,2` のままになる：ボタン操作と比較関数の有無を確認します。
 
 ## 安全・検証・出典
-架空数値のみをブラウザー内で扱い、通信、保存、権限要求、個人情報の収集はありません。外部ライブラリなし。コードの静的点検と期待値の論理確認を実施。実ブラウザー実行、Pages公開反映、各OSでの動作は未確認です。
+架空数値のみをブラウザー内で扱い、通信、保存、権限要求、個人情報の収集はありません。外部ライブラリなし。Node.jsで実際のAPIと入力検証を確認し、簡易DOMで画面操作の接続を確認するテストを用意しました。`node web/array-tosorted-nonmutating-lab/test.cjs` と `node web/array-tosorted-nonmutating-lab/ui-test.cjs` を実行してください。実ブラウザー実行、Pages公開反映、各OSでの動作は未確認です。
 - [MDN: Array.prototype.toSorted()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)
 - [MDN: Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
 - [ECMAScript: Array.prototype.toSorted](https://tc39.es/ecma262/#sec-array.prototype.tosorted)
 
-## ブログとの対応
-記事ID: `20261122-09`（WordPress公開URLは公開後のGET確認まで未確定）。記事は最小例と判断方法を説明し、この教材は入力検証と比較表示を備えた完全版です。

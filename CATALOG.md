@@ -5,6 +5,8 @@
 - [AIゲーム制作スキル 基本のキ（連載の教材）](docs/guides/ai-game-skill-basics/README.md)
 
 ## 一般記事の体験教材
+- [Wordの行番号：ページ・セクション・表](office/word-line-numbering-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-line-numbering-lab/)
+- [Excelの可視セル：非表示行を含むコピーと比較](office/excel-visible-cells-copy-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-visible-cells-copy-lab/)
 - [Excelのリンク解除：文字と数式を残せる？](office/excel-hyperlink-removal-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-hyperlink-removal-lab/)
 - [Excelの条件付き書式：赤と黄色の優先順位](office/excel-conditional-format-priority-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-conditional-format-priority-lab/)
 

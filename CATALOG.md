@@ -6,6 +6,7 @@
 
 ## 一般記事の体験教材
 
+- [HITL：AIと人間の判断を比べる](concepts/human-in-the-loop-review-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/human-in-the-loop-review-lab/)
 - [セキュリティ文書の読み分け](concepts/security-document-reading-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/security-document-reading-lab/)
 - [報告書の書式変更と内容照合](concepts/report-format-invariant-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/report-format-invariant-lab/)
 - [バックアップ復元と受注照合](concepts/backup-restore-reconciliation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/backup-restore-reconciliation-lab/)

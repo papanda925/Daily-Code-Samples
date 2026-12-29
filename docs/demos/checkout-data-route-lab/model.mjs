@@ -1,0 +1,2 @@
+const routes={redirect:{screen:"決済会社のページ",path:"購入者 → 決済会社",storeReceives:false},embedded:{screen:"店舗のページ内の決済会社の枠",path:"購入者 → 決済会社",storeReceives:false},merchant:{screen:"店舗のページ",path:"購入者 → 店舗 → 決済会社",storeReceives:true}};
+export function evaluate(mode,saved){if(!Object.hasOwn(routes,mode)||typeof saved!=="boolean")throw new Error("条件が不正");let r=routes[mode];return {...r,saving:saved&&r.storeReceives?"店舗に保存するという仮定":r.storeReceives?"店舗に保存しないという仮定":"この構成では店舗にカード情報を通さない",result:"注文情報と決済結果は店舗へ",judgment:r.storeReceives?"保存しない場合も、店を通過する":"このモデルでは店を通過しない"}}

@@ -115,7 +115,7 @@
 - [案件日と部門で、マニュアルの参照版を選ぶ](javascript/manual-effective-version/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/manual-effective-version/)
 - [条番号と原文の文字照合](javascript/prompt-citation-check/README.md)
 - [印刷受付の確認質問を決める教材](javascript/prompt-clarification-gate/README.md)
-- [深夜受付と空欄を、改訂後も同じ入力で試す](javascript/prompt-regression-night-intake/README.md)
+- [深夜受付と空欄を、改訂後も同じ入力で試す](javascript/prompt-regression-night-intake/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/prompt-regression-night-intake/)
 
 ### Web・ブラウザー
 

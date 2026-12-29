@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [電子入札：お知らせから提出条件を整理する](concepts/procurement-outage-notice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/procurement-outage-notice-lab/)
+
 - [学校異動時の権限照合](concepts/school-transfer-permission-ledger/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/school-transfer-permission-ledger/)
 
 - [行政報告の分母を比べる](concepts/ppc-report-denominator-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ppc-report-denominator-lab/)

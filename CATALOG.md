@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [オンライン診療：案内・認証・相互本人確認](concepts/telemedicine-invitation-check-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/telemedicine-invitation-check-lab/)
+
 - [通信障害：時間と人数の組み合わせ](concepts/telecom-incident-condition-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/telecom-incident-condition-lab/)
 
 - [電子入札：お知らせから提出条件を整理する](concepts/procurement-outage-notice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/procurement-outage-notice-lab/)

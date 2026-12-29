@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [期限付き承認を終了できるか確かめる](concepts/telecom-vendor-expiry-check-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/telecom-vendor-expiry-check-lab/)
+
 - [通話の修正と実際の通話結果を分ける](concepts/windows-phone-link-update-check-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-phone-link-update-check-lab/)
 
 - [荷受け帳と正式登録を照合する練習](concepts/logistics-receipt-reconciliation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/logistics-receipt-reconciliation-lab/)

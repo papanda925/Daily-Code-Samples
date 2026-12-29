@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [通信障害：時間と人数の組み合わせ](concepts/telecom-incident-condition-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/telecom-incident-condition-lab/)
+
 - [電子入札：お知らせから提出条件を整理する](concepts/procurement-outage-notice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/procurement-outage-notice-lab/)
 
 - [学校異動時の権限照合](concepts/school-transfer-permission-ledger/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/school-transfer-permission-ledger/)

@@ -1,0 +1,1 @@
+export function assess({restored,checked,approved}){if(!restored)return{status:"B社の機能復旧待ち",next:"A社を通じて技術的な復旧状況を確認。代替受付は合意済み手順に従う。"};if(!checked)return{status:"A社の未処理確認待ち",next:"B社の機能が戻っても、滞留した書類の確認が必要。"};if(!approved)return{status:"金融機関の再開判断待ち",next:"確認範囲と顧客への影響を業務責任者へ伝える。"};return{status:"模型の再開条件がそろった",next:"架空の三条件がそろった。実際の再開は契約と業務手順に従う。"}}

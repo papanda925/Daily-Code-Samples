@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [委託先と再委託先の復旧判断](concepts/third-party-recovery-handoff-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/third-party-recovery-handoff-lab/)
+
 - [HTML・CSS・JavaScriptの役割を比べる](concepts/html5-feature-map-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/html5-feature-map-lab/)
 
 - [共有PC：残った画面とログイン状態](concepts/shared-pc-logout-state-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/shared-pc-logout-state-lab/)

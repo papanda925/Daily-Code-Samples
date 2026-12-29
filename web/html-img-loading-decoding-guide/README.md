@@ -9,3 +9,5 @@
 Node.js v24.24.0で模擬DOM7条件とPNGヘッダーを確認。ネットワーク・復号・描画の実測およびPages表示は未確認です。
 
 予定配置：`docs/demos/html-img-loading-decoding-guide/index.html` と `web/html-img-loading-decoding-guide/README.md`。
+
+取得と復号の概念段階、操作前後の変更箇所、syncの例も追加。`node web/html-img-loading-decoding-guide/test-live.mjs` で属性とUI・PNGヘッダーを確認します。実時間の検査ではありません。

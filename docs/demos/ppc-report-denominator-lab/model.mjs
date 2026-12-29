@@ -1,0 +1,1 @@
+export const actual={national:248,local:2030,nationalPaper:151,localPaper:1382};export function measure(extra=0){return {ratio:(actual.local/actual.national).toFixed(1),national:(actual.nationalPaper/actual.national*100).toFixed(1),local:(actual.localPaper/(actual.local+extra)*100).toFixed(1),paper:actual.localPaper,total:actual.local+extra}}

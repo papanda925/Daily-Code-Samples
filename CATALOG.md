@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [行政報告の分母を比べる](concepts/ppc-report-denominator-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ppc-report-denominator-lab/)
+
 - [Copilot Codeの条件を読み分ける](concepts/copilot-code-eligibility-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/copilot-code-eligibility-lab/)
 
 - [電子カルテ復旧後の照合](concepts/ehr-downtime-reconciliation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ehr-downtime-reconciliation-lab/)

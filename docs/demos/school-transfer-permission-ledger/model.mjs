@@ -1,0 +1,1 @@
+export function inspect({group,direct,newSchool}){return [{label:"旧校グループ",done:group,reason:group?"解除の結果確認済み":"解除結果が未確認"},{label:"旧校の個別共有",done:direct,reason:direct?"解除の結果確認済み":"グループと別経路。個別の解除結果が必要"},{label:"新校グループ",done:newSchool,reason:newSchool?"承認された閲覧だけ開始確認済み":"新校の設定結果が未確認"}]}

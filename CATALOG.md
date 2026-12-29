@@ -78,7 +78,7 @@
 
 ### Ubuntu・Linux
 
-- [月末の提出フォルダーを GNU diff -qr で見比べる](ubuntu/month-end-folder-diff/README.md)
+- [月末の提出フォルダーを GNU diff -qr で見比べる](ubuntu/month-end-folder-diff/README.md) · [結果を体験](https://papanda925.github.io/Daily-Code-Samples/demos/month-end-folder-diff/)
 - [報告書用画像を枠内へ一括縮小](ubuntu/photo-fit-report-box/README.md)
 - [PHP関連パッケージの状態・版数を確認する](ubuntu/php-package-status/README.md)
 

@@ -6,6 +6,9 @@
 
 ## 一般記事の体験教材
 
+- [Excel：数式表示・文字列・再計算](office/excel-formula-display-troubleshoot-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-formula-display-troubleshoot-lab/)
+- [Excelの印刷範囲：画面と印刷対象](office/excel-print-area-preview-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-print-area-preview-lab/)
+
 - [Excel フラッシュフィル：確定値と数式の違い](office/excel-flash-fill-values-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-flash-fill-values-lab/)
 - [Wordの表：文字の余白とセルの間隔](office/word-cell-spacing-margins-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-cell-spacing-margins-lab/)
 - [Wordの表：ページをまたぐ見出し行](office/word-table-repeat-header-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-table-repeat-header-lab/)

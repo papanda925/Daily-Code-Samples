@@ -6,6 +6,7 @@
 
 ## 一般記事の体験教材
 
+- [経費表の注記と行IDの照合](concepts/expense-table-note-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/expense-table-note-scope-lab/)
 - [工場の装置：更新完了と再開の違い](concepts/factory-update-decisions-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/factory-update-decisions-lab/)
 - [ITパスポート：リスクの評価と対応を区別する](concepts/it-passport-syllabus-risk-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/it-passport-syllabus-risk-lab/)
 

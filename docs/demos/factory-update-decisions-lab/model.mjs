@@ -1,0 +1,3 @@
+// 架空の机上訓練。実機の安全判定や制御には使用しない。
+export const labels=["対象・更新理由・業務への影響を確認","停止範囲と復旧方針を承認","更新結果を確認","安全と品質の再開条件を確認","責任者が再開範囲を判断"];
+export function assess(flags,changed=false,expired=false){if(flags.length!==5||flags.some(x=>typeof x!=="boolean"))throw new Error("確認項目が不正です");if(changed)return {kind:"review",message:"対象が変わりました。以前の承認を使わず、影響と停止範囲から確認し直します。"};if(expired)return {kind:"review",message:"予定時刻を過ぎました。再開せず責任者に連絡し、承認済みの手順へ。"};const i=flags.indexOf(false);return i<0?{kind:"correct",message:"この架空例では再開判断に必要な記録がそろいました。実機の再開許可ではありません。"}:{kind:"review",message:(i<2?"更新前の確認待ち：": "再開保留：")+labels[i]};}

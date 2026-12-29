@@ -1,0 +1,4 @@
+import {plans,assess} from './model.mjs';
+const $=id=>document.getElementById(id);
+function paint(){const p=plans.find(x=>x.id===$('plan').value);const r=assess(p,$('purpose').value);$('brand').textContent=p.name;$('network').textContent=p.network?"携帯網"+p.network:"利用網未確認";$('comparison').textContent=r.network;$('device').textContent=r.sharedDevice?"主と同じ端末":"別端末";$('voice').textContent=p.voice==null?"未確認":p.voice?"あり":"なし";$('result').textContent=r.result;$('notice').textContent=r.notice;$('network').dataset.kind=r.network==='同じ網'?'same':r.network==='異なる網'?'other':'unknown';}
+$('plan').addEventListener('change',paint);$('purpose').addEventListener('change',paint);paint();

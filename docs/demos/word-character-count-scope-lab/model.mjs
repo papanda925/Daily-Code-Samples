@@ -1,0 +1,1 @@
+export const lines=["報告書","東京 大阪","作業を確認しました。"];export function count(body,spaces){const selected=body?lines.slice(1):lines;return {selected,chars:selected.reduce((n,x)=>n+[...(spaces?x:x.replaceAll(" ",""))].length,0)}}

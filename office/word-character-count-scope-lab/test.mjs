@@ -1,0 +1,1 @@
+import assert from "node:assert/strict";import{count}from "../../docs/demos/word-character-count-scope-lab/model.mjs";assert.equal(count(false,true).chars-count(true,true).chars,3);assert.equal(count(false,true).chars-count(false,false).chars,1);assert.equal(count(true,true).selected.length,2);assert.equal(count(false,false).selected.length,3);console.log("4 passed");

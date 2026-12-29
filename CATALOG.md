@@ -5,6 +5,8 @@
 - [AIゲーム制作スキル 基本のキ（連載の教材）](docs/guides/ai-game-skill-basics/README.md)
 
 ## 一般記事の体験教材
+- [Wordの文字数：数える範囲と空白](office/word-character-count-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-character-count-scope-lab/)
+- [Excelのセル内改行：SUBSTITUTEとCLEAN](office/excel-cell-linebreak-clean-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-cell-linebreak-clean-lab/)
 - [Excelの入力規則：貼り付け後の不正値を点検](office/excel-validation-circle-audit-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-validation-circle-audit-lab/)
 - [ExcelのEXACT：大小文字と空白を比べる](office/excel-exact-case-compare-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-exact-case-compare-lab/)
 - [ExcelのCSV取り込み：先頭ゼロを守る](office/excel-csv-leading-zero-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-csv-leading-zero-lab/)

@@ -6,6 +6,10 @@
 
 ## 一般記事の体験教材
 
+- [Excel フラッシュフィル：確定値と数式の違い](office/excel-flash-fill-values-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-flash-fill-values-lab/)
+- [Wordの表：文字の余白とセルの間隔](office/word-cell-spacing-margins-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-cell-spacing-margins-lab/)
+- [Wordの表：ページをまたぐ見出し行](office/word-table-repeat-header-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-table-repeat-header-lab/)
+
 - [Excel COUNTIFS：日時の集計境界](office/excel-countifs-day-boundary-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-countifs-day-boundary-lab/)
 - [Excel 入力規則：停止・警告・事後検査](office/excel-validation-alert-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-validation-alert-lab/)
 - [Excel 中央表示と結合：セル構造の比較](office/excel-center-across-selection-lab/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/excel-center-across-selection-lab/)

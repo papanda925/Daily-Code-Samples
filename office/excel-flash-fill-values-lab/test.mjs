@@ -1,0 +1,1 @@
+import {initial,fill,edit,rows,prefix} from "../../docs/demos/excel-flash-fill-values-lab/model.mjs";import assert from "node:assert/strict";const s=fill(initial());assert.equal(rows(s)[1].fixed,"HR");const t=edit(s);assert.equal(rows(t)[1].fixed,"HR");assert.equal(rows(t)[1].formula,"X");assert.equal(rows(fill(t))[1].fixed,"X");assert.equal(prefix("IT0012"),"要確認");

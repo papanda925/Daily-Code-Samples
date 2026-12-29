@@ -1,0 +1,1 @@
+import {layout} from "../../docs/demos/word-cell-spacing-margins-lab/model.mjs";import assert from "node:assert/strict";assert.deepEqual(layout(8,0),{padding:"8px",borderSpacing:"0px",inside:8,outside:0});assert.equal(layout(24,0).borderSpacing,"0px");assert.equal(layout(8,16).padding,"8px");assert.throws(()=>layout(-1,0),RangeError);

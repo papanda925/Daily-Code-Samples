@@ -1,0 +1,1 @@
+export function page(n,repeat,manual){if(!Number.isInteger(n)||n<1||n>3)throw new RangeError("1–3");return {number:n,header:n===1||(repeat&&!manual),rows:Array.from({length:4},(_,i)=>({item:"設備 "+String((n-1)*4+i+1).padStart(2,"0"),state:(i===2?"要確認":"正常")}))}}

@@ -5,6 +5,8 @@
 - [AIゲーム制作スキル 基本のキ（連載の教材）](docs/guides/ai-game-skill-basics/README.md)
 
 ## 一般記事の体験教材
+- [ExcelのCSV取り込み：先頭ゼロを守る](office/excel-csv-leading-zero-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-csv-leading-zero-lab/)
+- [Excelの#####：列幅と負の時刻](office/excel-hash-display-cause-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-hash-display-cause-lab/)
 - [Wordの行番号：ページ・セクション・表](office/word-line-numbering-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-line-numbering-lab/)
 - [Excelの可視セル：非表示行を含むコピーと比較](office/excel-visible-cells-copy-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-visible-cells-copy-lab/)
 - [Excelのリンク解除：文字と数式を残せる？](office/excel-hyperlink-removal-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-hyperlink-removal-lab/)

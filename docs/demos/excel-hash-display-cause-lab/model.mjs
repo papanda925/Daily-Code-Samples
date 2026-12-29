@@ -1,0 +1,1 @@
+export const initial=()=>({wide:false,numeric:false}); export function view(s){const a=s.wide?"2026/11/22":"#####",b=s.wide?"123456789":"#####",neg=s.numeric?(s.wide?"-0.041667":"#####"):"#####";return [["A1",a,"日付2026/11/22",s.wide?"表示可":"列幅不足"],["B1",b,"123456789",s.wide?"表示可":"列幅不足"],["C3",neg,"10:00−11:00 = -1/24日",s.numeric?(s.wide?"表示可":"列幅不足"):"負の時刻（1900方式）"]]} 

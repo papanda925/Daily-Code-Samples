@@ -21,13 +21,20 @@ function run() {
     });
     if (rows.length > 100) throw new Error("100行以内にしてください。");
     const grouped = groupRows(rows);
+    const cards=document.querySelector("#cards");cards.replaceChildren();
+    for(const [category,items] of Object.entries(grouped)) {
+      const card=document.createElement("article"),title=document.createElement("h3"),list=document.createElement("ul");
+      title.textContent=category+"："+items.length+"件";for(const item of items){const li=document.createElement("li");li.textContent=item.name;list.append(li)}card.append(title);card.append(list);cards.append(card);
+    }
+    document.querySelector("#summary").textContent=rows.length+"件 → "+Object.keys(grouped).length+"分類";
     // Object.entriesならnullプロトタイプのオブジェクトも列挙できる。
     output.textContent = JSON.stringify(Object.entries(grouped).map(([category, items]) => ({
       category, count: items.length, names: items.map(item => item.name)
     })), null, 2);
   } catch (error) {
-    output.textContent = "エラー: " + error.message;
+    document.querySelector("#cards").replaceChildren();document.querySelector("#summary").textContent="分類できません";output.textContent = "エラー: " + error.message;
   }
 }
 button.addEventListener("click", run);
+document.querySelector("#add").addEventListener("click",()=>{input.value+="\n文具,消しゴム";run()});document.querySelector("#rename").addEventListener("click",()=>{input.value=input.value.replace("文具,ペン","事務用品,ペン");run()});document.querySelector("#reset").addEventListener("click",()=>{input.value="文具,ペン\n食品,パン\n文具,ノート\n食品,お茶";run()});
 run();

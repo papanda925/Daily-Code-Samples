@@ -1,0 +1,5 @@
+import {initial,apply,toggle,input,label} from "./model.mjs";
+const $=id=>document.getElementById(id);let s=initial();
+function render(message){$("rows").replaceChildren();for(const c of s.cells){const tr=document.createElement("tr");for(const value of [c.id,c.text||"（空欄）",label(c.kind),c.formula||"なし"]){const td=document.createElement("td");td.textContent=value;tr.append(td)}tr.children[2].style.background=["attached","formula"].includes(c.kind)?"#fde7b1":"#d7f0e3";$("rows").append(tr)}$("status").textContent="次のURL入力の自動変換："+(s.auto?"オン":"オフ");$("message").textContent=message}
+for(const op of ["remove","values","delete"]){$(op).onclick=()=>{const id=$("cell").value;const before=s.cells.find(c=>c.id===id);s=apply(s,id,op);const after=s.cells.find(c=>c.id===id);render(!before?"まだそのセルはありません。":before===after?"この種類にはその操作は効きません。":after.text?"文字は残っています。式・リンク欄を確認。":"文字も消えました。")}}
+$("toggle").onclick=()=>{s=toggle(s);render("既存セルは変わりません。次の入力で確認。")};$("input").onclick=()=>{s=input(s);$("cell").value="A5";render("A5に新しいURLを入れました。")};$("reset").onclick=()=>{s=initial();$("cell").value="A2";render("やり直しました。")};render("A2・A3に同じ解除を試して比べてください。");

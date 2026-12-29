@@ -1,0 +1,3 @@
+export const initial=()=>({redFirst:false,stop:false,exclusive:false});
+export const rows=[{name:"設備A",day:-3,done:false},{name:"設備B",day:3,done:false},{name:"設備C",day:-3,done:true},{name:"設備D",day:null,done:false},{name:"設備E",day:0,done:false}];
+export function evaluate(row,s){const valid=Number.isFinite(row.day)&&!row.done,red=valid&&row.day<0,yellow=valid&&row.day<=7&&(!s.exclusive||row.day>=0);const order=s.redFirst?[["赤",red],["黄色",yellow]]:[["黄色",yellow],["赤",red]];let fill="色なし",bold=false,trace=[];for(const [name,on] of [...order,["太字",valid]]){trace.push(name+":"+(on?"成立":"不成立"));if(!on)continue;if(name==="太字")bold=true;else if(fill==="色なし")fill=name;if(s.stop&&name==="赤"){trace.push("下位評価停止");break}}return {red,yellow,fill,bold,trace}}

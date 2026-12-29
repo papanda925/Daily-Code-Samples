@@ -5,6 +5,8 @@
 - [AIゲーム制作スキル 基本のキ（連載の教材）](docs/guides/ai-game-skill-basics/README.md)
 
 ## 一般記事の体験教材
+- [Excelのリンク解除：文字と数式を残せる？](office/excel-hyperlink-removal-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-hyperlink-removal-lab/)
+- [Excelの条件付き書式：赤と黄色の優先順位](office/excel-conditional-format-priority-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-conditional-format-priority-lab/)
 
 - [Excel：数式表示・文字列・再計算](office/excel-formula-display-troubleshoot-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-formula-display-troubleshoot-lab/)
 - [Excelの印刷範囲：画面と印刷対象](office/excel-print-area-preview-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-print-area-preview-lab/)

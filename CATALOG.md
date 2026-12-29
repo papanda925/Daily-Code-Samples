@@ -6,6 +6,7 @@
 
 ## 一般記事の体験教材
 
+- [報告書の書式変更と内容照合](concepts/report-format-invariant-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/report-format-invariant-lab/)
 - [バックアップ復元と受注照合](concepts/backup-restore-reconciliation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/backup-restore-reconciliation-lab/)
 - [経費表の注記と行IDの照合](concepts/expense-table-note-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/expense-table-note-scope-lab/)
 - [工場の装置：更新完了と再開の違い](concepts/factory-update-decisions-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/factory-update-decisions-lab/)

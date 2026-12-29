@@ -6,6 +6,7 @@
 
 ## 一般記事の体験教材
 
+- [採点AIの順序バイアス点検](concepts/llm-judge-position-bias-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/llm-judge-position-bias-lab/)
 - [銀行アプリ：公表文の読み分け](concepts/bank-app-incident-notice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/bank-app-incident-notice-lab/)
 - [HITL：AIと人間の判断を比べる](concepts/human-in-the-loop-review-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/human-in-the-loop-review-lab/)
 - [セキュリティ文書の読み分け](concepts/security-document-reading-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/security-document-reading-lab/)

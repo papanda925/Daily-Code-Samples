@@ -1,0 +1,4 @@
+// 固定された案内文と手作りの採点結果。AIの実測値ではない。
+export const examples=Object.freeze([['先','先'],['先','後'],['後','先'],['差なし','差なし'],['先','差なし'],['形式不明','後'],['後','後']].map(Object.freeze));
+export function original(position,order){if(position==='差なし')return '差なし';if(!['先','後'].includes(position))return '形式不明';return order[position==='先'?0:1]}
+export function evaluate(first,second){const a=original(first,['A','B']),b=original(second,['B','A']);const consistent=a===b&&a!=='形式不明';let reason;if(a==='形式不明'||b==='形式不明')reason='返答形式が不明。勝手に位置や同点へ変換しない。';else if(!consistent)reason='元の案IDが一致しない。位置や出力の揺れなどがあり得るため採用保留。';else if(a==='差なし')reason='同点で一致。事実を人が照合する。';else if(a==='B')reason='B案で一致したが、正しい受付は1階。B案の2階は誤りなので採用しない。';else reason='A案で一致し、3条件とも正しい。この架空例ではA案を候補にできる。';return {a,b,consistent,reason,status:consistent&&a==='A'?'事実も一致':'採用保留・確認'}}

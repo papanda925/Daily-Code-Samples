@@ -1,0 +1,2 @@
+export const cases=[[[10000],6500,300],[[4000,3100],6500,300],[[6800],6500,300],[[6600],6500,300],[[10000],6500,500]];
+export function split(inputs,payment,fee){if(!Array.isArray(inputs)||!inputs.length||!inputs.every(x=>Number.isSafeInteger(x)&&x>0)||!Number.isSafeInteger(payment)||payment<=0||!Number.isSafeInteger(fee)||fee<0)throw new RangeError("金額");const total=inputs.reduce((a,b)=>a+b,0);if(!Number.isSafeInteger(total))throw new RangeError("合計");const change=total-payment-fee;if(change<0)return {shortBy:-change};return {payment,change,fee,outputs:change>0?2:1}}

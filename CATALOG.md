@@ -111,7 +111,7 @@
 
 ### JavaScript
 
-- [ビットコインのお釣り：架空数値の確認](javascript/bitcoin-change-arithmetic/README.md)
+- [ビットコインのお釣り：架空数値の確認](javascript/bitcoin-change-arithmetic/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/bitcoin-change-arithmetic/)
 - [領収書の店名を紙の並びだけ変えて比べる](javascript/few-shot-receipt-layout/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/few-shot-receipt-layout/)
 - [背景だけが変わる画像分類の参照実験](javascript/image-background-contrast/README.md)
 - [旧・新の取込ルールで同じJSONを比べる](javascript/json-enum-migration/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/json-enum-migration-lab/)

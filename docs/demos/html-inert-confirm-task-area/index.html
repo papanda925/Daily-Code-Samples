@@ -3,11 +3,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>確認中だけ操作を休止する｜Daily Code</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#173b38;font:1.05rem/1.6 system-ui,sans-serif}main{padding:clamp(.75rem,4vw,2.4rem);max-width:45rem;margin:auto}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.25}.tag{background:#d7eae5;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.actions{display:flex;gap:.55rem;flex-wrap:wrap}button{min-height:48px;font:inherit;padding:.45rem .65rem;background:#fff;color:#153d3c;border:2px solid #235e59;border-radius:.6rem}button:focus-visible,input:focus-visible{outline:3px solid #ad451f;outline-offset:3px}button:disabled{background:#e7eeeb;color:#5b716d}.panel{padding:.65rem .85rem;border-radius:.75rem;margin:.7rem 0;border:2px solid #7ba89e;background:#fff}.panel h2{font-size:1.15rem;margin:.15rem 0}.confirm{border-color:#985538;background:#fff3df}.work[inert]{opacity:.50}.work input{min-height:48px;max-width:100%;font:inherit;border:2px solid #45766d;border-radius:.55rem;background:white;padding:.25rem .45rem}.status{padding:.3rem .55rem;background:#dcece7;border-radius:.45rem}[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#173b38;font:1.05rem/1.6 system-ui,sans-serif}main{padding:clamp(.75rem,4vw,2.4rem);max-width:45rem;margin:auto}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.25}.tag{background:#d7eae5;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.actions{display:flex;gap:.55rem;flex-wrap:wrap}button{min-height:48px;font:inherit;padding:.45rem .65rem;background:#fff;color:#153d3c;border:2px solid #235e59;border-radius:.6rem}button:focus-visible,input:focus-visible{outline:3px solid #ad451f;outline-offset:3px}button:disabled{background:#e7eeeb;color:#5b716d}.panel{padding:.65rem .85rem;border-radius:.75rem;margin:.7rem 0;border:2px solid #7ba89e;background:#fff}.panel h2{font-size:1.15rem;margin:.15rem 0}.confirm{border-color:#985538;background:#fff3df}.work[inert]{opacity:.50}.work input{min-height:48px;max-width:100%;font:inherit;border:2px solid #45766d;border-radius:.55rem;background:white;padding:.25rem .45rem}dialog{max-width:min(90vw,35rem);border:2px solid #985538;border-radius:1rem;padding:1.2rem;color:#173b38}dialog::backdrop{background:#173b3880}.guide{background:#fff;border-radius:.7rem;padding:1rem}.status{padding:.3rem .55rem;background:#dcece7;border-radius:.45rem}[hidden]{display:none!important}
 </style>
 <main><p><span class="tag">Daily Code · HTML</span></p><h1>確認中だけ、作業欄の操作を休止する</h1><p>架空の受付メモです。ページ全体ではなく、下の作業欄だけを一時的に操作できない状態にします。</p>
-<button id="open" type="button" aria-controls="confirm" aria-expanded="false" disabled>確認欄を開く／閉じる</button>
-<p id="status" class="status" role="status">この機能にはJavaScriptとinert対応が必要です。</p>
+<div class="guide"><strong>目的：</strong>同じボタンでも、止める範囲によって操作できるかが変わると理解する。<ol><li>作業欄の数と、その外側の数を増やします。</li><li>確認欄を開き、両方を押し比べます。外側は操作できます。</li><li>確認を閉じて、今度はモーダル確認を試します。背後の両方が操作できない想定です。閉じれば元に戻ります。</li></ol></div><button id="open" type="button" aria-controls="confirm" aria-expanded="false" disabled>確認欄を開く／閉じる</button>
+<button id="modal-open" type="button" disabled>モーダル確認を開く</button><p id="modal-status" role="status">モーダルは閉じています。</p><dialog id="modal" aria-labelledby="modal-title"><h2 id="modal-title">モーダル確認</h2><p>背後のページは操作できない状態になる想定です。内容は架空です。</p><button id="modal-close" type="button">閉じる</button></dialog><p>作業欄の外側：<output id="outer-count">0</output> 回 <button id="outer-add" type="button">外側の数を増やす</button></p><p id="status" class="status" role="status">この機能にはJavaScriptとinert対応が必要です。</p>
 <section id="confirm" class="panel confirm" aria-labelledby="confirm-title" hidden>
 <h2 id="confirm-title">内容の確認</h2><p>備品の見本を確認しています。下の作業欄は休止中です。実際の受付や保存は行いません。</p>
 <button id="close" type="button">確認を閉じて作業へ戻る</button>
@@ -23,12 +23,21 @@
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
  const work=$("work"),panel=$("confirm"),opener=$("open"),closer=$("close"),status=$("status"),count=$("count");
- let clicks=0;
+ let clicks=0,outerClicks=0;
+ $("outer-add").addEventListener("click",()=>{$("outer-count").value=String(++outerClicks)});
+ const modal=$("modal"),modalOpen=$("modal-open"),modalStatus=$("modal-status");
+ if(typeof modal.showModal==="function"){
+   modalOpen.disabled=false;
+   modalOpen.addEventListener("click",()=>{modal.showModal();modalStatus.textContent="モーダル確認中：背後の操作はブラウザーが抑止する想定です。"});
+   $("modal-close").addEventListener("click",()=>modal.close());
+   modal.addEventListener("close",()=>{modalStatus.textContent="モーダルを閉じました。背後の作業へ戻れます。";modalOpen.focus()});
+ }else modalStatus.textContent="この環境ではshowModalを確認できません。";
  $("add").addEventListener("click",()=>{clicks++;count.value=String(clicks);});
  if("inert" in work){
    function update(active){
      panel.hidden=!active;
      work.inert=active;
+     // 休止対象は作業欄だけ。外側のカウンターは変更しない。
      opener.setAttribute("aria-expanded",String(active));
      status.textContent=active?"確認中：下の作業欄を休止しました。":"通常：下の作業欄を操作できます。";
    }

@@ -8,12 +8,12 @@ select{font:inherit;min-height:48px;border:2px solid #255b72;border-radius:.6rem
 </style>
 <main><p><span class="tag">Daily Code · Dagre</span></p><h1>矢印はそのまま、工程図の向きだけ変える</h1><p><strong>目的：</strong>工程と矢印を変えずに、画面に合った配置を選びます。</p><ol><li>縦から横へ切り替えて、工程5件・矢印5本を確認。</li><li>段の間隔を43から80へ変更し、図の広がりを比較。</li><li>縦に戻しても仕事の順序が変わらないことを確認。</li></ol>
 <section class="panel" aria-label="受付工程の図">
-<div id="controls" class="controls" hidden><button type="button" data-dir="TB" aria-pressed="true">上から下</button><button type="button" data-dir="LR" aria-pressed="false">左から右</button><label for="spacing">段の間隔 <select id="spacing"><option value="43">43（標準）</option><option value="80">80（広め）</option></select></label></div>
+<div id="controls" class="controls" hidden><button type="button" data-dir="TB" aria-pressed="true">上から下</button><button type="button" data-dir="LR" aria-pressed="false">左から右</button><label for="spacing">段の間隔 <select id="spacing"><option value="43">43（標準）</option><option value="80">80（広め）</option></select></label><label for="node-spacing">同じ段の箱の間隔 <select id="node-spacing"><option value="23">23（標準）</option><option value="60">60（広め）</option></select></label></div>
 <p id="status" role="status">図にはDagreとJavaScriptが必要です。工程の関係は下でも読めます。</p>
 <div class="viewport" role="region" tabindex="0" aria-label="工程図の表示範囲。横向きの図は左右に移動できます。">
 <svg hidden id="map" role="img" aria-label="架空の備品受付の工程図">
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#3e6579"/></marker></defs><g id="visual"></g></svg>
 </div>
-<p><strong>工程の関係：</strong>受付のあとに内容確認と在庫確認。二つの確認のあとに承認し、完了です。</p>
+<p id="coords" aria-live="polite">確認の二つの箱の中心座標：未計算</p><p><strong>工程の関係：</strong>受付のあとに内容確認と在庫確認。二つの確認のあとに承認し、完了です。</p>
 </section></main>
 <script src="vendor/dagre.min.js"></script><script src="app.js"></script></html>

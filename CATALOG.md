@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [通信の復旧と秘密の保護を別々に読む](concepts/telecom-outage-secrecy-notice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/telecom-outage-secrecy-notice-lab/)
+
 - [船と陸の受領記録を照合する練習](concepts/ship-shore-receipt-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ship-shore-receipt-lab/)
 
 - [開発と本番の認証情報を分ける練習](concepts/credential-scope-revocation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/credential-scope-revocation-lab/)

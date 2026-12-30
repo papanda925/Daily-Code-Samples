@@ -4,11 +4,15 @@ const originalColors=[[30,105,110],[220,154,56],[150,53,69],[109,80,163]];
 function pixels(which){
  const data=new Uint8ClampedArray(W*H*4);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-   const idx=x<28?(which===0?0:1):y<20?(which===0?1:0):y<29?2:3;
+   let idx=x<28?(which===1?1:0):y<20?(which===1?0:1):y<29?2:3;
+   // CはAの画素の2点を交換するだけ。各色の面積を変えない。
+   if(which===2&&x===0&&y===0)idx=1;
+   if(which===2&&x===28&&y===0)idx=0;
    data.set([...originalColors[idx],255],4*(y*W+x));
  }
  return data;
 }
+function distribution(data){const counts=originalColors.map(()=>0);for(let i=0;i<data.length;i+=4){const idx=originalColors.findIndex(c=>c.every((v,j)=>v===data[i+j]));if(idx>=0)counts[idx]++}return counts;}
 const rgb=c=>`rgb(${c.join(", ")})`;
 const hex=c=>"#"+c.map(n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
 function analyze(engine,img,n){
@@ -23,10 +27,10 @@ if(typeof document!=="undefined"){
  const buttons=[...$("controls").querySelectorAll("button")];
  const n=$("amount");
  let which=0,busy=false;
- function chip(color){
+ function chip(color,extra=""){
    const item=document.createElement("li"),square=document.createElement("span");
    square.className="swatch";square.style.backgroundColor=rgb(color);square.setAttribute("aria-hidden","true");
-   item.append(square,hex(color));return item;
+   item.append(square,hex(color)+extra);return item;
  }
  $("source-colors").replaceChildren(...originalColors.map(chip));
  if(typeof globalThis.ColorThief==="function"){
@@ -43,7 +47,9 @@ if(typeof document!=="undefined"){
        const canvas=document.createElement("canvas");
        canvas.width=W;canvas.height=H;
        const ctx=canvas.getContext("2d"),frame=ctx.createImageData(W,H);
-       frame.data.set(pixels(which));ctx.putImageData(frame,0,0);
+       const source=pixels(which),counts=distribution(source);frame.data.set(source);ctx.putImageData(frame,0,0);
+       $("source-colors").replaceChildren(...originalColors.map((color,i)=>chip(color, "： "+counts[i]+"画素")));
+       const biggest=counts.indexOf(Math.max(...counts));$("most-used").textContent="面積最大の色："+hex(originalColors[biggest])+"（"+counts[biggest]+"画素）。代表色は別に確認。";
        await new Promise((resolve,reject)=>{
          image.onload=resolve;image.onerror=reject;
          image.src=canvas.toDataURL("image/png");
@@ -51,7 +57,7 @@ if(typeof document!=="undefined"){
        const result=analyze(engine,image,Number(n.value));
        $("main-color").replaceChildren(chip(result.main));
        palette.replaceChildren(...result.palette.map(chip));
-       status.textContent=`見本${which===0?"A":"B"}：パレットの指定数 ${n.value}、結果 ${result.palette.length} 色。元画像で使った色は4種類です。`;
+       status.textContent=`見本${["A","B","C"][which]}：パレットの指定数 ${n.value}、結果 ${result.palette.length} 色。元画像で使った色は4種類です。`;
      }catch{
        palette.replaceChildren();$("main-color").replaceChildren();
        status.textContent="色候補を表示できませんでした。入力画像や外部通信は使用していません。";

@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-bookmark-page-stop/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-bookmark-page-stop/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-bookmark-page-stop/)
 
-本のページが一定の間隔で順にめくられます。目標8ページが表示された瞬間にしおりを挟みます。1〜12を循環します。
+経過ミリ秒の商と余りを使って、ページ番号を1〜12で繰り返す。
 
-操作：1キー／しおりを挟む。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで1ページ、250msごとに次のページ。12の後は1。
+2. 止める（1）を押して8ページなら成功。開始後1750ms以上2000ms未満が最初の8ページ。
+3. 押した時のページで判定を固定。もう一度で1ページに戻る。
 
 ## 教材の焦点
 
-経過時間を250で割って整数部分を取り、12で割った余りから0〜11を得ます。ページ番号は1から始まるので最後に1を足します。配列の添字と人が読む番号を区別できます。
+経過値の商・剰余・現在ページと次の更新までの時間を表示、8ページの時間範囲を説明。
 
-ページ1と8で止めると結果が変わります。一周して再び8になったときも同じ判定です。
+[HTML本体](../../docs/demos/papanda-bookmark-page-stop/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-numeric-types-number-remainder
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-bookmark-page-stop/test.cjs` — 21項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

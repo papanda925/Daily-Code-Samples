@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-blinking-sign-shape/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-blinking-sign-shape/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-blinking-sign-shape/)
 
-見本は丸。看板が丸のときだけ「押す」、四角や三角なら「見送る」。6枚の看板が順番に現れます。色は毎回変わり、形とは独立です。
+色が変わっても形が丸かどうかを優先して選び、条件と入力を比較する。
 
-操作：1キー／押す、2キー／見送る。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. 見本は丸。押す（1）、見送る（2）で6枚の看板を判定。
+2. 丸なら押す、三角・四角なら見送る。色に関係ありません。
+3. 各看板の結果を履歴で確認、6枚終了で再挑戦。
 
 ## 教材の焦点
 
-色の変化を条件に混ぜると、青い三角を正解と誤認するかもしれません。形を比較した結果だけを判定に使います。数字のIDを使う場合も文字列と数値を混ぜないようにするのが大切です。
+形・色・選択・正誤の履歴を分け、終了後は次の看板を表示せず結果を提示。
 
-丸が青でも橙でも押し、青の三角を見送ります。色を固定せず形だけ変えたときにも同じ判断ができることを比べます。
+[HTML本体](../../docs/demos/papanda-blinking-sign-shape/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-isstrictlyequal
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-blinking-sign-shape/test.cjs` — 24項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

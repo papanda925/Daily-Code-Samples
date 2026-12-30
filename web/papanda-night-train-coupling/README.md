@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-night-train-coupling/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-night-train-coupling/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-night-train-coupling/)
 
-左から来る客車と右の客車を連結。左車を近づけ、速度を合わせてから連結ボタンを押します。位置と速度の両方が許容差以内なら成功です。
+車両の位置差と速度差という二条件を別々に確かめる架空の連結パズル。
 
-操作：1キー／進む、2キー／減速、3キー／1つ戻る、4キー／連結。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで位置0・速度3。進む（1）、ブレーキ（2）、後退（3）、連結（4）。
+2. 右車の位置6から距離1以下、速度1の両方で連結成功。
+3. 進むと速度の分だけ移動、後退は1だけ戻る。理由を確認し、一致させて再挑戦。
 
 ## 教材の焦点
 
-位置だけ近くても、速度差が大きければ安全な連結判定にはなりません。ここでは鉄道の実際の運転ではなく、位置と速度という二つのゲーム内の値を比較する練習です。
+位置差・速度差の成立を別表示、次の位置、連結の可否と二条件の充足率を表示。
 
-位置を一致させたまま速度を変えて連結します。速度差が大きい結果と、両方を合わせた結果を比べます。
+[HTML本体](../../docs/demos/papanda-night-train-coupling/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-night-train-coupling/test.cjs` — 27項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

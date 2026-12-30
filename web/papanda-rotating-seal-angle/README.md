@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rotating-seal-angle/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rotating-seal-angle/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rotating-seal-angle/)
 
-回転する印章を見本の90度に近づけて停止。時間に応じて印は時計回りに動き、目標から15度以内で押せたら成功です。
+一周する角度を余りで表し、359度と0度のような境目でも短い角度差を求める。
 
-操作：1キー／印を押す。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで印が回転、止める（1）で一回だけ判定。
+2. 目標90度、短い角度差が15度以下なら成功。75°・105°も含みます。
+3. 実際に止めた値は結果に固定。もう一度で0度から再挑戦。
 
 ## 教材の焦点
 
-360度を一周として扱うと、角度は剰余で表せます。0度と359度を遠い角度として扱わないために、差を円周上の最短差へ変換します。
+現在角度と最短角度差、境界75/105度および359/0度の例を表示。終了時の角度固定。
 
-0度と90度のときに押し、見本に近い方が成功することを確認します。90度を少し過ぎても15度以内なら許容します。
+[HTML本体](../../docs/demos/papanda-rotating-seal-angle/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-numeric-types-number-remainder
-- https://html.spec.whatwg.org/multipage/canvas.html#transformations
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-rotating-seal-angle/test.cjs` — 21項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

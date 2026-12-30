@@ -2,25 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ice-cracks-timed-step/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ice-cracks-timed-step/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ice-cracks-timed-step/)
 
-氷の上にいると足場にひびが入ります。表示された残り時間が0になる前に隣へ移動するボタンを押し、4枚の氷を渡り切ります。早く移動しても構いません。
+消える足場の期限を時間で管理し、次の足場では時計をリセットする。
 
-操作：1キー／隣へ移る。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで最初の氷。次へ（1）を押すと一枚進みます。
+2. 各氷に乗ってから1600ms未満で次へ。1600ms以上は失敗。
+3. 4枚渡れば成功。別タブで休止、次の氷で期限をリセット。もう一度で最初から。
 
 ## 教材の焦点
 
-時間はフレームの回数ではなく、開始からの経過を使って計算します。端末の描画頻度が変わっても同じルールになるように、1枚の氷には1600ミリ秒の期限を設定します。
+今乗った時点からの経過・残り・条件を表示、クリア後に新しい期限が表示される紛らわしさを解消。
 
-開始後すぐ移動する、残りがわずかな時に移動する、何もしない、を比べます。成功と失敗が変わるのは期限の前後です。
+[HTML本体](../../docs/demos/papanda-ice-cracks-timed-step/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-ice-cracks-timed-step/test.cjs` — 22項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

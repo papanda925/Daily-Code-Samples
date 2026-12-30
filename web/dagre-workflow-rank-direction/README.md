@@ -16,3 +16,7 @@
 - Graphlib LICENSE SHA256：`6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015`（LICENSEと同じ）
 
 Node.js v24.24.0の実ライブラリで向き・箱・配線を確認。SVG実ブラウザー表示は未確認です。配置：`docs/demos/dagre-workflow-rank-direction/` と `web/dagre-workflow-rank-direction/README.md`。
+
+## 配置の比較
+
+縦・横を選択し、段の間隔を43と80で切り替えます。図の座標範囲は変化しても、工程5件・矢印5本の関係を維持します。教材フォルダーで `node test.mjs` を実行すると、固定DagreのSHA256・実配置・模擬DOMの37項目を確認できます。

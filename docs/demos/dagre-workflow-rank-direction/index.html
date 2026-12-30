@@ -4,10 +4,11 @@
 <title>Dagreで受付の工程を自動配置する</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#1b394c;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:49rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.23}.tag{background:#dcecf6;padding:.25rem .65rem;border-radius:1rem;font-weight:700}.panel{background:white;padding:clamp(.85rem,4vw,1.4rem);border-radius:1rem;box-shadow:0 .5rem 1.8rem #1c4c6820}.controls{display:flex;gap:.45rem;flex-wrap:wrap}button{font:inherit;min-height:48px;padding:.45rem .65rem;border:2px solid #255b72;border-radius:.6rem;background:white;color:#23556a}button[aria-pressed=true]{background:#255b72;color:white}button:focus-visible,.viewport:focus-visible{outline:3px solid #a84219;outline-offset:3px}.viewport{width:100%;overflow-x:auto;background:#eef5f8;border:1px solid #b7ccd8;border-radius:.55rem}svg{display:block;width:min(100%,32rem);height:auto;margin:auto}svg.wide{width:100%;min-width:540px}.node{fill:#fff;stroke:#376a81;stroke-width:1.4}.node.start,.node.end{fill:#dbefea;stroke:#216f5d}.edge{stroke:#3e6579;stroke-width:1.65;fill:none}text{font:15px system-ui,sans-serif;fill:#193447;text-anchor:middle}[hidden]{display:none!important}
+select{font:inherit;min-height:48px;border:2px solid #255b72;border-radius:.6rem;color:#23556a;background:white;padding:.4rem}label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}ol{padding-left:1.5rem}.node:not(.start):not(.end){fill:#e9f2fc;stroke:#4c6e9a}
 </style>
-<main><p><span class="tag">Daily Code · Dagre</span></p><h1>矢印はそのまま、工程図の向きだけ変える</h1><p>架空の備品受付です。同じ工程と前後関係から、上から下・左から右の二つの配置を作ります。</p>
+<main><p><span class="tag">Daily Code · Dagre</span></p><h1>矢印はそのまま、工程図の向きだけ変える</h1><p><strong>目的：</strong>工程と矢印を変えずに、画面に合った配置を選びます。</p><ol><li>縦から横へ切り替えて、工程5件・矢印5本を確認。</li><li>段の間隔を43から80へ変更し、図の広がりを比較。</li><li>縦に戻しても仕事の順序が変わらないことを確認。</li></ol>
 <section class="panel" aria-label="受付工程の図">
-<div id="controls" class="controls" hidden><button type="button" data-dir="TB" aria-pressed="true">上から下</button><button type="button" data-dir="LR" aria-pressed="false">左から右</button></div>
+<div id="controls" class="controls" hidden><button type="button" data-dir="TB" aria-pressed="true">上から下</button><button type="button" data-dir="LR" aria-pressed="false">左から右</button><label for="spacing">段の間隔 <select id="spacing"><option value="43">43（標準）</option><option value="80">80（広め）</option></select></label></div>
 <p id="status" role="status">図にはDagreとJavaScriptが必要です。工程の関係は下でも読めます。</p>
 <div class="viewport" role="region" tabindex="0" aria-label="工程図の表示範囲。横向きの図は左右に移動できます。">
 <svg hidden id="map" role="img" aria-label="架空の備品受付の工程図">

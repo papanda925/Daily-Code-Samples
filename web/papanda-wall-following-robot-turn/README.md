@@ -2,26 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-wall-following-robot-turn/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-wall-following-robot-turn/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-wall-following-robot-turn/)
 
-5×5の盤面を進むロボット。左・右で方向を回してから前へ進め、壁に当たらないよう出口4,4を目指します。
+方向を四つの番号で循環させ、前進先に壁があるかを調べる。
 
-操作：1キー／左回転、2キー／前へ、3キー／右回転。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. 左回転（1）、前進（2）、右回転（3）。回転では位置は変わらない。
+2. ■は壁。前進で壁や盤面外に入ろうとしたら位置を維持。
+3. 右下出口に到着で成功。次の座標を確認し、もう一度で再挑戦。
 
-四方向を0〜3の番号で管理し、回転後に4で割った余りを取ることで一周させます。現在の方向に対応する移動量を取り出して、移動先が壁かどうかを判定します。
+前進候補と壁・盤面外の拒否理由、左右回転後の向きを表示。
 
-最初の方向は右です。壁の方向へ前進すると位置が変わりません。右回転で下を向き、壁を避けて進みます。
+[HTML本体](../../docs/demos/papanda-wall-following-robot-turn/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-numeric-types-number-remainder
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-wall-following-robot-turn/test.cjs` — 26項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

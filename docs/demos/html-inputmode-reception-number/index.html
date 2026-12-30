@@ -5,25 +5,26 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf4fa;color:#19384e;font:1.05rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(.75rem,4vw,2.5rem)}h1{font-size:clamp(1.5rem,5vw,2.45rem);line-height:1.25}.tag{padding:.25rem .65rem;border-radius:1rem;background:#d8e8f5;font-weight:700}.panel{background:#fff;border-radius:1.05rem;padding:clamp(.8rem,4vw,1.4rem);box-shadow:0 .55rem 1.8rem #1d405b21}.rows{display:grid;gap:.7rem}.rows article{padding:.55rem;border-radius:.65rem;border:1px solid #abc5d7}.rows h2{font-size:1.05rem;margin:.1rem 0}.rows label{display:block;font-weight:700;margin-top:.35rem}.rows input{font:inherit;min-height:48px;padding:.45rem .5rem;border:2px solid #4b697b;border-radius:.55rem;max-width:100%;width:20ch}.actions{display:flex;gap:.4rem;flex-wrap:wrap}button{font:inherit;min-height:48px;padding:.45rem .6rem;border:2px solid #235675;border-radius:.55rem;background:#fff;color:#204e69}button.primary{background:#235675;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #b54a1a;outline-offset:3px}output{overflow-wrap:anywhere;display:block;padding:.6rem;margin-top:.5rem;background:#edf1f6;border-radius:.5rem;font-weight:700}output[data-result=valid]{background:#e5f7ec;color:#153a24}output[data-result=wrong]{background:#fde9e7;color:#84251d}output[data-result=empty]{background:#fff0d5;color:#572b07}code{font-family:ui-monospace,monospace}[hidden]{display:none!important}
 </style>
-<main><p><span class="tag">Daily Code · HTML</span></p><h1>数字キーボードを希望しても、数字だけにはならない</h1><p>数字を入力しやすくする指定と、数字6桁かを調べる処理は別物です。</p>
+<main><p><span class="tag">Daily Code · HTML</span></p><h1>数字キーボードを希望しても、数字だけにはならない</h1><p><strong>目的：</strong>先頭の0を残して受付番号を入力し、数字キーボードの指定と番号の形式判定を区別します。</p>
 <section class="panel" aria-label="受付番号の比較">
 <ol><li>A・Bの入力欄を押してキーボードを比べる。</li><li>「例：00A123」を押して両方NGになることを見る。</li><li>「例：000123」を押して先頭の0が残ることを確かめる。</li></ol><p id="hint">ルール：半角数字6桁。先頭の0も番号の一部です。実際の番号は入力しないでください。</p>
 <div class="rows">
- <article><h2>A：入力方法の指定なし</h2><p><code>type="text"</code></p><label for="regular">受付番号 A</label><input id="regular" type="text" autocomplete="off" aria-describedby="hint" value="000123"><output id="out-a" for="regular" aria-live="off">未確認</output></article>
- <article><h2>B：数字キーボードを希望</h2><p><code>type="text" inputmode="numeric"</code></p><label for="numeric">受付番号 B</label><input id="numeric" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hint" value="000123"><output id="out-b" for="numeric" aria-live="off">未確認</output></article>
+ <article><h2>A：いつもの入力欄</h2><p><code>type="text"</code></p><label for="regular">受付番号 A</label><input id="regular" type="text" autocomplete="off" aria-describedby="hint" value="000123"><p id="detail-a">文字数と数字以外の文字：未確認</p><output id="out-a" for="regular" aria-live="off">未確認</output></article>
+ <article><h2>B：数字キーボードを希望する入力欄</h2><p><code>type="text" inputmode="numeric"</code></p><label for="numeric">受付番号 B</label><input id="numeric" type="text" inputmode="numeric" autocomplete="off" aria-describedby="hint" value="000123"><p id="detail-b">文字数と数字以外の文字：未確認</p><output id="out-b" for="numeric" aria-live="off">未確認</output></article>
 </div>
 <div id="actions" class="actions" hidden>
  <button class="primary" id="check" type="button">形式を確認</button>
  <button data-example="good" type="button">例：000123</button>
  <button data-example="letters" type="button">例：00A123</button>
+ <button data-example="short" type="button">例：123</button>
  <button data-example="wide" type="button">例：全角数字</button>
  <button data-example="empty" type="button">空にする</button>
 </div>
-<p role="status" id="status">形式の確認にはJavaScriptが必要です。送信・保存は行いません。</p>
+<p><strong>見比べるところ：</strong>キーボードの種類を決めるのは端末です。下の判定は、入力された文字列だけを調べています。</p><p role="status" id="status">形式の確認にはJavaScriptが必要です。送信・保存は行いません。</p>
 </section></main>
 <script>
 "use strict";
-const samples={good:"000123",letters:"00A123",wide:"０００１２３",empty:""};
+const samples={good:"000123",letters:"00A123",wide:"０００１２３",short:"123",empty:""};
 // 受付番号を数値にせず文字列のまま調べる。先頭の0を保持する。
 function classify(value){
  if(value==="")return "empty";
@@ -33,9 +34,12 @@ if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
  const a=$("regular"),b=$("numeric"),status=$("status"),actions=$("actions");
  const labels={empty:"空欄です。",valid:"形式OK（半角数字6桁）",wrong:"形式NG（半角数字6桁にしてください）"};
+ // 文字数と半角数字以外の個数を表示し、どうしてNGなのかを見える化する。
+ function describe(value){return "文字数："+value.length+"／半角数字以外："+(value.match(/[^0-9]/g)||[]).length;}
  function verify(){
    const ka=classify(a.value),kb=classify(b.value);
    // 同じ判定関数でAとBを検査する。inputmodeはここでは使わない。
+   $("detail-a").textContent=describe(a.value); $("detail-b").textContent=describe(b.value);
    $("out-a").dataset.result=ka; $("out-b").dataset.result=kb;
    $("out-a").value=(a.value?"値「"+a.value+"」：":"")+labels[ka];
    $("out-b").value=(b.value?"値「"+b.value+"」：":"")+labels[kb];
@@ -43,6 +47,7 @@ if(typeof document!=="undefined"){
  }
  function changed(event){
    const out=$(event.target===a?"out-a":"out-b");
+   $(event.target===a?"detail-a":"detail-b").textContent="変更後は未確認";
    out.dataset.result="pending"; out.value="変更後は未確認";
    status.textContent="入力を変更しました。「形式を確認」を押してください。";
  }

@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [0とNULLの平均を比較する](concepts/sqlite-nullif-average-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-nullif-average-lab/)
+
 - [数量と単価で小計が変わる](concepts/sqlite-generated-subtotal-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-generated-subtotal-lab/)
 - [Gitの除外規則を診断する](concepts/git-check-ignore-rule-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-check-ignore-rule-lab/)
 - [Gitの共通祖先を探す](concepts/git-merge-base-history-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-merge-base-history-lab/)

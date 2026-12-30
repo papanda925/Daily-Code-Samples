@@ -4,4 +4,6 @@
 
 候補に意図した誤りは、0時から6時前を条件から落とし、空文字列を09:00に補うことです。これは実際の受付ルールや実モデルの動作ではありません。何の送信・集計・受付も行いません。
 
-[ライブ教材](https://papanda925.github.io/Daily-Code-Samples/demos/prompt-regression-night-intake/)。二つの修正を独立に切り替え、通常・固定・境界の点数、個別の誤りを比較。 `node javascript/prompt-regression-night-intake/test-live.mjs` で計算を検査できます。
+## ライブデモ
+
+[ライブ教材](https://papanda925.github.io/Daily-Code-Samples/demos/prompt-regression-night-intake/)。二つの修正を独立に切り替え、通常・固定・境界の点数、個別の誤り・採用保留の理由を比較。固定例や境界で不一致があれば採用保留、全一致でも教材上の合格に限ることを明示します。 `node javascript/prompt-regression-night-intake/test-live.mjs` で計算を検査できます。

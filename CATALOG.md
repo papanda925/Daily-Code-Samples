@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [開発と本番の認証情報を分ける練習](concepts/credential-scope-revocation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/credential-scope-revocation-lab/)
+
 - [重要インフラと漏えい報告の三つの入口](concepts/critical-infrastructure-three-checks-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/critical-infrastructure-three-checks-lab/)
 
 - [委託先の感染連絡を引き継ぐ練習](concepts/vendor-incident-handoff-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/vendor-incident-handoff-lab/)

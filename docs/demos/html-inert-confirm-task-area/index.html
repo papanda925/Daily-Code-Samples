@@ -7,7 +7,7 @@
 </style>
 <main><p><span class="tag">Daily Code · HTML</span></p><h1>確認中だけ、作業欄の操作を休止する</h1><p>架空の受付メモです。ページ全体ではなく、下の作業欄だけを一時的に操作できない状態にします。</p>
 <div class="guide"><strong>目的：</strong>同じボタンでも、止める範囲によって操作できるかが変わると理解する。<ol><li>作業欄の数と、その外側の数を増やします。</li><li>確認欄を開き、両方を押し比べます。外側は操作できます。</li><li>確認を閉じて、今度はモーダル確認を試します。背後の両方が操作できない想定です。閉じれば元に戻ります。</li></ol></div><button id="open" type="button" aria-controls="confirm" aria-expanded="false" disabled>確認欄を開く／閉じる</button>
-<button id="modal-open" type="button" disabled>モーダル確認を開く</button><p id="modal-status" role="status">モーダルは閉じています。</p><dialog id="modal" aria-labelledby="modal-title"><h2 id="modal-title">モーダル確認</h2><p>背後のページは操作できない状態になる想定です。内容は架空です。</p><button id="modal-close" type="button">閉じる</button></dialog><p>作業欄の外側：<output id="outer-count">0</output> 回 <button id="outer-add" type="button">外側の数を増やす</button></p><p id="status" class="status" role="status">この機能にはJavaScriptとinert対応が必要です。</p>
+<button id="modal-open" type="button" disabled>モーダル確認を開く</button><p id="modal-status" role="status">モーダルは閉じています。</p><dialog id="modal" aria-labelledby="modal-title"><h2 id="modal-title">モーダル確認</h2><p>背後のページは操作できない状態になる想定です。内容は架空です。</p><button id="modal-close" type="button">閉じる</button></dialog><p>作業欄の外側：<output id="outer-count">0</output> 回 <button id="outer-add" type="button">外側の数を増やす</button></p><p><label><input type="checkbox" id="move" disabled> 比較：数えるボタンを休止範囲の外へ移す</label></p><div id="outside-slot"></div><p id="position">数えるボタンの位置：作業欄の内側</p><p id="status" class="status" role="status">この機能にはJavaScriptとinert対応が必要です。</p>
 <section id="confirm" class="panel confirm" aria-labelledby="confirm-title" hidden>
 <h2 id="confirm-title">内容の確認</h2><p>備品の見本を確認しています。下の作業欄は休止中です。実際の受付や保存は行いません。</p>
 <button id="close" type="button">確認を閉じて作業へ戻る</button>
@@ -15,7 +15,7 @@
 <p>動作確認用の数：<output id="count" aria-live="off">0</output> 回</p>
 <section id="work" class="panel work" aria-labelledby="work-title">
 <h2 id="work-title">一時休止する作業欄</h2>
-<label for="item">見本の品名</label><input id="item" value="見本のメモ帳" readonly><p><button id="add" type="button">試しに1回数える</button></p>
+<label for="item">見本の品名</label><input id="item" value="見本のメモ帳" readonly><p id="inside-slot"><button id="add" type="button">試しに1回数える</button></p>
 </section>
 </main>
 <script>
@@ -41,6 +41,11 @@ if(typeof document!=="undefined"){
      opener.setAttribute("aria-expanded",String(active));
      status.textContent=active?"確認中：下の作業欄を休止しました。":"通常：下の作業欄を操作できます。";
    }
+   const move=$("move");move.disabled=false;move.addEventListener("change",()=>{
+     // 同じボタン要素を移動する。クリック処理・カウンターは変えない。
+     $(move.checked?"outside-slot":"inside-slot").appendChild($("add"));
+     $("position").textContent="数えるボタンの位置："+(move.checked?"作業欄の外側":"作業欄の内側");
+   });
    opener.disabled=false;update(false);
    opener.addEventListener("click",()=>update(panel.hidden));
    closer.addEventListener("click",()=>{update(false);opener.focus();});

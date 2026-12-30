@@ -14,7 +14,7 @@
  <div><label for="decode">表示時の復号ヒント</label><select id="decode"><option value="auto">auto</option><option value="async">async</option><option value="sync">sync</option></select></div>
 </div>
 </div>
-<div class="stages"><div class="stage" id="load-stage"><strong>① 取得の方針</strong><span id="load-state">eager</span></div><div class="stage" id="decode-stage"><strong>② 復号・表示の方針</strong><span id="decode-state">auto</span></div><div class="stage"><strong>③ 同じ画像</strong>表示の実時間は未計測</div></div><p id="changed" role="status">初期の設定です。</p><figure class="figure"><img id="sample" width="160" height="90" loading="eager" decoding="auto" alt="青空の下に小さな展示室があるイラスト" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIAAACwpMoFAAABa0lEQVR42u3aMUoDQRTH4RzEQ6QVcgGPkcZecxXB0psI6YSUdjZCqmCOYKOFlaAGdmYz/t8Hv+139mObN29xsbpScIvP5/H1qMgAAxZgARZgARZgAQYswJrU+/MN4EDUnwIcS9ubGfAoup2MAQ+k28MY8Fi6zY0BA9a8um2NAQMWYAGmex5jwP5gARZgwIAZm2QBBuw2CbD74K5d3m6qVWujoyBwrZ2sssBVtioBh+9FAwYMGDBgwIAHAn46vGQEGDBgwIABAwYMGDBgwIABAwYMGDBgs2iz6CLAy+v16QEGDLg18O7t+Ge9gSe+A2DAgAEDBgwYMGDAgAEDBgwYMGDAgM2izaIBAwYMGDBgwIABAwYMGPBvwPfbh9kqCDzn5/3WGYBnaL+7O72wswMGDBgwYMCAAQ+gG28MGHC6brYxYMAFdIONc4An6qYahwA30Y00TgBuqJtnDBhwMd0w4/8N3Ek3yfgLWMF9AEsMkuJ942PgAAAAAElFTkSuQmCC"><figcaption>同じ埋め込みPNGを表示します。ページ外の画像は読み込みません。</figcaption></figure>
+<div class="stages"><div class="stage" id="load-stage"><strong>① 取得の方針</strong><span id="load-state">eager</span></div><div class="stage" id="decode-stage"><strong>② 復号・表示の方針</strong><span id="decode-state">auto</span></div><div class="stage"><strong>③ 同じ画像</strong>表示の実時間は未計測</div></div><p id="changed" role="status">初期の設定です。</p><figure class="figure"><img id="sample" width="160" height="90" loading="eager" decoding="auto" alt="青空の下に小さな展示室があるイラスト" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIAAACwpMoFAAABa0lEQVR42u3aMUoDQRTH4RzEQ6QVcgGPkcZecxXB0psI6YSUdjZCqmCOYKOFlaAGdmYz/t8Hv+139mObN29xsbpScIvP5/H1qMgAAxZgARZgARZgAQYswJrU+/MN4EDUnwIcS9ubGfAoup2MAQ+k28MY8Fi6zY0BA9a8um2NAQMWYAGmex5jwP5gARZgwIAZm2QBBuw2CbD74K5d3m6qVWujoyBwrZ2sssBVtioBh+9FAwYMGDBgwIAHAn46vGQEGDBgwIABAwYMGDBgwIABAwYMGDBgs2iz6CLAy+v16QEGDLg18O7t+Ge9gSe+A2DAgAEDBgwYMGDAgAEDBgwYMGDAgM2izaIBAwYMGDBgwIABAwYMGPBvwPfbh9kqCDzn5/3WGYBnaL+7O72wswMGDBgwYMCAAQ+gG28MGHC6brYxYMAFdIONc4An6qYahwA30Y00TgBuqJtnDBhwMd0w4/8N3Ek3yfgLWMF9AEsMkuJ942PgAAAAAElFTkSuQmCC"><figcaption>同じ埋め込みPNGを表示します。ページ外の画像は読み込みません。</figcaption></figure><p><button id="inspect" type="button">現在の画像状態を読む</button></p><p id="image-state" role="status">画像の状態はまだ確認していません。</p><p class="note">completeとnaturalWidthを読みます。画像取得や描画にかかった時間の測定ではありません。</p>
 <div class="choice"><p id="load-explain">loading=eager：遅延読み込みの指定をしません。</p><p id="decode-explain">decoding=auto：復号と表示の扱いを任せます。</p>
 <pre id="snippet">&lt;img … loading="eager" decoding="auto"&gt;</pre></div>
 <p>属性を比べる教材です。通信速度、画像の到着時刻、復号時間は計測しません。</p>
@@ -33,6 +33,11 @@ if(typeof document!=="undefined"){
  let current=$("sample");
  const load=$("load"),decode=$("decode"),src=current.getAttribute("src"),alt=current.getAttribute("alt");
  let previous={load:load.value,decode:decode.value};
+ function inspect(){const done=current.complete, width=current.naturalWidth;
+   $("image-state").textContent=done&&width>0?"complete=true、naturalWidth="+width+"px：画像データを利用できる状態":done?"complete=true、naturalWidth=0：画像が利用できない可能性":"complete=false：準備中。時間は測っていません。";
+ }
+ function watch(img){img.addEventListener("load",()=>{if(current===img)inspect()});img.addEventListener("error",()=>{if(current===img)inspect()});}
+ watch(current);$("inspect").addEventListener("click",inspect);
  function render(){
    const loadChanged=previous.load!==load.value,decodeChanged=previous.decode!==decode.value;
    $("load-stage").dataset.changed=String(loadChanged);$("decode-stage").dataset.changed=String(decodeChanged);
@@ -42,7 +47,7 @@ if(typeof document!=="undefined"){
    for(const [key,value] of [["id","sample"],["width","160"],["height","90"],["alt",alt],["loading",load.value],["decoding",decode.value],["src",src]]){
      img.setAttribute(key,value);
    }
-   current.replaceWith(img);current=img;
+   watch(img);current.replaceWith(img);current=img;inspect();
    $("load-explain").textContent=options[load.value];
    $("decode-explain").textContent=options[decode.value];
    $("snippet").textContent=`<img … loading="${load.value}" decoding="${decode.value}">`;
@@ -52,6 +57,6 @@ if(typeof document!=="undefined"){
  $("below").addEventListener("click",()=>preset("lazy","async"));
  load.addEventListener("change",render);
  decode.addEventListener("change",render);
- $("actions").hidden=false;
+ $("actions").hidden=false;inspect();
 }
 </script></html>

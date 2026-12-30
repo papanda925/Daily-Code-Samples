@@ -1,27 +1,23 @@
-# 信号が変わるまで
+# 信号が変わるまで｜JavaScriptで反応時間を測ってみよう
 
 ## ライブデモ
 
-[ブラウザーで操作する](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-signal-reaction/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-signal-reaction/)
 
+合図の前後で状態を区別し、合図が出てから入力を処理するまでを計測する。
 
-[HTMLソース](../../docs/demos/papanda-signal-reaction/index.html) をローカルブラウザーで開く。依存なし。素材はCSSと文字のみ。公開用HTMLは配置済みです。Pagesの配信・ブラウザー実機は未確認です。
+## 遊び方
 
-開始→待機→合図→押す→結果→再挑戦。早押しは失格。PCはクリックまたは標準ボタンのキー操作、スマホはタップ。別タブへの移動は中断。
+1. 開始後、待って！の間は押さない。
+2. 今！の表示後に押す。
+3. 早押し・中断と有効な記録を区別し、再挑戦。
 
-検証：同じJavaScriptを代用DOM・仮時計で実行し9項目確認。キーの繰り返し抑止を追加。実ブラウザー・実機・公開表示は未確認。表示指示から入力処理までの時間であり、画面の物理的な発光からの反応時間ではない。
+## 教材の焦点
 
-一次資料：https://w3c.github.io/hr-time/
+直近5回の有効記録と早押し・中断を別集計、記録削除、測定範囲とランダム待ち時間を明示。
 
+[HTML本体](../../docs/demos/papanda-signal-reaction/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
-## 代用環境の検査結果
+## 検査
 
-- PASS: 開始で待機
-- PASS: 待機下限1500ms
-- PASS: 早押し失格
-- PASS: 待機上限4000ms
-- PASS: 合図
-- PASS: 差280ms
-- PASS: 再挑戦
-- PASS: 非表示で中断
-- PASS: 繰り返しキー抑止
+`node web/papanda-signal-reaction/test.cjs` — 15項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

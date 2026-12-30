@@ -20,7 +20,7 @@ button[data-dir]{touch-action:none;user-select:none}button:focus-visible{outline
 <p id="instructions">光が来ないレーンへ。矢印キーか画面の左右ボタンで、30秒間かわそう。</p>
 <p id="readout" aria-live="off">あと 30 秒</p>
 <canvas id="board" width="360" height="300" aria-label="3レーンのゲーム画面。接近する光と自分の位置は下にも文字で表示します。"></canvas>
-<p id="position" aria-live="off">自分：中央</p>
+<p id="position" aria-live="off">自分：中央</p><p id="input" aria-live="off">入力：なし</p><p id="danger" aria-live="off">次の光：未開始</p><p>遊び方：左右を押すか長押しで移動し、レーンを外れて光を避けます。触れると失敗、ゲーム内30秒で成功。もう一度で初期化。</p>
 <div class="controls">
 <button type="button" data-dir="-1" disabled aria-label="左へ移動">← 左</button>
 <button type="button" data-dir="1" disabled aria-label="右へ移動">右 →</button>
@@ -68,6 +68,11 @@ function draw(){
   if(current.textContent!==time)current.textContent=time;
   const hint='自分：'+laneNames[lane]+(phase==='play'&&next?' ／ 次の光：'+laneNames[next.lane]:'');
   if(position.textContent!==hint)position.textContent=hint;
+  const active=[...held.values()].at(-1);
+  const input='入力：'+(active?(active.dir<0?'左':'右')+' 長押し中':'なし');
+  const danger=phase==='play'&&next?'次の光：'+laneNames[next.lane]+'／到着まで約 '+Math.max(0,Math.ceil((next.at-elapsed)*10)/10).toFixed(1)+' 秒':'次の光：'+(phase==='end'?'終了':'未開始');
+  if(document.getElementById('input').textContent!==input)document.getElementById('input').textContent=input;
+  if(document.getElementById('danger').textContent!==danger)document.getElementById('danger').textContent=danger;
 }
 function finish(won){
   phase='end';clearHeld();
@@ -120,7 +125,7 @@ window.addEventListener('blur',clearHeld);
 document.addEventListener('visibilitychange',()=>{
   clearHeld();
   if(frame!==null){cancelAnimationFrame(frame);frame=null;}
-  if(phase==='play'&&!document.hidden)frame=requestAnimationFrame(tick);
+  if(phase==='play'){status.textContent=document.hidden?'別タブのため休止':'再開しました。';if(!document.hidden)frame=requestAnimationFrame(tick);}
 });
 draw();
 </script>

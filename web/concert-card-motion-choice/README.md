@@ -2,34 +2,22 @@
 
 ## ライブデモ
 
-GitHub Pages公開先（公開用HTML配置済み・実ブラウザーとPages配信は未確認）：https://papanda925.github.io/Daily-Code-Samples/demos/concert-card-motion-choice/
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/concert-card-motion-choice/)
 
-[HTMLソース](../../docs/demos/concert-card-motion-choice/index.html) を取得してブラウザーで開くと、追加の依存なしで確認できます。
+端末の動きを減らす設定とページ側の選択を比較し、情報を変えず動きだけ調整する。
 
-## 試し方
+## 遊び方
 
-1. 「告知を出す」を押す。通常の設定では、カードが少し下から出てきて、開いたことが文字でも出ます。
-2. 一度閉じ、「動きを減らす」を有効にしてから、もう一度開きます。予定の中身と開閉表示は同じです。
-3. 動きが見えなくても日時が表示されていれば操作は成功です。端末の設定もオンかどうか確かめられます。
+1. 告知を出して閉じる。
+2. 動きを減らしてもう一度開く。
+3. 端末の設定・ページの設定・最終結果を読む。
 
-**ねらい：** 画面を動かす演出を減らしても、操作結果と重要な情報を失わない構成にする。
+## 教材の焦点
 
-## 技術・確認範囲
+端末設定とページ設定を別表示、有効状態とカード開閉を区別し、システムの減少設定を上書きしない。
 
-- [W3C WAI：動きを減らす設定を尊重するCSS](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
-- 依存：標準HTML/CSS/JavaScriptのみ。外部通信なし（利用者が出典リンクを開く操作は別）。架空データと自作の装飾。
-- JSロジック：代用DOMで操作、状態、読み上げ用ラベルの更新を検査。ブラウザー実機、描画、GitHub Pages・WordPress表示は未確認。
+[HTML本体](../../docs/demos/concert-card-motion-choice/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
+## 検査
 
-## 2026-12-23 代用環境の検査
-
-保存HTMLと同じJavaScriptを代用DOMで実行。6項目確認。
-
-- PASS: 告知表示
-- PASS: 動き低減class
-- PASS: 通常状態
-- PASS: 端末設定優先
-- PASS: 端末設定優先維持
-- PASS: 閉じる
-
-CSS・実ブラウザーの描画、スマホ操作、Pages配信は未確認。ここでの検査はJavaScriptの操作・状態・計算の確認です。
+`node web/concert-card-motion-choice/test.cjs` — 12項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

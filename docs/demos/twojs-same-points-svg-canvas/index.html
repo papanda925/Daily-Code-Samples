@@ -9,15 +9,16 @@ body{margin:0}main{width:min(720px,100% - 2rem);margin:2rem auto}.hero,figure,.b
 .frame canvas,.frame svg{width:100%!important;height:100%!important;display:block}
 figcaption{font-size:.87rem;margin:.55rem 0 0}.bar p{margin:.7rem 0 0}
 @media(max-width:570px){.deck{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+ .details{padding:1rem;background:#fff;border:1px solid #c9d8ec;border-radius:1.1rem;margin-bottom:1rem}table{width:100%;border-collapse:collapse}td,th{padding:.4rem;text-align:left;border-bottom:1px solid #c9d8ec}tr[aria-selected=true]{background:#fff3d3}#focus-label{margin-top:.5rem}
 </style></head><body><main>
-<header class="hero"><span class="eyebrow">Daily Code｜Two.js</span><h1>同じ点、違う描き方</h1><p>点セットを切り替え、左右で個数と位置がそろうか見比べます。座標は左上を (0, 0) とします。</p></header>
+<header class="hero"><span class="eyebrow">Daily Code｜Two.js</span><h1>同じ点、違う描き方</h1><p>一つの座標データをSVGとCanvasに渡し、点を足したり選んだりして、二つの描き方を見比べます。</p></header>
 <section class="bar" aria-label="点セットの操作"><div class="controls">
-<button type="button" data-sample="warm" aria-pressed="true" disabled>点セット A：4個</button><button type="button" data-sample="cool" aria-pressed="false" disabled>点セット B：5個</button></div>
+<button type="button" data-sample="warm" aria-pressed="true" disabled>点セット A：4個</button><button type="button" data-sample="cool" aria-pressed="false" disabled>点セット B：5個</button></div><p>次に3番の点だけを強調しましょう。</p><div class="controls"><button type="button" id="highlight" aria-pressed="false" disabled>3番を強調</button><button type="button" id="reset" disabled>最初の状態に戻す</button></div><p id="focus-label">強調なし</p>
 <p id="status" aria-live="polite">描画を準備しています。</p></section>
 <div class="deck">
 <figure><h2>SVG</h2><div class="frame" id="svg" aria-hidden="true"></div><figcaption>図形を要素として表します。</figcaption></figure>
 <figure><h2>Canvas</h2><div class="frame" id="canvas" aria-hidden="true"></div><figcaption>描画面にピクセルとして描きます。</figcaption></figure>
-</div><noscript>デモの操作にはJavaScriptが必要です。</noscript></main>
+</div><section class="details"><h2>共通の座標データ</h2><p>左上が (0, 0) です。表は実際に描画命令へ渡した値で、画像から逆算したものではありません。</p><table><thead><tr><th scope="col">点</th><th scope="col">x</th><th scope="col">y</th><th scope="col">状態</th></tr></thead><tbody id="coordinates"></tbody></table></section><noscript>デモの操作にはJavaScriptが必要です。</noscript></main>
 <script src="./vendor/two.min.js"></script>
 <script>
 (() => {
@@ -30,6 +31,9 @@ figcaption{font-size:.87rem;margin:.55rem 0 0}.bar p{margin:.7rem 0 0}
     status.textContent = 'Two.jsを読み込めませんでした。同梱ファイルの配置を確認してください。';
     return;
   }
+  const highlight = document.querySelector('#highlight'), reset = document.querySelector('#reset');
+  const table = document.querySelector('#coordinates'), focus = document.querySelector('#focus-label');
+  let key = 'warm', selected = false;
   try {
     const size = { width: 320, height: 184, autostart: false };
     const panels = [['#svg', Two.Types.svg], ['#canvas', Two.Types.canvas]];
@@ -45,14 +49,15 @@ figcaption{font-size:.87rem;margin:.55rem 0 0}.bar p{margin:.7rem 0 0}
         line.stroke = '#e0e8f2';
       }
     };
-    const draw = (key) => {
+    const draw = () => {
       const values = samples[key];
       for (const view of views) {
         view.clear();
         makeGrid(view);
-        for (const [x, y] of values) {
-          const dot = view.makeCircle(x, y, 7);
-          dot.fill = key === 'warm' ? '#a53420' : '#184a8b';
+        for (const [i, [x, y]] of values.entries()) {
+          const active = selected && i === 2;
+          const dot = view.makeCircle(x, y, active ? 11 : 7);
+          dot.fill = active ? '#8b5200' : key === 'warm' ? '#a53420' : '#184a8b';
           dot.noStroke();
         }
         view.update();
@@ -60,16 +65,30 @@ figcaption{font-size:.87rem;margin:.55rem 0 0}.bar p{margin:.7rem 0 0}
       for (const button of document.querySelectorAll('[data-sample]')) {
         button.setAttribute('aria-pressed', String(button.dataset.sample === key));
       }
+      highlight.setAttribute('aria-pressed', String(selected));
+      focus.textContent = selected ? '3番を強調中（半径11）' : '強調なし（半径7）';
+      table.replaceChildren(...values.map(([x,y], i) => {
+        const tr = document.createElement('tr');
+        for (const value of [i+1,x,y,selected && i===2 ? '強調' : '通常']) {
+          const td = document.createElement('td'); td.textContent = String(value); tr.append(td);
+        }
+        if (selected && i===2) tr.style.background = '#fff3d3';
+        return tr;
+      }));
       status.textContent = `SVG・Canvasともに ${values.length} 個。座標: ${values.map(([x,y]) => `(${x}, ${y})`).join('、')}`;
     };
     for (const button of document.querySelectorAll('[data-sample]')) {
       button.disabled = false;
-      button.addEventListener('click', () => draw(button.dataset.sample));
+      button.addEventListener('click', () => { key = button.dataset.sample; draw(); });
     }
-    draw('warm');
+    highlight.disabled = reset.disabled = false;
+    highlight.addEventListener('click', () => { selected = !selected; draw(); });
+    reset.addEventListener('click', () => { key = 'warm'; selected = false; draw(); });
+    draw();
   } catch {
     status.textContent = '描画を開始できませんでした。Canvas と SVG が使えるブラウザーで開き直してください。';
     for (const button of document.querySelectorAll('[data-sample]')) button.disabled = true;
+    highlight.disabled = reset.disabled = true;
   }
 })();
 </script></body></html>

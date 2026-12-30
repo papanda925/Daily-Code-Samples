@@ -18,23 +18,28 @@
  <button type="button" disabled>0秒：丸い目印</button><button type="button" disabled>2秒：二つの四角</button><button type="button" disabled>4秒：三角の目印</button>
 </div>
 <p id="status" role="status">章を選ぶと、指定した移動先を表示します。</p>
-<p>現在の再生位置：<output id="time" aria-live="off">未取得</output></p>
+<p>現在の再生位置：<output id="time" aria-live="off">未取得</output></p><p>現在の章：<output id="active-chapter" aria-live="off">未取得</output></p>
 </section></main>
 <script>
 "use strict";
 // VTTが読めないときも、既知の章名と開始秒を表示する。
 const note=[
- {startTime:0,text:"丸い目印"},{startTime:2,text:"二つの四角"},{startTime:4,text:"三角の目印"}
+ {startTime:0,endTime:2,text:"丸い目印"},{startTime:2,endTime:4,text:"二つの四角"},{startTime:4,endTime:6,text:"三角の目印"}
 ];
 const displayTime=s=>Number.isFinite(s)?s.toFixed(1)+"秒":"未取得";
 // キュー（時間と文字の組）から、この6秒の動画で有効な章だけを取り出す。
 function chapterList(cues){
  if(!cues)return [];
- return Array.from(cues,c=>({startTime:c.startTime,text:c.text})).filter(c=>Number.isFinite(c.startTime)&&c.startTime>=0&&c.startTime<6&&typeof c.text==="string"&&c.text.trim()!=="");
+ return Array.from(cues,c=>({startTime:c.startTime,endTime:c.endTime,text:c.text})).filter(c=>Number.isFinite(c.startTime)&&c.startTime>=0&&c.startTime<6&&Number.isFinite(c.endTime)&&c.endTime>c.startTime&&c.endTime<=6&&typeof c.text==="string"&&c.text.trim()!=="");
 }
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id),v=$("clip"),track=$("chapters"),buttons=$("buttons"),source=$("source-note"),status=$("status"),time=$("time");
  let chapters=note,read=false,failed=false;
+ function updatePosition(){
+   time.value=displayTime(v.currentTime);
+   const active=chapters.filter(c=>v.currentTime>=c.startTime&&v.currentTime<c.endTime);
+   $("active-chapter").value=v.readyState<1||failed?"未取得":active.length===1?active[0].text:active.length>1?"章が重複":"章の範囲外";
+ }
  function render(){
    buttons.replaceChildren(...chapters.map(c=>{
      const b=document.createElement("button");
@@ -50,7 +55,7 @@ if(typeof document!=="undefined"){
      return b;
    }));
    source.textContent=read?"WebVTTから読み取った章：":"固定の時刻メモ（WebVTTを読めないときにも使用）：";
-   time.value=displayTime(v.currentTime);
+   updatePosition();
  }
  function readTrack(){
    const fromFile=chapterList(track.track?.cues);
@@ -60,7 +65,7 @@ if(typeof document!=="undefined"){
  }
  v.addEventListener("loadedmetadata",render);
  // 移動の指定と、実際に動画が到達した位置は別々に表示する。
- for(const n of ["timeupdate","seeked"])v.addEventListener(n,()=>{time.value=displayTime(v.currentTime);});
+ for(const n of ["timeupdate","seeked"])v.addEventListener(n,updatePosition);
  function mediaError(){failed=true;render();status.textContent="動画を再生できません。章ボタンのラベルで時刻を読めます。";}
  v.addEventListener("error",mediaError);$("media-file").addEventListener("error",mediaError);
  track.addEventListener("load",readTrack);

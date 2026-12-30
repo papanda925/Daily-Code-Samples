@@ -2,27 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-single-line-skate/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-single-line-skate/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-single-line-skate/)
 
-5×5の氷上を一歩ずつ滑り、通ったマスを二度通らず12マスを目指します。左右の回転と前進を選びます。
+一筆書きの移動履歴を保存し、壁と以前の軌跡への接触を判定する。
 
-操作：1キー／左回転、2キー／前へ、3キー／右回転。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. 5×5。左回転（1）、前進（2）、右回転（3）。回転だけでは位置は変化しない。
+2. 前進先が盤面外または以前通ったマスなら失敗。開始マスを含め12マスで成功。
+3. 次の位置を予測し、軌跡のない道を選ぶ。もう一度でリセット。
 
-現在位置と以前通った位置の配列を別にして、移動先が配列に含まれるかを確かめます。見た目の線の上を通ったかではなく座標の一致で判定します。
+前進候補、壁と過去の軌跡との接触理由、履歴を表示。
 
-初期位置は右向き。1歩進んでから右へ2回回転して左向きに戻し、前進すると過去のマスに当たり終了します。
+[HTML本体](../../docs/demos/papanda-single-line-skate/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-single-line-skate/test.cjs` — 24項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

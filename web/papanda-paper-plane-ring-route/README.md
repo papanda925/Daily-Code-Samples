@@ -2,26 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-paper-plane-ring-route/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-paper-plane-ring-route/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-paper-plane-ring-route/)
 
-紙飛行機で6区間を進みます。上昇・水平・下降から一つ選び、風の影響を受けた後に指定された高さのリングをくぐります。
+風と自分の操作の加算で高さを決め、区間ごとの見本を通過する。
 
-操作：1キー／上昇、2キー／水平、3キー／下降。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. 6区間で高さ0〜4。上昇（1）、維持（2）、下降（3）。
+2. 次の高さ＝今の高さ＋補正＋風（範囲0〜4）。リングの高さと一致で1点。
+3. 6区間終了、通過履歴を確認。もう一度で再挑戦。
 
-画面に表示された風を高さの更新に加えてからリングの高さを比較します。加算する順番を変えると判定が異なる場合があるので、進んだ後の値を基準にします。
+現在高さ・風・目標、候補3操作、処理済み区間の判定履歴を明示。
 
-最初の風は上向き1、今の高さは1。水平を選ぶと高さ2となり最初のリングに合います。次は下向きの風を見て進み方を決めます。
+[HTML本体](../../docs/demos/papanda-paper-plane-ring-route/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-paper-plane-ring-route/test.cjs` — 26項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

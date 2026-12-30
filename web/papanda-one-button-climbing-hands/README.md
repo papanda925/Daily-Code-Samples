@@ -2,26 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-one-button-climbing-hands/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-one-button-climbing-hands/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-one-button-climbing-hands/)
 
-一ボタンを押すと左右の手を交互に出します。次の棚には必要な手の表示があり、6段のうち届く棚だけ登ります。合わない手ではその場で手を入れ替えます。
+一つのボタンで右手・左手の状態を反転し、必要な手と一致したときだけ登る。
 
-操作：1キー／手を入れ替える。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. スタート。手を出す（1）で右・左を交互に入れ替える。
+2. 棚の指定と手が一致すると1段進む。不一致でも手だけ切り替わる。
+3. 6段登れば成功。次に出す手を確認、もう一度で初期化。
 
-左と右の二状態は真偽値で扱えます。タップごとに状態を反転させると、ボタンを分けなくても交互に操作できます。登段と手の状態は別の変数で管理します。
+現在・次の手と棚の要求・次の操作の結果、段数を別表示。
 
-最初は左手から開始し、次は右手を出す状態です。必要な手が右の棚では進み、必要な手と違う棚では位置が変わらないことを比べます。
+[HTML本体](../../docs/demos/papanda-one-button-climbing-hands/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-isstrictlyequal
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-one-button-climbing-hands/test.cjs` — 23項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

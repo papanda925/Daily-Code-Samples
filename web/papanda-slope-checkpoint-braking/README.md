@@ -2,27 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-slope-checkpoint-braking/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-slope-checkpoint-braking/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-slope-checkpoint-braking/)
 
-坂の上の球を1手ごとに進め、ブレーキで速度を下げます。位置9〜11の間で停止すると成功。行き過ぎれば失敗です。
+位置の範囲と速度0という二条件で停止成功を判定する。
 
-操作：1キー／前進、2キー／減速、3キー／停止確認。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. 位置0・速度3で開始。前進（1）、減速（2）、停止確認（3）。
+2. 前進は位置＋速度、減速は速度−1（下限0）。位置9〜11・速度0の両方で成功。
+3. 位置11を超えたら失敗。停止確認の条件不一致は続行可、もう一度でリセット。
 
-位置は現在の速度を加えて更新します。停止は速度0と目標範囲内を両方確認して判定します。速度を減らす操作だけで位置が動くかはゲーム内の更新順で決めます。
+位置と速度の条件、前進と減速後の予測を分離。メーターは条件の成立数。
 
-速度3のまま3回進むと位置9。そこで減速して速度0にしてから停止する場合と、4回進んで範囲を過ぎる場合を比べます。
+[HTML本体](../../docs/demos/papanda-slope-checkpoint-braking/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-slope-checkpoint-braking/test.cjs` — 24項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

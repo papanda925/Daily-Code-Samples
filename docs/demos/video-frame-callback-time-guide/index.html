@@ -15,9 +15,9 @@
 <dt>読んだ時点の再生位置</dt><dd id="position">―</dd>
 <dt>関数が呼ばれた時刻</dt><dd id="call">―</dd>
 <dt>フレームの表示予定時刻</dt><dd id="expected">―</dd>
-<dt>壁時計（UTC、参考）</dt><dd id="wall">―</dd>
+<dt>同じ時計の差（表示予定 − 呼出）</dt><dd id="delta">―</dd><dt>壁時計（UTC、参考）</dt><dd id="wall">―</dd>
 </dl></div>
-<p>動画内の二つは秒、ページの時刻はミリ秒です。壁時計は日付を含む時計。これらをそのまま足したり引いたりしません。</p><h2>3. 同じコマ・異なる表示予定</h2><p>模擬コマを出してから押せます。表示予定だけを16ms進めた架空の値と比較します。動画自体の速度は変わりません。</p><button type="button" id="delay" disabled>表示予定だけ16ms遅い例を比べる</button><p id="comparison" role="status">まだ比較していません。</p><p>素材に字幕や説明を対応させるならmediaTime、描画の予定を見るならexpectedDisplayTimeを確認します。表示予定は実際に画面が光った時刻ではありません。</p>
+<p>動画内の二つは秒、ページの時刻はミリ秒です。壁時計は日付を含む時計。異なる時計をそのまま足したり引いたりしません。同じページ時計の二つの値の差は、表示予定までの目安であり実際の表示遅延ではありません。</p><h2>3. 同じコマ・異なる表示予定</h2><p>模擬コマを出してから押せます。表示予定だけを16ms進めた架空の値と比較します。動画自体の速度は変わりません。</p><button type="button" id="delay" disabled>表示予定だけ16ms遅い例を比べる</button><p id="comparison" role="status">まだ比較していません。</p><p>素材に字幕や説明を対応させるならmediaTime、描画の予定を見るならexpectedDisplayTimeを確認します。表示予定は実際に画面が光った時刻ではありません。</p>
 </section></main>
 <script>
 "use strict";
@@ -28,7 +28,7 @@ const examples=[
 ];
 function showValues(now,info,position,wall){
  const fmt=(v,unit)=>Number.isFinite(v)?v.toFixed(unit==="s"?3:1)+" "+unit:"取得できません";
- return {media:fmt(info.mediaTime,"s"),position:fmt(position,"s"),call:fmt(now,"ms"),expected:fmt(info.expectedDisplayTime,"ms"),wall};
+ return {media:fmt(info.mediaTime,"s"),position:fmt(position,"s"),call:fmt(now,"ms"),expected:fmt(info.expectedDisplayTime,"ms"),delta:fmt(info.expectedDisplayTime-now,"ms"),wall};
 }
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
@@ -51,7 +51,7 @@ if(typeof document!=="undefined"){
  status.textContent=native?"未再生：動画の再生か模擬値を選べます。":"この環境では動画フレームAPIを利用できません。模擬値で比較できます。";
  play.addEventListener("click",async()=>{
    mode="native";stopWatch();pause.disabled=false;delay.disabled=true;comparison.textContent="実APIは比較用の模擬値とは別です。";
-   paint({media:"―",position:"―",call:"―",expected:"―",wall:"―"});
+   paint({media:"―",position:"―",call:"―",expected:"―",delta:"―",wall:"―"});
    status.textContent="実APIモード：再生を開始しています。";
    try{await v.play();if(mode==="native"&&!v.paused){status.textContent="実APIモード：再生中。次のフレームを観察します。";watch();}}
    catch{if(mode==="native"){stopWatch();pause.disabled=true;status.textContent="動画を再生できませんでした。模擬値で比較できます。";}}

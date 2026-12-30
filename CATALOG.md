@@ -6,6 +6,10 @@
 
 ## 一般記事の体験教材
 
+- [港の受付記録と判断を分ける](concepts/port-gate-pending-permission-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/port-gate-pending-permission-lab/)
+- [外部キーの違反を見つける](concepts/sqlite-foreign-key-check-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-foreign-key-check-lab/)
+- [固定ヘッダーとスクロール先を比べる](web/css-scroll-padding-fixed-header-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/css-scroll-padding-fixed-header-lab/)
+
 - [通信の復旧と秘密の保護を別々に読む](concepts/telecom-outage-secrecy-notice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/telecom-outage-secrecy-notice-lab/)
 
 - [船と陸の受領記録を照合する練習](concepts/ship-shore-receipt-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/ship-shore-receipt-lab/)

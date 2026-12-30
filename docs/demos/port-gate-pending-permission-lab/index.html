@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>港の受付記録と判断を分ける</title>
+<style>
+:root{font-family:system-ui,sans-serif;line-height:1.65;color:#18334b;background:#eef5f9}*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:18px}h1{line-height:1.3;font-size:clamp(1.5rem,5vw,2.25rem)}h2{font-size:1.25rem}section{background:white;border:1px solid #c4d7e6;border-radius:16px;padding:16px;margin:16px 0}button,select{font:inherit;min-height:46px;padding:9px 13px;border:1px solid #5782a4;border-radius:10px;background:#e9f2fa;color:#18334b}button:not(:disabled){cursor:pointer}button:disabled,select:disabled{opacity:.48}button:focus-visible,select:focus-visible{outline:3px solid #db8b00;outline-offset:2px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.card{border-radius:12px;background:#eaf2ff;padding:12px;border:1px solid #9ab6df}.card strong{display:block}.warn{background:#fff3d1;border-color:#c59a48}.good{background:#ddf3e5;border-color:#78b999}.action{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.note{font-size:.92rem;color:#425d72}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #d0deea;padding:7px}output{display:block;border-left:4px solid #376db1;padding:9px;background:#f0f6fd;margin:8px 0} 
+</style></head><body><main><h1>港の受付記録と判断を分ける</h1><p>受付を記録しても、許可は決まりません。架空の受付G-17で、状態の違いを見てみましょう。</p><section><h2>1. 申し出、照会、判断を順に記録する</h2><div class="cards"><div class="card" id="record-card"><strong>申し出</strong><span id="recorded"></span></div><div class="card" id="lookup-card"><strong>予約照会</strong><span id="lookup-status"></span></div><div class="card" id="decision-card"><strong>判断結果</strong><span id="decision"></span></div></div><p class="action"><button id="record">申し出を記録</button><label>予約の結果 <select id="lookup"><option value="unknown">未確認</option><option value="same">一致</option><option value="different">不一致</option></select></label><button id="receipt">所定の判断結果を受領（模擬）</button><button id="reset">初期化</button></p><output id="message" role="status"></output></section><section><h2>2. 何が変わった？</h2><ol><li>申し出を記録するだけでは照会も判断も済みません。</li><li>一致に切り替えても判断結果は未確定です。</li><li>初期化して不一致を選び、引き継ぎ表示を確認します。</li></ol><p class="note">これは受付状態の概念を学ぶ模擬教材です。実際の港の入場判断・照会・通過操作や許可の発行はできません。正規の施設手続に従ってください。</p></section></main><script>const by=id=>document.getElementById(id);
+let recorded=false,match='unknown',received=false;
+function draw(){
+ by('recorded').textContent=recorded?'G-17 記録済み':'未記録';
+ by('lookup').disabled=!recorded;by('lookup').value=match;
+ by('lookup-status').textContent=match==='unknown'?'未確認':match==='same'?'一致':'不一致';
+ by('decision').textContent=received?'判断結果を受領（模擬）':'未確定';
+ by('receipt').disabled=!recorded||match!=='same'||received;
+ by('record').disabled=recorded;
+ by('message').textContent=!recorded?'申し出を記録してください。':match==='unknown'?'予約照会不能。確認を引き継ぐ。':match==='different'?'差異あり。所定の担当に引き継ぐ。':received?'判断結果の受領を記録。実搬入は別。':'予約一致。所定の判断を待つ。';
+ by('record-card').className='card '+(recorded?'good':'warn');
+ by('lookup-card').className='card '+(match==='same'?'good':'warn');
+ by('decision-card').className='card '+(received?'good':'warn');
+}
+by('record').onclick=()=>{recorded=true;draw()};
+by('lookup').onchange=e=>{if(!recorded)return;match=e.target.value;received=false;draw()};
+by('receipt').onclick=()=>{if(recorded&&match==='same'){received=true;draw()}};
+by('reset').onclick=()=>{recorded=false;match='unknown';received=false;draw()};
+draw();</script></body></html>

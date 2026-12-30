@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定ヘッダーとスクロール先を比べる</title>
+<style>
+:root{font-family:system-ui,sans-serif;line-height:1.65;color:#18334b;background:#eef5f9}*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:18px}h1{line-height:1.3;font-size:clamp(1.5rem,5vw,2.25rem)}h2{font-size:1.25rem}section{background:white;border:1px solid #c4d7e6;border-radius:16px;padding:16px;margin:16px 0}button,select{font:inherit;min-height:46px;padding:9px 13px;border:1px solid #5782a4;border-radius:10px;background:#e9f2fa;color:#18334b}button:not(:disabled){cursor:pointer}button:disabled,select:disabled{opacity:.48}button:focus-visible,select:focus-visible{outline:3px solid #db8b00;outline-offset:2px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.card{border-radius:12px;background:#eaf2ff;padding:12px;border:1px solid #9ab6df}.card strong{display:block}.warn{background:#fff3d1;border-color:#c59a48}.good{background:#ddf3e5;border-color:#78b999}.action{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.note{font-size:.92rem;color:#425d72}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #d0deea;padding:7px}output{display:block;border-left:4px solid #376db1;padding:9px;background:#f0f6fd;margin:8px 0} #panel{position:relative;height:260px;overflow:auto;border:2px solid #7295b4;border-radius:12px;--height:64px;scroll-padding-top:0}
+#bar{position:sticky;top:0;height:var(--height);background:#193c68;color:white;z-index:1;padding:12px;display:flex;align-items:center}
+#panel article{height:290px;background:#f6f8fc;border-bottom:1px solid #c2d2e2;padding:0 12px}
+#panel article h3{margin:0;background:#fce7a4;padding:4px 8px;font-size:1.15rem}
+#panel article p{padding:8px}
+</style></head><body><main><h1>固定ヘッダーとスクロール先を比べる</h1><p>同じ「配送へ」でも、補正値によって見出しの隠れ方が変わります。下の枠内で実際にスクロールします。</p><section><h2>1. 比較する条件を選ぶ</h2><div class="action"><label>ヘッダーの高さ <select id="height"><option>64</option><option>96</option></select> px</label><label>補正値 <select id="pad"><option>0</option><option>64</option><option>96</option></select> px</label><button id="go">配送へ</button><button id="back">先頭へ</button></div><output id="code"></output><div id="panel" tabindex="0" aria-label="スクロール実験"><div id="bar">🗂 固定風ヘッダー</div><article id="billing"><h3>料金</h3><p>料金の説明。ここから下に進みます。</p></article><article id="delivery"><h3>配送</h3><p>配送の説明。黄色い見出しが見えるか確認。</p></article><article><h3>お問い合わせ</h3><p>最後までのスクロール範囲を確保する節です。</p></article></div><output id="measure" role="status"></output></section><section><h2>2. 値を比較する</h2><ol><li>補正0pxで配送へ。</li><li>補正64pxにして、もう一度配送へ。</li><li>高さ96px・補正64pxで配送へ。次に補正96pxで再比較。</li></ol><p class="note">枠内の固定風ヘッダーはposition:stickyで実装しています。補正を変えるのは実際にスクロールするパネルです。ページ全体の固定ヘッダーならhtmlに指定します。</p></section></main><script>const by=id=>document.getElementById(id),panel=by('panel'),bar=by('bar'),target=by('delivery');
+function update(){
+ const height=+by('height').value,pad=+by('pad').value;
+ panel.style.setProperty('--height',height+'px');panel.style.scrollPaddingTop=pad+'px';
+ by('code').textContent='scroll-padding-top: '+pad+'px;  ヘッダー: '+height+'px';
+ measure();
+}
+function measure(){
+ const y=Math.round(target.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientTop);
+ const h=Math.round(bar.getBoundingClientRect().height);
+ const label=y>=panel.clientHeight||y<0?'移動先は表示範囲外':y<h?'見出し上端がヘッダーに重なる':'見出し上端がヘッダーの下';
+ by('measure').textContent='移動先上端: '+y+'px ／ ヘッダー: '+h+'px ／ '+label;
+}
+by('height').onchange=update;by('pad').onchange=update;
+by('go').onclick=()=>{target.scrollIntoView({block:'start',behavior:'instant'});measure()};
+by('back').onclick=()=>{panel.scrollTop=0;measure()};
+panel.addEventListener('scroll',measure);update();</script></body></html>

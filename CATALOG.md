@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [委託先の感染連絡を引き継ぐ練習](concepts/vendor-incident-handoff-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/vendor-incident-handoff-lab/)
+
 - [携帯と放送：20分の障害を読み分ける](concepts/mobile-broadcast-incident-evidence-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/mobile-broadcast-incident-evidence-lab/)
 
 - [サイバー被害報告：様式・提出・受付を区別](concepts/cyber-report-form-receipt-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/cyber-report-form-receipt-lab/)

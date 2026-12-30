@@ -2,27 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rotating-pot-circle/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rotating-pot-circle/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rotating-pot-circle/)
 
-輪に並んだ4つの鉢植えを順番を維持しながら回転し、花・葉・芽・実の見本と一致させます。左・右へ輪を1つ回します。
+輪に並んだ物の順序を保ち、端の要素を反対の端へ移す循環シフトを理解しよう。
 
-操作：1キー／左へ1つ、2キー／右へ1つ。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. 4つの鉢の見本は花・葉・芽・実。左（1）、右（2）で輪全体を1つ回します。
+2. 端の鉢が反対の端へ回り込みます。4つ全てが見本の同じ位置に来たら成功。
+3. 左へ1回と右へ1回が逆の操作であることを比較し、もう一度でやり直す。
 
 ## 教材の焦点
 
-先頭を末尾へ移動すれば左回転、末尾を先頭へ移せば右回転になります。配列の並びの循環を保ったまま位置だけを変えられます。
+配列の各位置、左・右の次状態と見本の差を見えるように変更。
 
-現在は芽・実・花・葉。左または右へ2回回すと花・葉・芽・実に一致します。一回だけでは一致しません。
+[HTML本体](../../docs/demos/papanda-rotating-pot-circle/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-numeric-types-number-remainder
-- https://tc39.es/ecma262/#sec-array.prototype.shift
-- https://tc39.es/ecma262/#sec-array.prototype.push
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-rotating-pot-circle/test.cjs` — 22項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

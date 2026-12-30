@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-fair-cake-slices/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-fair-cake-slices/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-fair-cake-slices/)
 
-4×4に分割できるケーキを縦または横の1本の直線で切ります。両側の面積8マスずつ、飾り2個ずつになれば成功です。
+ケーキの面積と飾りの個数を別々に数えて、二つの公平条件を同時に満たそう。
 
-操作：1キー／縦／横、2キー／切り口−、3キー／切り口＋、4キー／切る。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. 4×4のケーキに飾り4個。縦／横（1）、切り口−／＋（2・3）で線を選びます。
+2. 青と橙は分ける側A・B。面積8:8と飾り2:2の両方になれば成功。
+3. 切る（4）で判定。縦に中央で切った場合と、横に中央で切った場合を比べよう。
 
 ## 教材の焦点
 
-面積と飾りの数は別々に集計します。面積が同じでも飾りの配置に偏りがあれば両方が公平という条件を満たさない場合があります。
+A・Bの文字表示、面積と飾りの等しさを別表示、二条件の充足率に修正。
 
-縦の中央で切ると面積は8ずつですが、飾りは左に集まっています。横の中央で切ると面積と飾りが両方等しくなります。
+[HTML本体](../../docs/demos/papanda-fair-cake-slices/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-fair-cake-slices/test.cjs` — 26項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-double-balloon-alpha-overlap/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-double-balloon-alpha-overlap/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-double-balloon-alpha-overlap/)
 
-2つの気球の透明度をそれぞれ0.25、0.5、0.75から調整し、重なった場所の不透明度0.75に合わせます。各気球の透明度も表示します。
+二つの半透明な形が重なるとき、不透明度がどう合成されるか計算で理解しよう。
 
-操作：1キー／A＋、2キー／A−、3キー／B＋、4キー／B−、5キー／比較。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. A・Bの不透明度を0.25、0.50、0.75から増減（1〜4）します。
+2. 重なりはA+B×(1−A)。単純に加えた数字と違います。比較（5）で目標0.75か確認。
+3. A・Bを0.50ずつに合わせると成功。もう一度で両方0.25に戻ります。
 
 ## 教材の焦点
 
-2つの半透明が重なると単純な足し算で1以上になるのではなく、ソースオーバーのアルファ合成では a+b×(1−a) になります。ここでは同じ色の気球の不透明度だけを比較します。 不透明な背景に重ねた最終画面全体のアルファではなく、背景に重ねる前の二つの気球の合成値を表示しています。
+透明度と不透明度の混同を解消し、単純加算・合成計算・見本との差を表示。
 
-0.5と0.5を重ねると不透明度0.75。0.25と0.25では0.4375です。別々の透明度を同じように増やして比べます。
+[HTML本体](../../docs/demos/papanda-double-balloon-alpha-overlap/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://www.w3.org/TR/compositing-1/#simplealphacompositing
-- https://www.w3.org/TR/css-transforms-1/#transform-property
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-double-balloon-alpha-overlap/test.cjs` — 27項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

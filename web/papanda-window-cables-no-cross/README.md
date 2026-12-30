@@ -2,27 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-window-cables-no-cross/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-window-cables-no-cross/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-window-cables-no-cross/)
 
-5×5の差込口AとBを同じ印の終点へ線で結びます。各線は上下左右に1マスずつ伸ばし、他の線や使用済みのマスを通れません。Aを結んでからBへ切り替えます。
+線を一本ずつ伸ばし、既に使ったマスと重ならないかを確かめよう。
 
-操作：1キー／上、2キー／右、3キー／下、4キー／左。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. Aは左上から右上、Bは左下から右下へつなぎます。上下左右（1〜4）で1マス移動。
+2. 線は自分の経路、他の線、他方の終点を通れません。Aを結ぶとBへ自動切り替え。
+3. 両方接続で成功。行き止まりになった場合はもう一度でやり直し。
 
 ## 教材の焦点
 
-経路をマス番号の配列で保持すれば、追加したい点が他の経路に含まれているかを調べられます。ここでは格子上の経路なので、同じマスに線を重ねないルールです。
+線の先端と経路を示し、盤面外・自分・別線・別終点を分けて拒否、次の一手を予測。
 
-Aは左上0から右上4へ、Bは左下20から右下24へ結ぶと成功。Aの経路を進んだ後で同じマスへ戻ることはできません。
+[HTML本体](../../docs/demos/papanda-window-cables-no-cross/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://tc39.es/ecma262/#sec-binary-logical-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-window-cables-no-cross/test.cjs` — 27項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

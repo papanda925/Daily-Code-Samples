@@ -2,25 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-shadow-display-blocks/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-shadow-display-blocks/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-shadow-display-blocks/)
 
-中心の照明は固定。3つの積み木の高さを変更し、影の長さを見本2、4、6に合わせるゲームです。高さを増やす、減らす、次の積み木を選ぶ、から操作します。
+高さから影の長さを計算する単純なモデルで、見本との差を減らそう。
 
-操作：1キー／高さ＋、2キー／高さ−、3キー／次の積み木。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで3つの高さは1、見本の影は2・4・6。高さ＋（1）、高さ−（2）、次の積み木（3）で操作。
+2. この教材の影は高さ×2。実際の光の物理ではなく、計算を学ぶためのルール。
+3. 3つとも見本と一致したら成功。高さは0〜4、もう一度で戻ります。
 
 ## 教材の焦点
 
-教材の光線を一定の角度と仮定し、影の長さを高さの2倍として単純化します。画面の見本と現在計算された長さを比較します。実際の光源の距離や形状を表す物理シミュレーションではありません。
+積み木ごとの高さ×2、見本との差、上下限、選択対象を表示。架空の計算モデルであることを明示。
 
-高さ1から2へ変更すると影は2から4へ伸びます。1、2、3の順に高さをそろえ、影が見本2、4、6と一致するか確認します。
+[HTML本体](../../docs/demos/papanda-shadow-display-blocks/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-shadow-display-blocks/test.cjs` — 26項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-one-glowing-face-box-roll/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-one-glowing-face-box-roll/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-one-glowing-face-box-roll/)
 
-印の付いた箱を左右へ転がして4マス先まで移動し、印の面が上に戻ったら成功。4つの向きの状態が順に変わります。
+箱を転がすとき、位置と印のある面を別々の数値で表そう。
 
-操作：1キー／左へ転がす、2キー／右へ転がす、3キー／上面確認。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで位置0、印は上。左右へ転がす（1・2）と位置と面が変わります。
+2. 上面確認（3）で、位置4と印が上の両方を確認。途中で確認しても成功しません。
+3. 4マス右へ転がして確認すれば成功。左へ戻すと面も逆順に戻ります。
 
 ## 教材の焦点
 
-左右に転がすたびに、上、右、下、左の面が入れ替わります。向きを0〜3の値で表し、移動位置と面の向きをそれぞれ判定します。
+位置と面の二条件、左右で逆順に変化する印の向き、端の拒否を表示。
 
-右へ1回転がすと印は側面、2回で下、4回で上へ戻ります。目標位置に着くだけではなく上面の条件も確認します。
+[HTML本体](../../docs/demos/papanda-one-glowing-face-box-roll/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-numeric-types-number-remainder
-- https://tc39.es/ecma262/#sec-isstrictlyequal
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-one-glowing-face-box-roll/test.cjs` — 27項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

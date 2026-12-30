@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-tatami-furniture-slide/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-tatami-furniture-slide/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-tatami-furniture-slide/)
 
-5×5の和室で2マスの家具と1マスのスツールを平行移動。出口は右端中央。家具を移して通り道を空け、スツールを外へ導きます。
+家具を移す前に全部の占有マスを調べ、椅子と重ならないか判断しよう。
 
-操作：1キー／上、2キー／右、3キー／下、4キー／左、5キー／家具／椅子。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. 5×5の部屋で上下左右（1〜4）、家具／椅子（5）を使用。家具は横2マス、椅子は1マス。
+2. 家具と椅子は重ねられず、部屋の外へ出られません。移動候補の理由を見て通路を空けます。
+3. 椅子を右端中央の出口 (4,2) へ運べば成功。もう一度で再挑戦。
 
 ## 教材の焦点
 
-家具は位置と幅、高さで占有するマスが決まります。移動先でほかの家具と重ならないか、壁の外に出ないかを判定してから位置を更新します。
+家具の全占有マス、椅子の位置、全方向の許可・壁/重なり拒否を表示。出口到達を単なる横位置から区別。
 
-スツールの前の家具を下に移動してからスツールへ切り替え、右へ4マス進むと出口。家具を動かさず右に進めると拒否されます。
+[HTML本体](../../docs/demos/papanda-tatami-furniture-slide/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-array.prototype.some
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-tatami-furniture-slide/test.cjs` — 28項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

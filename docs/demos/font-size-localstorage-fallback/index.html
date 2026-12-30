@@ -6,16 +6,16 @@
 <style>
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
 label { display: block; margin-block: 1rem; }
-select { font: inherit; }
+select,button { font: inherit; min-height:44px; } body{background:#edf4fc;color:#172b49}main{background:white;padding:1.2rem;border-radius:18px} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem}.cards div{background:#e9f4ff;border:1px solid #aac0df;padding:.8rem;border-radius:12px}button{border:1px solid #567098;background:#e5efff;color:#172b49;border-radius:10px} :focus-visible{outline:3px solid #9a610f;outline-offset:3px}
 </style>
 <main>
-<h1>文字サイズの保存を試す</h1>
+<h1>文字サイズの保存を試す</h1><p><strong>目的：</strong> 今の画面への反映と、次回のための保存を別々に扱う方法を確かめます。</p><p>大きめを保存 → 失敗スイッチを入れて標準 → 再読み込みして大きめを確認。</p>
 <label>例文の文字サイズ
 <select id="size"><option value="standard">標準</option><option value="large">大きめ</option></select>
 </label>
 <label><input id="fail" type="checkbox" autocomplete="off"> 書き込み失敗を再現する</label>
 <p id="sample">会議の資料は金曜日までに確認してください。</p>
-<p id="status" role="status"></p>
+<div class="cards"><div>現在の画面<p id="current"></p></div><div>保存値として確認できたもの<p id="saved"></p></div></div><p id="status" role="status"></p><button id="clear" type="button">この教材の保存だけ消す</button>
 </main>
 <script>
 const key = "papanda:font-size-demo:v1";
@@ -24,19 +24,24 @@ const sample = document.querySelector("#sample");
 const size = document.querySelector("#size");
 const fail = document.querySelector("#fail");
 const status = document.querySelector("#status");
+const current=document.querySelector("#current"),savedLabel=document.querySelector("#saved");
+const names={standard:"標準",large:"大きめ"};
 
 function show(value) {
   size.value = value;
   sample.style.fontSize = sizes[value];
+  current.textContent=names[value];
 }
 
 try {
   const saved = window.localStorage.getItem(key);
   const valid = Object.hasOwn(sizes, saved);
   show(valid ? saved : "standard");
+  savedLabel.textContent=valid?names[saved]:saved===null?"保存なし":"想定外の値（標準表示）";
   status.textContent = valid ? "保存済みの設定を復元しました。" : "標準サイズで表示しています。";
 } catch {
   show("standard");
+  savedLabel.textContent="読み取り不能";
   status.textContent = "保存を読み込めません。標準サイズで表示しています。";
 }
 
@@ -47,10 +52,15 @@ size.addEventListener("change", () => {
   try {
     if (fail.checked) throw new Error("Simulated storage failure");
     window.localStorage.setItem(key, selected);
+    savedLabel.textContent=names[selected];
     status.textContent = "このブラウザーに保存しました。";
   } catch {
-    status.textContent = "このページ内だけで反映しました。再読み込み後は保存済みの値に戻ります。";
+    status.textContent = "このページ内だけで反映しました。再読み込み時は読み取れた保存値、または標準に戻ります。";
   }
+});
+document.querySelector("#clear").addEventListener("click",()=>{
+  try{window.localStorage.removeItem(key);savedLabel.textContent="保存なし";show("standard");status.textContent="この教材の設定だけ削除しました。";}
+  catch{status.textContent="保存を削除できませんでした。"; }
 });
 </script>
 </html>

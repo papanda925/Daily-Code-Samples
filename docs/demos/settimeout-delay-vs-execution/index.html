@@ -6,14 +6,14 @@
 <style>
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
 button { font: inherit; padding: .5rem; margin: .25rem; }
-output { display: block; margin-top: 1rem; }
+output { display: block; margin-top: 1rem; } body { background:#edf4fc;color:#172b49 } main{background:white;padding:1.2rem;border-radius:18px}button{min-height:44px;border-radius:10px;border:1px solid #567098;color:#172b49;background:#e5efff}button:focus-visible{outline:3px solid #9a610f;outline-offset:3px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.5rem;border-bottom:1px solid #b9cbe0;text-align:left} .warning{background:#fff0d9;padding:.7rem;border-radius:8px}
 </style>
 <main>
 <h1>タイマーの指定時間と実測を比べる</h1>
-<p>どちらも3秒で予約します。「4秒の同期処理あり」では、このページの操作が約4秒止まります。</p>
+<p><strong>目的：</strong> 同じ3000 msのタイマーでも、その後に実行する同期処理の長さで実測が変わることを比べます。</p><p class="warning">注意：2秒・4秒の同期処理を選ぶと、このページの操作が一時的に止まります。まず同期処理なしを試してください。</p>
 <button type="button" data-work="0">同期処理なし</button>
-<button type="button" data-work="4000">4秒の同期処理あり</button>
-<output aria-live="polite">ボタンを選んでください。</output>
+<button type="button" data-work="2000">2秒の同期処理あり</button><button type="button" data-work="4000">4秒の同期処理あり</button>
+<output aria-live="polite">ボタンを選んでください。</output><h2>条件ごとの直近の結果</h2><table><thead><tr><th>同期処理</th><th>指定</th><th>実測</th><th>差</th></tr></thead><tbody><tr><th>0 ms</th><td>3000</td><td id="elapsed0">未計測</td><td id="delta0">−</td></tr><tr><th>2000 ms</th><td>3000</td><td id="elapsed2000">未計測</td><td id="delta2000">−</td></tr><tr><th>4000 ms</th><td>3000</td><td id="elapsed4000">未計測</td><td id="delta4000">−</td></tr></tbody></table><p>値はこのページでの実測です。実行時の端末負荷やブラウザーの制限で変わります。</p>
 </main>
 <script>
 const output = document.querySelector("output");
@@ -22,12 +22,15 @@ for (const button of buttons) {
   button.addEventListener("click", () => {
     const delay = 3000;
     const work = Number(button.dataset.work);
+    if (![0,2000,4000].includes(work)) return;
     for (const control of buttons) control.disabled = true;
     output.textContent = "計測中…";
     const start = performance.now();
     window.setTimeout(() => {
       const elapsed = Math.round(performance.now() - start);
       output.textContent = `指定 ${delay} ms ／ 実測 ${elapsed} ms ／ 差 ${elapsed - delay} ms`;
+      document.getElementById("elapsed"+work).textContent = String(elapsed);
+      document.getElementById("delta"+work).textContent = String(elapsed-delay);
       for (const control of buttons) control.disabled = false;
     }, delay);
     const end = performance.now() + work;

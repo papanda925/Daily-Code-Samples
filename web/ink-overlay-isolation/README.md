@@ -2,31 +2,22 @@
 
 ## ライブデモ
 
-GitHub Pages公開先（公開用HTML配置済み・実ブラウザーとPages配信は未確認）：https://papanda925.github.io/Daily-Code-Samples/demos/ink-overlay-isolation/
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/ink-overlay-isolation/)
 
-[HTMLソース](../../docs/demos/ink-overlay-isolation/index.html) を取得してブラウザーで開くと、追加の依存なしで確認できます。
+ブレンド範囲と外の背景色をそれぞれ変更して比べる。
 
-## 試し方
+## 遊び方
 
-1. 「背景と混ぜる」で、ピンクの円のうち黄色い円からはみ出た部分を見ます。背後の縞の違いが色に影響します。
-2. 「円の内側だけに限定する」で、はみ出た部分をもう一度見ます。外側の縞はブレンドの対象から外れます。
-3. 二つの円が重なる所でも、円どうしの重なりは残ることを確かめます。
+1. 上の切替でグループを独立。
+2. 下の二条件のピンク部分を比較。
+3. 背景を暖色に切り替え、影響範囲を見る。
 
-**ねらい：** 色の指定自体と、ブレンドの対象になる背景の範囲を区別する。
+## 教材の焦点
 
-## 技術・確認範囲
+同じ図の比較カードと背景色切替を追加、isolationと背景色を独立操作。CSS実描画未確認。
 
-- [Compositing and Blending Level 1：isolation](https://www.w3.org/TR/compositing-1/#isolation)
-- 依存：標準HTML/CSS/JavaScriptのみ。外部通信なし（利用者が出典リンクを開く操作は別）。架空データと自作の装飾。
-- JSロジック：代用DOMで操作、状態、読み上げ用ラベルの更新を検査。ブラウザー実機、描画、GitHub Pages・WordPress表示は未確認。
+[HTML本体](../../docs/demos/ink-overlay-isolation/index.html)。HTML単体で動作。外部通信・永続保存なし。
 
+## 検査
 
-## 2026-12-23 代用環境の検査
-
-保存HTMLと同じJavaScriptを代用DOMで実行。3項目確認。
-
-- PASS: 分離class
-- PASS: 範囲表示
-- PASS: 分離解除
-
-CSS・実ブラウザーの描画、スマホ操作、Pages配信は未確認。ここでの検査はJavaScriptの操作・状態・計算の確認です。
+`node web/ink-overlay-isolation/test.cjs` — 17項目合格（実JavaScript、模擬DOM、題材に応じた時計や保存領域）。実ブラウザー・スマホ・Pages公開表示は未確認。

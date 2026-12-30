@@ -1,0 +1,10 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict"),path=require("node:path");
+const f=process.argv[2]||path.join(__dirname,"../../docs/demos/swipe-album-scroll-snap/index.html"),html=fs.readFileSync(f,"utf8"),code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+let n=0;function eq(a,b){assert.deepEqual(a,b);n++}function ok(a){assert.ok(a);n++}
+function el(){const classes=new Set();return {value:"standard",checked:false,style:{},events:{},attributes:{},textContent:"",disabled:false,src:"",classList:{toggle(k,b){if(b)classes.add(k);else classes.delete(k)},contains(k){return classes.has(k)}},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attributes[k]=v}}}
+const els=new Map();function E(k){if(!els.has(k))els.set(k,el());return els.get(k)}
+const doc={getElementById:E,querySelector:k=>E(k.replace(/^#/,''))};
+const shelf=E('shelf');shelf.children=[{offsetLeft:10},{offsetLeft:258},{offsetLeft:506}];shelf.scrollLeft=0;shelf.scrollTo=({left})=>{shelf.scrollLeft=left};const win={events:{},addEventListener(k,f){this.events[k]=f}};
+vm.runInNewContext(code,{document:doc,window:win});ok(E('position').textContent.includes('実測位置 0 px'));E('toggle').onclick();eq(shelf.classList.contains('off'),true);eq(E('toggle').attributes['aria-pressed'],'false');E('mid').onclick();eq(shelf.scrollLeft,124);ok(E('position').textContent.includes('先頭との差 124 px'));E('next').onclick();eq(shelf.scrollLeft,248);ok(E('position').textContent.includes('先頭との差 0 px'));E('next').onclick();eq(shelf.scrollLeft,496);E('next').onclick();eq(shelf.scrollLeft,496);E('prev').onclick();eq(shelf.scrollLeft,248);E('toggle').onclick();eq(shelf.classList.contains('off'),false);eq(E('toggle').attributes['aria-pressed'],'true');shelf.children[1].offsetLeft=210;shelf.children[2].offsetLeft=410;shelf.scrollLeft=200;win.events.resize();ok(E('position').textContent.includes('先頭との差 0 px'));ok(html.includes('scroll-snap-type:x mandatory'));ok(html.includes('scroll-snap-type:none'));
+console.log(n+" checks passed");

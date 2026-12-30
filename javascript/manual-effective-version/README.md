@@ -4,7 +4,9 @@
 `prompt.txt` は未実行のAI向け練習例で、コードの検査をモデル試験と扱わないでください。実際の規程の移行条件・例外・権限は正式な文書と発行元で確認します。
 
 
-[ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/manual-effective-version/)。改訂日ではなく、正式状態・適用期間・対象部門を比べます。
+## ライブデモ
+
+[ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/manual-effective-version/)。改訂日ではなく、正式状態・適用期間・対象部門を比べます。改訂日も列で表示し、採用した版・節・提出先と保留理由を結果欄に示します。
 
 検査：リポジトリのルートで `node javascript/manual-effective-version/test-live.mjs`。
 架空資料の構造化データを照合する教材です。AIやPDFの読み取り、外部送信、実規程の判断は行いません。

@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [重要インフラと漏えい報告の三つの入口](concepts/critical-infrastructure-three-checks-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/critical-infrastructure-three-checks-lab/)
+
 - [委託先の感染連絡を引き継ぐ練習](concepts/vendor-incident-handoff-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/vendor-incident-handoff-lab/)
 
 - [携帯と放送：20分の障害を読み分ける](concepts/mobile-broadcast-incident-evidence-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/mobile-broadcast-incident-evidence-lab/)

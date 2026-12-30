@@ -1,0 +1,1 @@
+import{inspect}from'./model.mjs';const $=id=>document.getElementById(id);export function render(){const r=inspect($('service').value,$('equipment').value,$('event').value);for(const k of Object.keys(r))$(k).textContent=r[k];}for(const id of ['service','equipment','event'])$(id).addEventListener('change',render);render();

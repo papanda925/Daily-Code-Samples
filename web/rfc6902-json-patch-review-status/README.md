@@ -12,3 +12,7 @@
 - ライセンス原文 SHA256 `26593d78926902a82eb9bc7e40d1811fc381055f23516b92fe48ca8399bf02df`
 
 Node.js v24.24.0で実配布の5条件＋模擬DOM3条件を確認。ブラウザー表示・Pagesは未確認です。予定配置は `docs/demos/rfc6902-json-patch-review-status/`（HTML・app・vendor）、`web/rfc6902-json-patch-review-status/README.md`。
+
+## 2026-12-30 改訂
+
+上から3手順で操作し、色と状態ラベルで適用・中止を比較する。配布物は変更していない。検査はリポジトリから `node web/rfc6902-json-patch-review-status/test.cjs`。実画面は未確認。

@@ -1,15 +1,28 @@
-# 月末の提出フォルダーを GNU diff -qr で見比べる
+# 提出前のフォルダー比較｜GNU diff
 
-Debian GNU/Linux 13、GNU diffutils 3.10、Bash 5.2.37で確認。ここで `bash compare.sh` を実行します。管理者権限は不要です。
+二つのフォルダーを変更せず比較し、同じ名前のファイルの内容違い、片側だけのファイル、比較エラーを見分ける教材です。
 
-- fixtures/previous と fixtures/copy は同じ内容。0。
-- fixtures/current にだけある注記、fixtures/previousにだけある注記、両方のsummary.txtの差を表示。1。
-- fixtures/missing は存在しない比較先。標準エラーにエラー、終了コード2。
+## ライブデモ
 
-対象はすべて架空。スクリプトはファイルを変更・コピー・同期しません。表示される exit= は各diffの終了コードで、compare.sh全体の終了値とは別です。
+[比較結果の練習](https://papanda925.github.io/Daily-Code-Samples/demos/month-end-folder-diff/)
 
-## ブラウザーで先に試す
+1. 「同じコピー」では差分0・終了コード0。
+2. 「今月版」では追加1・不足1・内容違い1・終了コード1。
+3. 「存在しないフォルダー」では判定不能・終了コード2。
 
-[比較結果の練習](https://papanda925.github.io/Daily-Code-Samples/demos/month-end-folder-diff/)では、実行済みの3例から比較先を選び、標準出力・標準エラー・終了コードを比べられます。GNU diff自体はブラウザーで実行しません。実際に動かすには上記の `bash compare.sh` を使います。
+次の行動を結果カードで確認できます。ブラウザーは実行済みの架空例を表示し、GNU diffや端末のファイルは操作しません。
 
-`node ubuntu/month-end-folder-diff/test.mjs`（リポジトリのルートから）で結果表示の模擬DOM検査もできます。
+## 本当にGNU diffを動かす
+
+GNU diffutils 3.10・Bash 5.2.37で確認した例です。このフォルダーで `bash compare.sh` を実行します。管理者権限は不要です。 `fixtures/previous`、`fixtures/copy`、`fixtures/current` は練習用資料です。missing は意図的に存在しません。
+
+- `-q`：詳細な行差分ではなく違いの有無を表示。
+- `-r`：子フォルダーも比較。
+- `--no-dereference`：シンボリックリンクの参照先をたどらない。
+- `$?`：直前のdiffの終了コードを控える。各回の表示とスクリプト自体の終了値は別。
+
+スクリプトはコピー・削除・同期をしません。0は比較した範囲の一致であり、提出の承認や権限・時刻・署名の一致を意味しません。
+
+## 構造と検査
+
+`model.mjs` は3例の実行結果、`app.mjs` は選択に対応する出力と行動の表示を担当します。リポジトリのルートで `node ubuntu/month-end-folder-diff/test.mjs` を実行すると、結果と切替操作を検査できます。

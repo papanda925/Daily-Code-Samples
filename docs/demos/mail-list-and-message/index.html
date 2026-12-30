@@ -1,22 +1,29 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>展示準備の受信箱｜架空のメール</title><style>
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2fa;color:#192d49;font:1rem/1.65 system-ui,sans-serif}main{max-width:60rem;padding:clamp(.75rem,4vw,1.8rem);margin:auto}header{background:#263f69;color:white;border-radius:1rem;padding:1.15rem}h1{font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.2;margin:.3rem 0}p{margin:.4rem 0}.eyebrow{letter-spacing:.06em;font-size:.85rem}.inbox{display:grid;gap:.75rem;margin-top:1rem;align-items:start}.pane{background:#fff;border:1px solid #a6b9d5;border-radius:.85rem;padding:.75rem;min-width:0}h2{font-size:1.2rem;line-height:1.3;margin:.4rem 0 .75rem;overflow-wrap:anywhere}.mail-list{list-style:none;padding:0;margin:0}.mail-list li{margin:.5rem 0}.mail-list button,#back{background:#f0f5fc;color:#203659;border:1px solid #8faaCB;border-radius:.55rem;text-align:start;font:inherit;min-height:48px;padding:.45rem .55rem}.mail-list button{display:block;width:100%;overflow-wrap:anywhere}.mail-list button[aria-current]{border-color:#254c82;background:#deebff}button:focus-visible,#subject:focus{outline:3px solid #8b401c;outline-offset:2px}.mail-list strong,.mail-list span{display:block}.row-meta{font-size:.85rem}.pill{font-weight:700}.bodytext{padding:.6rem;border-top:1px solid #c9d8ee;overflow-wrap:anywhere}.note{font-size:.9rem}@media(min-width:48rem){.inbox{grid-template-columns:minmax(14rem,1fr) minmax(0,2fr)}}
-</style><main><header><p class="eyebrow">架空の受信箱｜表示の練習</p><h1>展示準備の受信箱</h1><p>一覧からメールを開き、戻っても選択と既読が残る仕組みを試します。</p></header><section class="pane" style="margin-top:1rem"><h2>3ステップで試す</h2><ol><li>「ラベルを補充しました」を選ぶ。</li><li>狭い画面では「一覧へ戻る」を押す。</li><li>画面幅を変え、選択中の件名と未読数が残るか確認する。</li></ol><p id="state-summary" role="status" aria-live="polite"></p></section><div class="inbox"><section class="pane" id="list" aria-labelledby="list-label"><h2 id="list-label">メール一覧</h2><p id="unread">未読 2件</p><ul class="mail-list"><li><button type="button" id="item-room" aria-controls="detail"><span class="row-meta">会場係｜09:10</span><strong>会場の入口は正面です</strong><span class="row-meta pill" id="flag-room"></span></button></li><li><button type="button" id="item-labels" aria-controls="detail"><span class="row-meta">受付係｜09:25</span><strong>ラベルを補充しました</strong><span class="row-meta pill" id="flag-labels"></span></button></li><li><button type="button" id="item-closing" aria-controls="detail"><span class="row-meta">片付け係｜10:40</span><strong>片付けの集合は16時です</strong><span class="row-meta pill" id="flag-closing"></span></button></li></ul></section><section class="pane" id="detail" aria-labelledby="subject"><button type="button" id="back">一覧へ戻る</button><h2 id="subject" tabindex="-1">会場の入口は正面です</h2><p id="from">会場係｜09:10</p><p id="body" class="bodytext">入口の案内札は正面に置きます。荷物を運ぶときは受付に声をかけてください。</p></section></div><p class="note">実際のメールを受信・送信しません。アカウント・添付なし。再読み込みで練習用の状態に戻ります。</p><noscript>表示の切り替えにはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2fa;color:#192d49;font:1rem/1.65 system-ui,sans-serif}main{max-width:60rem;padding:clamp(.75rem,4vw,1.8rem);margin:auto}header{background:#263f69;color:white;border-radius:1rem;padding:1.15rem}h1{font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.2;margin:.3rem 0}p{margin:.4rem 0}.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.5rem;margin:.7rem 0}.state-card{padding:.7rem;border-radius:.6rem;background:#e8f1ff;border:1px solid #a6b9d5}.state-card small{display:block;line-height:1.3}.state-card strong{display:block;overflow-wrap:anywhere}.controls{display:flex;flex-wrap:wrap;gap:.5rem}.controls button{min-height:48px;font:inherit;background:#fff;color:#203659;border:1px solid #254c82;border-radius:.55rem;padding:.4rem .6rem}.controls button[aria-pressed="true"]{background:#263f69;color:white}.eyebrow{letter-spacing:.06em;font-size:.85rem}.inbox{display:grid;gap:.75rem;margin-top:1rem;align-items:start}.pane{background:#fff;border:1px solid #a6b9d5;border-radius:.85rem;padding:.75rem;min-width:0}h2{font-size:1.2rem;line-height:1.3;margin:.4rem 0 .75rem;overflow-wrap:anywhere}.mail-list{list-style:none;padding:0;margin:0}.mail-list li{margin:.5rem 0}.mail-list button,#back{background:#f0f5fc;color:#203659;border:1px solid #8faaCB;border-radius:.55rem;text-align:start;font:inherit;min-height:48px;padding:.45rem .55rem}.mail-list button{display:block;width:100%;overflow-wrap:anywhere}.mail-list button[aria-current]{border-color:#254c82;background:#deebff}button:focus-visible,#subject:focus{outline:3px solid #8b401c;outline-offset:2px}.mail-list strong,.mail-list span{display:block}.row-meta{font-size:.85rem}.pill{font-weight:700}.bodytext{padding:.6rem;border-top:1px solid #c9d8ee;overflow-wrap:anywhere}.note{font-size:.9rem}@media(min-width:48rem){.inbox:not(.single){grid-template-columns:minmax(14rem,1fr) minmax(0,2fr)}}
+</style><main><header><p class="eyebrow">架空の受信箱｜表示の練習</p><h1>展示準備の受信箱</h1><p><strong>目的：</strong>一覧から本文を開いて戻っても、選択したメールと既読が残る仕組みを理解します。</p></header><section class="pane" style="margin-top:1rem"><h2>3ステップで試す</h2><ol><li>「ラベルを補充しました」を選ぶ。</li><li>狭い画面では「一覧へ戻る」を押す。</li><li>「1画面ずつ」と「幅に合わせる」を切り替え、選択と未読数が残るか確認する。PCならウィンドウ幅も変えてみる。</li></ol><div class="controls"><button id="auto" type="button" aria-pressed="true">幅に合わせる</button><button id="single" type="button" aria-pressed="false">1画面ずつ</button><button id="reset" type="button">最初から</button></div><div class="state-grid"><div class="state-card"><small>表示する欄</small><strong id="view-card"></strong></div><div class="state-card"><small>選択中の件名</small><strong id="selected-card"></strong></div><div class="state-card"><small>未読の数</small><strong id="unread-card"></strong></div></div><p id="state-summary" role="status" aria-live="polite"></p></section><div class="inbox" id="inbox"><section class="pane" id="list" aria-labelledby="list-label"><h2 id="list-label">メール一覧</h2><p id="unread">未読 2件</p><ul class="mail-list"><li><button type="button" id="item-room" aria-controls="detail"><span class="row-meta">会場係｜09:10</span><strong>会場の入口は正面です</strong><span class="row-meta pill" id="flag-room"></span></button></li><li><button type="button" id="item-labels" aria-controls="detail"><span class="row-meta">受付係｜09:25</span><strong>ラベルを補充しました</strong><span class="row-meta pill" id="flag-labels"></span></button></li><li><button type="button" id="item-closing" aria-controls="detail"><span class="row-meta">片付け係｜10:40</span><strong>片付けの集合は16時です</strong><span class="row-meta pill" id="flag-closing"></span></button></li></ul></section><section class="pane" id="detail" aria-labelledby="subject"><button type="button" id="back">一覧へ戻る</button><h2 id="subject" tabindex="-1">会場の入口は正面です</h2><p id="from">会場係｜09:10</p><p id="body" class="bodytext">入口の案内札は正面に置きます。荷物を運ぶときは受付に声をかけてください。</p></section></div><p class="note">実際のメールを受信・送信しません。アカウント・添付なし。再読み込みで練習用の状態に戻ります。</p><noscript>表示の切り替えにはJavaScriptが必要です。</noscript></main><script>const $=id=>document.getElementById(id);
 const mail={"room":{"time":"09:10","from":"会場係","subject":"会場の入口は正面です","body":"入口の案内札は正面に置きます。荷物を運ぶときは受付に声をかけてください。"},"labels":{"time":"09:25","from":"受付係","subject":"ラベルを補充しました","body":"予備の名札を受付の引き出しに入れました。開場前に一度だけ数を確かめてください。"},"closing":{"time":"10:40","from":"片付け係","subject":"片付けの集合は16時です","body":"閉会の案内が終わってから、入口の看板を外します。箱は受付の机の下へ戻してください。"}};
 const wide=matchMedia("(min-width: 48rem)");
 // 選択IDと、狭い画面でどちらを表示するかを別々に保存する。
-let selected="room", detail=false;
+let selected="room", detail=false, single=false;
+// 表示幅に加え、狭い表示を試すモードを用意。選択・既読とは独立。
+const twoPanes=()=>wide.matches&&!single;
 // 既読のIDは選択IDとは別に記録する。
 const opened=new Set(["room"]);
 function paint(){
- const item=mail[selected];
- $("list").hidden=!wide.matches&&detail;
- $("detail").hidden=!wide.matches&&!detail;
- $("back").hidden=wide.matches;
+ const item=mail[selected],two=twoPanes();
+ $("inbox").classList.toggle("single",single);
+ $("auto").setAttribute("aria-pressed",String(!single));$("single").setAttribute("aria-pressed",String(single));
+ $("list").hidden=!two&&detail;
+ $("detail").hidden=!two&&!detail;
+ $("back").hidden=two;
  $("subject").textContent=item.subject;
  $("from").textContent=item.from+"｜"+item.time;
  $("body").textContent=item.body;
  $("unread").textContent="未読 "+(Object.keys(mail).length-opened.size)+"件";
- $("state-summary").textContent="表示："+(wide.matches?"一覧と本文":detail?"本文":"一覧")+" ／ 選択中："+item.subject+" ／ "+$("unread").textContent;
+ $("state-summary").textContent="表示："+(two?"一覧と本文":detail?"本文":"一覧")+" ／ 選択中："+item.subject+" ／ "+$("unread").textContent;
+ $("view-card").textContent=two?"一覧と本文":detail?"本文":"一覧";
+ $("selected-card").textContent=item.subject;
+ $("unread-card").textContent=$("unread").textContent;
  for(const id of Object.keys(mail)){
   const button=$("item-"+id);
   $("flag-"+id).textContent=(id===selected?"選択中・":"")+(opened.has(id)?"既読":"未読");
@@ -33,11 +40,15 @@ $("back").addEventListener("click",()=>{
  // 選択IDを変えず、一覧を表示して同じ件名へフォーカスを戻す。
  detail=false;paint();$("item-"+selected).focus();
 });
-wide.addEventListener("change",()=>{
+function changeLayout(){
  const active=document.activeElement;
  paint();
  if($("list").hidden&&$("list").contains(active))$("subject").focus();
  else if($("detail").hidden&&$("detail").contains(active))$("item-"+selected).focus();
  else if($("back").hidden&&active===$("back"))$("subject").focus();
-});
+}
+wide.addEventListener("change",changeLayout);
+$("auto").addEventListener("click",()=>{single=false;changeLayout()});
+$("single").addEventListener("click",()=>{single=true;changeLayout()});
+$("reset").addEventListener("click",()=>{selected="room";detail=false;opened.clear();opened.add("room");paint()});
 paint();</script></html>

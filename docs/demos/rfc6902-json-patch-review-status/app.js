@@ -24,19 +24,20 @@ if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id),lib=globalThis.jsonpatch;
  if(typeof lib?.applyPatch==="function"){
    function show(state){
-     const sample=formFor(state);
+     const sample=state==="broken"?{...formFor("draft"),labels:null}:formFor(state);
      const result=evaluate(lib,sample),view=result.output??sample;
      $("before").textContent=JSON.stringify(sample,null,2);
      $("after").textContent=JSON.stringify(view,null,2);
      $("patch").textContent=JSON.stringify(command,null,2);
      $("status").dataset.result=result.status;
+     $("stage").textContent=result.status==="applied"?"test・replace・add：すべて成功":result.status==="test-failed"?"test：不一致。後続の操作を実行しない":state==="broken"?"test・replaceは通る条件だが、add先が配列ではないためコピー全体を採用しない":"操作の検査で中止";
      $("status").textContent=result.status==="applied"?"適用：下書きだったため、状態を確認待ちにし、ラベルを追加しました。":
        result.status==="test-failed"?"中止：下書きではないためtestが失敗しました。入力のままです。":"中止：この操作は適用できません。";
      $("draft").setAttribute("aria-pressed",String(state==="draft"));
-     $("approved").setAttribute("aria-pressed",String(state==="approved"));
+     $("approved").setAttribute("aria-pressed",String(state==="approved"));$("broken").setAttribute("aria-pressed",String(state==="broken"));
    }
    $("draft").addEventListener("click",()=>show("draft"));
-   $("approved").addEventListener("click",()=>show("approved"));
+   $("approved").addEventListener("click",()=>show("approved"));$("broken").addEventListener("click",()=>show("broken"));
    $("controls").hidden=false;show("draft");
  }
 }

@@ -4,7 +4,7 @@
 
 [GitHub Pagesで試す](https://papanda925.github.io/Daily-Code-Samples/demos/rfc6902-json-patch-review-status/)
 
-教材フォルダーで `python -m http.server 8000 --bind 127.0.0.1` を実行し、`http://127.0.0.1:8000/` を開きます。終了は Ctrl+C。「下書き」「承認済み」を選ぶと、固定の試験条件と変更を異なる元データに適用します。保存・外部通信・実アカウントなし。
+教材フォルダーで `python -m http.server 8000 --bind 127.0.0.1` を実行し、`http://127.0.0.1:8000/` を開きます。終了は Ctrl+C。「下書き」「承認済み」を選ぶと、固定の試験条件と変更を異なる元データに適用します。「途中で失敗する見本」は下書きでtestが通ってもlabelsがnullのためaddが失敗する例です。コピーの結果を採用せず元のdraftを表示します。保存・外部通信・実アカウントなし。
 
 作者README指定の [fast-json-patch.min.js 3.1.3](https://github.com/Starcounter-Jack/JSON-Patch/blob/c8830a7b2a3b1e027e4efeed29d520840f4952d4/dist/fast-json-patch.min.js) と [MITライセンス原文](https://github.com/Starcounter-Jack/JSON-Patch/blob/c8830a7b2a3b1e027e4efeed29d520840f4952d4/LICENSE.txt) をv3.1.3の公式固定コミットから変更せず同梱。GitHub Git blobとNodeでの再計算が一致しました。
 

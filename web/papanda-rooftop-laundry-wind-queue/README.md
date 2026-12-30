@@ -2,26 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rooftop-laundry-wind-queue/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rooftop-laundry-wind-queue/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-rooftop-laundry-wind-queue/)
 
-屋上に干した布を風が当たりにくい側へ寄せるゲーム。表示された3回の風予告の先頭に合わせ、左風なら右へ、右風なら左に干し直します。選択すると次の予告へ進みます。
+風の予告を先頭から一件ずつ処理する。
 
-操作：1キー／左へ、2キー／右へ。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. 風の反対へ左（1）・右（2）で移す。
+2. 1回で風の先頭を取り除く。
+3. 3件の正誤と履歴を見て再挑戦。
 
-予告は到着順に並ぶ配列です。先頭を取り出すと次の風が前に来ます。予告の並びを逆に読んでしまうと、後の風に合わせることになります。
+先頭・残り・処理履歴・正誤を可視化。
 
-左・右・左の予告に対して右・左・右を選ぶと全て成功します。一度わざと同じ側へ干して、正解数の違いを見ます。
+[HTML本体](../../docs/demos/papanda-rooftop-laundry-wind-queue/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-- https://tc39.es/ecma262/#sec-array.prototype.push
-- https://tc39.es/ecma262/#sec-array.prototype.shift
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-rooftop-laundry-wind-queue/test.cjs` — 24項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

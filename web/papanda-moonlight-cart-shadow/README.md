@@ -2,25 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-moonlight-cart-shadow/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-moonlight-cart-shadow/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-moonlight-cart-shadow/)
 
-月光が当たる間は停止し、影が来た間だけ台車を1区画進めます。影の表示を見て5区画を移動します。
+光と影が周期で切り替わる時間帯に応じて操作の効果を変える。
 
-操作：1キー／台車を進める。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. スタートで光。1000msごとに影と光が切替。
+2. 前進（1）は影なら1進む。光では位置不変。
+3. 5進むと成功、別タブで休止、再挑戦で0へ。
 
-0〜1999ミリ秒を周期として扱い、後半だけ影にします。時間が範囲内かどうかの条件を操作の先頭に置けば、光が当たっているときに移動しません。
+位相・前進の可否・次の切替までの時間・到達数を表示。
 
-光のときと影のときで同じボタンを押し、台車の位置が変わったかを観察します。
+[HTML本体](../../docs/demos/papanda-moonlight-cart-shadow/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-- https://tc39.es/ecma262/#sec-additive-operators
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-moonlight-cart-shadow/test.cjs` — 21項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

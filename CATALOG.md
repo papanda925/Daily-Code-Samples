@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [見出しの省略条件を切り替える](concepts/css-text-overflow-ellipsis-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/css-text-overflow-ellipsis-lab/)
+
 - [0とNULLの平均を比較する](concepts/sqlite-nullif-average-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-nullif-average-lab/)
 
 - [数量と単価で小計が変わる](concepts/sqlite-generated-subtotal-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-generated-subtotal-lab/)

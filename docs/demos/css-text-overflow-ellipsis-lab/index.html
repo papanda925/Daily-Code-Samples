@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見出しが「…」になる条件</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;margin:auto;padding:1rem;max-width:760px;color:#16354a;background:#f2f8fa}
+label{display:block;margin:.7rem 0}input,select{font:inherit;min-height:1.4rem}button{font:inherit;padding:.5rem}
+.stage{padding:1rem;background:white;border:2px solid #a5cbd9;border-radius:12px;overflow:auto}
+.card-title {
+  display: block;
+  inline-size: 16rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.card-title{color:#164e63;background:#e0f2fe;outline:1px solid #075985}
+</style>
+<main><h1>見出しが「…」になる条件</h1><p>幅・折り返し・はみ出し・末尾の表示方法を変えて、一つずつ結果を確認します。</p>
+<label>見出しの幅 <select id="width"><option value="16rem">16rem（狭い）</option><option value="36rem">36rem（広い）</option></select></label>
+<label><input id="nowrap" type="checkbox" checked> 1行に固定する</label>
+<label><input id="hidden" type="checkbox" checked> はみ出した部分を隠す</label>
+<label>末尾の表示 <select id="ending"><option value="ellipsis">ellipsis（…）</option><option value="clip">clip（そのまま切る）</option></select></label>
+<section class="stage"><h2>カードの見た目</h2><a class="card-title" id="title" href="#full">第4四半期の販売管理システム刷新に伴う申請データ移行手順の確認</a></section>
+<p id="result" aria-live="polite"></p>
+<details id="full"><summary>全文を確認する</summary>第4四半期の販売管理システム刷新に伴う申請データ移行手順の確認</details>
+<button id="reset">最初の条件に戻す</button>
+<pre id="code"></pre>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+ const title=$('title'), width=$('width').value, overflow=$('hidden').checked?'hidden':'visible', white=$('nowrap').checked?'nowrap':'normal', ending=$('ending').value;
+ Object.assign(title.style,{inlineSize:width,overflow,whiteSpace:white,textOverflow:ending});
+ const clipped=title.scrollWidth>title.clientWidth;
+ $('result').textContent='横方向のはみ出し：'+(clipped?'あり':'なし')+'。設定：'+overflow+' / '+white+' / '+ending;
+ $('code').textContent='.card-title {\n  display: block;\n  inline-size: '+width+';\n  overflow: '+overflow+';\n  white-space: '+white+';\n  text-overflow: '+ending+';\n}';
+}
+for(const id of ['width','nowrap','hidden','ending'])$(id).onchange=render;
+$('reset').onclick=()=>{$('width').value='16rem';$('nowrap').checked=true;$('hidden').checked=true;$('ending').value='ellipsis';render()};
+addEventListener('resize',render);render();
+</script></html>

@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ice-cleaning-robot-slide/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ice-cleaning-robot-slide/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-ice-cleaning-robot-slide/)
 
-氷上の掃除ロボットは方向を選ぶと、壁か盤面端で止まるまで滑ります。通過した床を掃除し、右下のゴールに到着します。
+氷で滑るロボットが、壁の直前まで移動するループを理解しよう。
 
-操作：1キー／上、2キー／右、3キー／下、4キー／左。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタート後、上下左右（1〜4）を選ぶと止まるまで滑ります。
+2. ■は壁、✓は清掃済み。右下の出口に到着すると成功。全床を掃除する必要はありません。
+3. 次の移動で止まる場所を下の表で確かめてから押します。もう一度で盤面を初期化。
 
 ## 教材の焦点
 
-移動可能かを繰り返し確認し、壁にぶつかる直前でループを終了します。1マスの移動と連続した移動を別に考えることで、停止条件が分かりやすくなります。
+停止予測・清掃増分・現在位置を表示、出口到達と清掃率の区別、5列の盤面表示固定。
 
-右へ滑ると壁の手前で止まります。下へ滑り、右へ進むとゴールに到達します。壁を越えて移動しないことを見ます。
+[HTML本体](../../docs/demos/papanda-ice-cleaning-robot-slide/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-array.prototype.some
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-ice-cleaning-robot-slide/test.cjs` — 33項目合格（実際のJavaScriptと模擬DOM・時計）。実ブラウザー、スマホ、Pages公開表示は未確認。

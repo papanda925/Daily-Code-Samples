@@ -2,25 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-self-record-ghost-race/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-self-record-ghost-race/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-self-record-ghost-race/)
 
-5区間の道を前進・待機で進み、最初の試行で動きを記録します。次の試行で記録済みの自分の移動をゴーストとして同じ手数ごとに再生し、先着を比べます。
+自分の操作を記録し、前回の自分と同じ手数で競争する仕組みを理解しよう。
 
-操作：1キー／前進、2キー／待機、3キー／記録と競争。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタート後に前進（1）と待機（2）で5区間進む。待機も記録されます。
+2. 完走してから記録と競争（3）を押し、前回の動きと比べます。
+3. 先に5区間到着した側が勝ち。同じ手数で到着なら同着。スタート／もう一度は記録も消します。
 
 ## 教材の焦点
 
-操作履歴を配列に追加し、再挑戦では同じ手数の要素をゴースト位置に反映します。リプレイは記録済みの入力を使うため、実時間ではなく手数に合わせた比較です。
+前回の操作列、現在の手数、次のゴースト操作、到着手数を目で確認。記録と初期化の違いを明確化。
 
-一度待機を入れて5区間を完走し、「記録と競争」を押します。次は待たず前進すると、前の自分より少ない手数で着けます。
+[HTML本体](../../docs/demos/papanda-self-record-ghost-race/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-array.prototype.push
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-self-record-ghost-race/test.cjs` — 31項目合格（実際のJavaScriptと模擬DOM・時計）。実ブラウザー、スマホ、Pages公開表示は未確認。

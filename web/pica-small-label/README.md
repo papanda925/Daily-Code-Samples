@@ -1,12 +1,11 @@
 # Pica：縮めたラベルの細い輪郭
 
-## ライブデモ
+[ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/pica-small-label/)
 
-[GitHub Pagesで試す](https://papanda925.github.io/Daily-Code-Samples/demos/pica-small-label/)
+64→96→48pxで同じ寸法の二方式を比べます。次に赤成分の境界100・180・220を選び、画像ではなく集計のみが変わることを確かめます。これは読みやすさの採点ではありません。
 
+同梱HTML・app.js・vendorを同じ構造で保存。入力は自作RGBA、外部送信・保存なし。Pica 9.0.1 固定、作者版/依存ライセンスは変更していません。
 
-[デモのレビュー用HTML](../../docs/demos/pica-small-label/index.html)。実際に開くには同梱フォルダーのHTML、app.js、vendorを同じ構造で保存してブラウザーで開く。64pxで開始し、96/48pxへ切り替えてAB12と縦線を比べる。入力は自作RGBA、外部送信・保存なし。ブラウザー実機未確認。
+検査：node web/pica-small-label/verify.cjs
 
-`node web/pica-small-label/verify.cjs`：同一のロジックをNodeで検査。3サイズにおける寸法、画素の違い、透明度、原本維持、未対応幅拒否。V8による実行結果13/13。
-
-Pica 9.0.1（最新とは扱わない）の作者配布版、固定Git fcfeef11a7faf612b280e9a85a4dd260f70e5faa。依存MITの通知をvendor/LICENSES.txtに同梱。作者の配布バンドル自体は変更していない。
+57項目合格（実Picaの3サイズの出力、閾値集計、非同期の最後の選択優先、失敗時の非表示、模擬DOM）。実ブラウザー・スマホ・Pages未確認。

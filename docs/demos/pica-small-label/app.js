@@ -30,10 +30,24 @@
     const mixed=await factory({features:["js"]}).resizeBuffer({src:source.data,width:source.width,height:source.height,toWidth:w,toHeight:h,filter:"mks2013"});
     return {source,w,h,picked,mixed};
   }
-  global.PicaCard={stockCard,nearest,compare};
+  function darkCount(pixels,threshold) {
+    if(!Number.isInteger(threshold)||threshold<0||threshold>256) throw Error("invalid threshold");
+    let count=0;
+    for(let i=0;i<pixels.length;i+=4) if(pixels[i]<threshold) count++;
+    return count;
+  }
+  global.PicaCard={stockCard,nearest,compare,darkCount};
   if(typeof document==="undefined") return;
   const status=document.getElementById("status");
-  let run=0;
+  let run=0,current=null;
+  const threshold=document.getElementById("threshold"), metrics=document.getElementById("metrics"), panels=document.getElementById("panels");
+  function updateMetrics() {
+    if(!current) { metrics.textContent="比較結果を待っています。"; return; }
+    const t=Number(threshold.value), total=current.w*current.h;
+    const pick=darkCount(current.picked,t), mix=darkCount(current.mixed,t);
+    metrics.textContent="赤成分が "+t+" 未満：近い1点 "+pick+" / "+total+" px、Pica "+mix+" / "+total+" px。数が多いほど読みやすいという意味ではありません。";
+  }
+  threshold.addEventListener("change",updateMetrics);
   function paint(id,pixels,w,h) {
     const canvas=document.getElementById(id);
     canvas.width=w; canvas.height=h;
@@ -43,6 +57,7 @@
   async function show(event) {
     const epoch=++run,w=Number(event?.currentTarget.dataset.width||64);
     for(const b of document.querySelectorAll("[data-width]")) b.setAttribute("aria-pressed",String(Number(b.dataset.width)===w));
+    current=null; panels.hidden=true; updateMetrics();
     status.textContent="縮小中…";
     try {
       if(typeof global.pica!=="function") throw Error("missing library");
@@ -50,9 +65,10 @@
       if(epoch!==run) return;
       paint("source",v.source.data,v.source.width,v.source.height);
       paint("nearest",v.picked,v.w,v.h); paint("pica",v.mixed,v.w,v.h);
+      current=v;updateMetrics();panels.hidden=false;
       status.textContent=v.w+" × "+v.h+" px。AB12と下の細い線を見比べてください。";
     } catch(err) {
-      if(epoch===run) status.textContent="比較を表示できません。ページと同梱ファイルがそろっているか確認してください。";
+      if(epoch===run) { current=null;panels.hidden=true; updateMetrics();status.textContent="比較を表示できません。ページと同梱ファイルがそろっているか確認してください。"; }
     }
   }
   for(const b of document.querySelectorAll("[data-width]")) b.addEventListener("click",show);

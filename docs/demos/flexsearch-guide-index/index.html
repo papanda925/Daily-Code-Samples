@@ -3,12 +3,13 @@
 <title>手順書の索引を試す | Daily Code</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf4fc;color:#172b49;font:1rem/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:clamp(1rem,5vw,2.5rem)}header{padding:1.5rem;background:#173863;color:white;border-radius:1.3rem}h1,p{margin:.3rem 0}h1{line-height:1.25;font-size:clamp(1.6rem,5vw,2.3rem)}section{margin-top:1rem;padding:1rem;background:white;border:1px solid #b8cbe5;border-radius:1rem}label{display:block;font-weight:bold}input{font:inherit;width:100%;min-height:48px;padding:.6rem;border:2px solid #567098;border-radius:.6rem}button{font:inherit;min-height:44px;margin:.4rem .25rem 0 0;border:1px solid #355b87;background:#e8f3ff;color:#17345a;border-radius:.6rem;padding:.25rem .65rem}button:focus-visible,input:focus-visible{outline:3px solid #844512;outline-offset:3px}ul{list-style:none;padding:0}li{border-left:4px solid #4478ac;background:#eff6ff;border-radius:.45rem;margin:.8rem 0;padding:.7rem}small{display:block;margin:.7rem 0}
+ .comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem}.comparison article{background:#eff6ff;padding:.8rem;border-radius:.7rem;border:1px solid #b8cbe5}.comparison article:last-child{background:#edf8ee;border-color:#80a98b}.count{font-size:1.5rem;font-weight:bold}.terms{font-size:.87rem;color:#304b67}table{width:100%;border-collapse:collapse}th,td{padding:.45rem;text-align:left;border-bottom:1px solid #cbd7e7;overflow-wrap:anywhere}
 </style>
-<main><header><small>Daily Code / ブラウザー内だけで検索</small><h1>手順書の索引を試す</h1><p>「返却」と入力すると、備品を返す案内だけが残ります。</p></header>
+<main><header><small>Daily Code / ブラウザー内だけで検索</small><h1>手順書の索引を試す</h1><p>名前にない言葉でも手順を探せるように、検索用の索引を作ります。</p></header>
 <section aria-label="検索"><label for="query">手順を表す言葉</label><input id="query" placeholder="例：返却" disabled>
 <div><button type="button" data-query="備品" disabled>備品</button><button type="button" data-query="返却" disabled>返却</button><button type="button" data-query="点検" disabled>0件を試す</button><button type="button" data-query="" disabled>クリア</button></div>
-<small>キーワードは空白で区切ります。例の手順書は架空です。入力は送信・保存しません。</small>
-</section><section aria-label="検索結果"><p id="message" role="status">検索語を入力するか、例を押してください。</p><ul id="results"></ul><noscript>JavaScriptが無効のため、検索は動きません。</noscript></section></main>
+<p><strong>遊び方：</strong>返却 → 備品 → 点検の順に押し、二つの検索結果を比較してください。</p><button type="button" data-query="返却 ケーブル" disabled>2語で探す</button><button type="button" data-query="返却ケーブル" disabled>空白なし</button><button type="button" data-query="返す" disabled>見出しだけの語</button><small>キーワードは空白で区切ります。架空の案内だけを検索し、入力は送信・保存しません。</small>
+</section><section aria-label="検索結果"><p id="message" role="status">検索語を入力するか、例を押してください。</p><div class="comparison"><article><h2>見出しの文字だけ</h2><p id="title-count" class="count">未検索</p><ul id="title-results"></ul></article><article><h2>FlexSearchの索引</h2><p id="index-count" class="count">未検索</p><ul id="results"></ul></article></div><noscript>JavaScriptが無効のため、検索は動きません。</noscript></section><section><h2>登録した索引</h2><p>A・B・Cは案内を識別する番号です。検索語は見出しとは別に登録します。</p><table><thead><tr><th scope="col">ID・見出し</th><th scope="col">検索語</th></tr></thead><tbody id="terms"></tbody></table><p>表にない言葉を自動的に推測する機能ではありません。</p></section></main>
 <script src="./vendor/flexsearch.light.min.js"></script>
 <script>
 const guides = [
@@ -28,9 +29,32 @@ function makeSearch(Index) {
     return {state: hits.length ? "found" : "none", hits};
   };
 }
+function titleSearch(query) {
+  const words = query.trim().split(/\s+/).filter(Boolean);
+  return words.length ? guides.filter(g => words.every(w => g.title.includes(w))) : [];
+}
 const field = document.querySelector("#query");
 const examples = [...document.querySelectorAll("[data-query]")];
 const message = document.querySelector("#message"), list = document.querySelector("#results");
+const titleCount = document.querySelector("#title-count"), indexCount = document.querySelector("#index-count");
+const titleList = document.querySelector("#title-results");
+const termsTable = document.querySelector("#terms");
+for (const g of guides) {
+  const tr = document.createElement("tr");
+  const name = document.createElement("td"), terms = document.createElement("td");
+  name.textContent = g.id + "：" + g.title; terms.textContent = g.terms;
+  tr.append(name, terms); termsTable.append(tr);
+}
+const renderRows = (target, hits) => {
+  target.replaceChildren(...hits.map(hit => {
+    const row = document.createElement("li");
+    const title = document.createElement("strong"), summary = document.createElement("p"), terms = document.createElement("small");
+    title.textContent = hit.id + "：" + hit.title;
+    summary.textContent = hit.summary;
+    terms.textContent = "登録語：" + hit.terms;
+    row.append(title, summary, terms); return row;
+  }));
+};
 if (!globalThis.FlexSearch?.Index) {
   message.textContent = "検索の部品を読み込めませんでした。ページを開き直してください。";
 } else {
@@ -38,15 +62,14 @@ if (!globalThis.FlexSearch?.Index) {
   field.disabled = false;
   const render = () => {
     const {state, hits} = search(field.value);
-    message.textContent = state === "empty" ? "検索語を入力するか、例を押してください。" :
-      state === "none" ? "0件。短い語にするか、複数の語を空白で分けてみてください。" : hits.length + "件見つかりました。";
-    list.replaceChildren(...hits.map(hit => {
-      const row = document.createElement("li");
-      const title = document.createElement("strong");
-      const summary = document.createElement("p");
-      title.textContent = hit.title; summary.textContent = hit.summary;
-      row.append(title, summary); return row;
-    }));
+    const titleHits = titleSearch(field.value);
+    titleCount.textContent = state === "empty" ? "未検索" : titleHits.length + "件";
+    indexCount.textContent = state === "empty" ? "未検索" : hits.length + "件";
+    message.textContent = state === "empty" ? "まだ検索していません。" :
+      "「" + field.value.trim() + "」：見出し " + titleHits.length + "件、索引 " + hits.length + "件。" +
+      (state === "none" ? " 登録語の表を見て、別の言葉を試しましょう。" : " 索引が返したIDから案内を表示しました。");
+    renderRows(titleList, titleHits);
+    renderRows(list, hits);
   };
   field.addEventListener("input", render);
   for (const button of examples) {

@@ -13,7 +13,7 @@
  <article class="card"><h2>Aの受付</h2><p id="a-status" role="status">未開始</p><div class="buttons"><button type="button" id="a-go" disabled>Aが始める</button><button type="button" id="a-stop" disabled>Aを終了／取り消す</button></div></article>
  <article class="card"><h2>Bの受付</h2><p id="b-status" role="status">未開始</p><div class="buttons"><button type="button" id="b-go" disabled>Bが始める</button><button type="button" id="b-stop" disabled>Bを終了／取り消す</button></div></article>
 </div>
-<p>先にAを、続いてBを押し、Aを終了します。実APIで別タブを試すなら、同じURLを別タブでも開き、片方でA、もう片方でBを押します。各タブには自分の操作だけが表示されます。</p>
+<h3>作業の順番</h3><p id="timeline" style="background:#eaf2ff;padding:.75rem;border-radius:.6rem;white-space:pre-line" aria-live="polite">まだ操作していません。</p><p>先にAを、続いてBを押し、Aを終了します。実APIで別タブを試すなら、同じURLを別タブでも開き、片方でA、もう片方でBを押します。各タブには自分の操作だけが表示されます。</p>
 <p>作業は開始後およそ8秒で終了する設定です。端末の都合でタイマーが遅れることがあります。模擬はこのページ内だけ有効です。</p>
 </section><section class="panel"><h2>3. 同じ入力で、ロックなし・ありを比べる</h2><p>ここは実APIとは別の計算模型です。最初の件数は10。AもBも1件追加します。最終的に12になると予想してから、比較ボタンを押します。</p><button id="compare" type="button">二つの処理の結果を比べる</button><div class="grid"><article class="card"><h3>ロックなし</h3><p id="without">未計算</p></article><article class="card"><h3>順番に実行</h3><p id="with">未計算</p></article></div><p id="why" role="status">比較前です。</p><p>上の実験ではロック名を共有する処理を待たせました。実際の共有台帳を別の端末から更新する場合は、サーバー側での制御も必要です。Web Locksだけでは別端末の更新は止まりません。</p><h3>次に試す</h3><p>同じページを別タブで開き、実APIと表示されている場合にだけAとBを押してみてください。別タブでは相手のボタンや表示は共有しません。模擬モードはページ内のみなので、別タブの待機は再現しません。</p></section></main>
 <script>
@@ -49,6 +49,8 @@ if(typeof document!=="undefined"){
  $("compare").addEventListener("click",()=>{const r=compareCounter(10);$("without").textContent="AもBも10を読む → 11と11を書き込む → 最終 "+r.without;$("with").textContent="Aが10を読み11を書く → Bが11を読み12を書く → 最終 "+r.withLock;$("why").textContent="同じ1件追加でも、古い値を読んだ処理が後から上書きすると1件消えます。読み取りから書き込みまで同じロックで囲むと、この模型では12件になります。";});
  const model=makeModel(), toggle=$("switch");
  const records={a:null,b:null};
+ const events=[];let sequence=0;
+ function record(id,action){events.push(String(++sequence)+". "+id.toUpperCase()+"："+action);if(events.length>12)events.shift();$("timeline").textContent=events.join("\n");}
  let native=!!canNative;
  function paint(){
    const active=Object.values(records).some(Boolean);
@@ -63,21 +65,21 @@ if(typeof document!=="undefined"){
    const job=records[id];
    if(!job)return;
    job.finished=true;
-   if(job.release)job.release();
-   else job.controller.abort();
+   if(job.release){record(id,"終了を指定");job.release();}
+   else {record(id,"待機を取消");job.controller.abort();}
  }
  async function start(id){
    if(records[id])return;
    const job={controller:new AbortController(),release:null,finished:false};
    records[id]=job;
    const status=$(id+"-status");
-   status.textContent="待機中：作業順を申請しました。";paint();
+   status.textContent="待機中：作業順を申請しました。";record(id,"要求");paint();
    const granted=()=>{
      if(job.finished)return;
-     status.textContent="作業中：この申請がロックを確保しました。";
+     status.textContent="作業中：この申請がロックを確保しました。";record(id,"取得");
      return new Promise(resolve=>{
        const timer=setTimeout(()=>job.release(),8000);
-       job.release=()=>{clearTimeout(timer);resolve();};
+       job.release=()=>{clearTimeout(timer);record(id,"保持処理を終了");resolve();};
      });
    };
    try{
@@ -85,6 +87,7 @@ if(typeof document!=="undefined"){
      else await model(granted,job.controller.signal);
      status.textContent=job.controller.signal.aborted?"取消：待ち申請を取り消しました。":"終了：ロックを手放しました。";
    }catch(error){
+     if(!job.controller.signal.aborted)record(id,"取得失敗");
      status.textContent=job.controller.signal.aborted?"取消：待ち申請を取り消しました。":"利用できませんでした。実APIなら模擬モードへ切り替えて試せます。";
    }finally{records[id]=null;paint();}
  }
@@ -94,7 +97,7 @@ if(typeof document!=="undefined"){
  }
  if(canNative){
    toggle.hidden=false;
-   toggle.addEventListener("click",()=>{if(!Object.values(records).some(Boolean)){native=!native;paint();}});
+   toggle.addEventListener("click",()=>{if(!Object.values(records).some(Boolean)){native=!native;events.length=0;sequence=0;$("timeline").textContent="まだ操作していません。";paint();}});
  }
  addEventListener("pagehide",()=>{stop("a");stop("b");});
  paint();

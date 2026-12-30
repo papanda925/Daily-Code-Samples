@@ -15,8 +15,8 @@ button{width:100%;min-height:3rem;border:0;border-radius:.6rem;background:#ffce8
 <div class="griddle" aria-hidden="true"><div id="cake"></div></div>
 <div class="track" aria-hidden="true"><span class="zone">帯</span><i id="marker"></i></div>
 <p>焼き色メーター：<b id="value">0</b> / 100</p>
-<p id="result" role="status">「焼き始める」でスタート。</p>
-<button id="play" type="button">焼き始める</button></main>
+<p id="range" aria-live="off">現在：帯より前</p><p id="result" role="status">「焼き始める」でスタート。</p>
+<button id="play" type="button">焼き始める</button><section><h2>境界の判定を確認</h2><p>表示値が45と65なら成功。44と66は範囲外です。</p><p id="boundaries"></p><p>一回返すと終了。時間切れは別の結果。もう一度で0から開始。</p></section></main>
 <script>
 const LOW=45, HIGH=65, DURATION=4200;
 const get=id=>document.getElementById(id);
@@ -26,8 +26,10 @@ function classify(value){
   if (value >= LOW && value <= HIGH) return "ちょうどいい！";
   return value < LOW ? "まだ早い！" : "焼きすぎ！";
 }
+get("boundaries").textContent=[44,45,65,66].map(v=>v+" → "+classify(v)).join(" ／ ");
 function paint(value){
   shown=value; gauge.textContent=value; marker.style.left=value+"%";
+  get('range').textContent='現在：'+(value<LOW?'帯より前':value<=HIGH?'帯の中（成功範囲）':'帯を過ぎた');
 }
 function finish(message, flipped=false){
   cancelAnimationFrame(frame); state="done";

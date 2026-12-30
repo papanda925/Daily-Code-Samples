@@ -5,13 +5,13 @@
 </style></head><body><main><h1>シャッター一枚</h1><p>鳥が窓枠中央に来た瞬間に撮影。1回だけのチャンスです。</p><section>
 <div class="land" aria-hidden="true"><div class="center"></div><div class="band">中央の破線を狙おう</div><div id="bird" class="bird"></div></div><div class="axis"><span>0 左端</span><span>50 中央</span><span>100 右端</span></div>
 <div class="legend"><span><i style="background:#e2f5a5"></i>100点：45〜55</span><span><i style="background:#fff2b9"></i>50点：35〜45未満、55超〜65</span></div>
-<p>鳥の位置：<strong id="pos">0.00 / 100</strong>　<span id="note">開始前</span></p><div class="controls"><button id="start" type="button">開始・再挑戦</button><button id="shot" type="button" disabled>撮影</button></div><p id="result" role="status">開始を押してください。</p><small>PC：Tabでボタンを選んでEnterまたはSpace。スマホ：タップ。カメラは使いません。</small></section></main><script>
+<p>鳥の位置：<strong id="pos">0.00 / 100</strong>　<span id="note">開始前</span></p><p id="distance">中央からの差：未開始</p><p id="preview">仮の得点：未開始</p><p>位置50が中央。撮影時の距離0〜5は100点、5超〜15は50点、それ以外0点。撮影できるのは一回。再挑戦で初期化。</p><div class="controls"><button id="start" type="button">開始・再挑戦</button><button id="shot" type="button" disabled>撮影</button></div><p id="result" role="status">開始を押してください。</p><small>PC：Tabでボタンを選んでEnterまたはSpace。スマホ：タップ。カメラは使いません。</small></section></main><script>
 function mount(doc,win,now,raf,caf){
  const $=id=>doc.getElementById(id),start=$("start"),shot=$("shot"),bird=$("bird"),pos=$("pos"),note=$("note"),result=$("result");
  const DURATION=5000,CENTER=50;
  let running=false,started=0,frame=null;
  function sample(ms){const x=Math.max(0,Math.min(100,ms/50));const offset=x-CENTER;const distance=Math.abs(offset);return {x,offset,distance,score:distance<=5?100:distance<=15?50:0,expired:ms>=DURATION};}
- function draw(s){bird.style.left=s.x+"%";pos.textContent=s.x.toFixed(2)+" / 100";}
+ function draw(s){bird.style.left=s.x+"%";pos.textContent=s.x.toFixed(2)+" / 100";$("distance").textContent="中央からの差 "+s.offset.toFixed(2)+"／距離 "+s.distance.toFixed(2);$("preview").textContent=s.expired?"撮影期限終了":"今撮る場合 "+s.score+"点";}
  function stop(message,s){if(!running)return;running=false;if(frame!==null)caf(frame);frame=null;if(s)draw(s);start.disabled=false;shot.disabled=true;result.textContent=message;note.textContent="終了";}
  function tick(){frame=null;if(!running)return;const s=sample(now()-started);if(s.expired){stop("撮影できませんでした。鳥が通り過ぎました。",s);return;}draw(s);frame=raf(tick);}
  start.addEventListener("click",()=>{if(running||doc.hidden)return;running=true;started=now();start.disabled=true;shot.disabled=false;result.textContent="鳥が中央の帯に来たら撮影。";note.textContent="撮影待ち";tick();});

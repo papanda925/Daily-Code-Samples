@@ -7,7 +7,7 @@
 <section><label for="width">受付時間</label><select id="width"><option value="1000">1,000 ms（標準）</option><option value="500">500 ms（短い）</option></select>
 <div class="postbox"><div class="slot" id="slot" data-open="false"><span id="gate">閉じています</span></div><div class="envelope" aria-hidden="true">✉</div></div>
 <div class="numbers"><span>周期内の位置 <strong id="phase">0 ms</strong></span><span>残り <strong id="remaining">12.0 秒</strong></span></div>
-<progress id="meter" max="3000" value="0" aria-label="周期内の経過時間"></progress><small>周期 3,000 ms ／ 1,000 ms から受付開始</small>
+<progress id="meter" max="3000" value="0" aria-label="周期内の経過時間"></progress><small>周期 3,000 ms ／ 1,000 ms から受付開始</small><p id="window-now">受付範囲：1000 ms以上、2000 ms未満</p><p id="next-window">次の変化：開始前</p><p id="edge">境界：1000は受付中、2000は受付外</p>
 <div class="buttons"><button id="start" type="button">開始・再挑戦</button><button id="post" type="button" disabled>投函</button></div>
 <p id="status">開始前</p><p id="result" role="status">開始ボタンを押してください。</p></section>
 <p>PC：Tabでボタンを選び、EnterまたはSpaceで操作。スマホ：同じボタンをタップ。</p></main><script>
@@ -15,6 +15,7 @@ function mount(doc, win, now, request, cancel) {
   const el=id=>doc.getElementById(id);
   const start=el("start"),post=el("post"),width=el("width"),gate=el("gate"),phase=el("phase"),meter=el("meter"),remaining=el("remaining"),status=el("status"),result=el("result"),slot=el("slot");
   const PERIOD=3000, OPEN_AT=1000, LIMIT=12000;
+  const windowNow=el("window-now"),nextWindow=el("next-window"),edge=el("edge");
   let running=false, started=0, frame=null, windowMs=1000;
   function sample(elapsed, duration) {
     const p=elapsed % PERIOD;
@@ -26,6 +27,8 @@ function mount(doc, win, now, request, cancel) {
     phase.textContent=String(Math.floor(s.p))+" ms";
     meter.value=s.p;
     remaining.textContent=(Math.max(0,LIMIT-elapsed)/1000).toFixed(1)+" 秒";
+    const next=s.open?OPEN_AT+windowMs-s.p:s.p<OPEN_AT?OPEN_AT-s.p:PERIOD-s.p+OPEN_AT;
+    nextWindow.textContent=s.expired?"次の変化：終了":(s.open?"閉じる":"開く")+"まで 約 "+Math.ceil(next)+" ms";
   }
   function finish(message,s,elapsed) {
     if(!running)return;
@@ -47,6 +50,8 @@ function mount(doc, win, now, request, cancel) {
   start.addEventListener("click",()=>{
     if(running||doc.hidden)return;
     windowMs=width.value==="500"?500:1000;
+    windowNow.textContent="受付範囲："+OPEN_AT+" ms以上、"+(OPEN_AT+windowMs)+" ms未満";
+    edge.textContent="境界："+OPEN_AT+"は受付中、"+(OPEN_AT+windowMs)+"は受付外";
     started=now();running=true;start.disabled=true;post.disabled=false;width.disabled=true;
     result.textContent="受付中に投函してください。";status.textContent="プレイ中";
     tick();

@@ -2,26 +2,20 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-balance-bridge-cargo/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-balance-bridge-cargo/)
+[その場で試す](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-balance-bridge-cargo/)
 
-橋の左右に荷物を置いて傾きを調整。渡る前に荷物の差が2以内になるよう移し、3回の異なる荷重条件で橋を渡ります。
+左右の荷物を移しても合計を保ち、重さの絶対差を許容範囲へ入れる。
 
-操作：1キー／右→左へ1、2キー／左→右へ1、3キー／渡る。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方・操作
 
-## 教材の焦点
+1. 左へ（1）・右へ（2）で1個を片側から反対へ。合計8のまま。
+2. 渡る（3）は左右差2以下なら成功。超過は拒否、再調整可能。
+3. 3本の橋を順番に渡れば成功。各橋で荷物の初期配置が変わる。
 
-重さの総量を変えずに、左の重量と右の重量を更新します。差の絶対値を閾値と比較して、傾きが許容範囲かを見ます。
+移動元空の拒否、左右の合計・差・渡れる条件、処理済み橋を表示。
 
-左7・右1では差6です。左から右へ1を移すと差が2ずつ減り、左5・右3なら渡れます。
+[HTML本体](../../docs/demos/papanda-balance-bridge-cargo/index.html)。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-multiplicative-operators
-- https://tc39.es/ecma262/#sec-additive-operators
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-balance-bridge-cargo/test.cjs` — 26項目合格（実JavaScript、模擬DOM・必要に応じ模擬時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

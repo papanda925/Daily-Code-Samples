@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-switchback-stairs-route/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-switchback-stairs-route/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-switchback-stairs-route/)
 
-1階から5階の不思議な階段へ。上る道と下る道は異なる階につながります。最短の手数で5階に着くルートを探します。
+階段の行き先を表にして、上る・下るが必ずしも数字の増減ではない仕組みを理解しよう。
 
-操作：1キー／上る、2キー／下る。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで1階。上る（1）・下る（2）で別の階へ移動します。
+2. 5階に着けば成功。たとえば上る→下る→上るは3手です。
+3. 階段の行き先表と履歴を見て、より短い道を探せます。もう一度で最初から。
 
 ## 教材の焦点
 
-階段ごとの到達階を配列にして、現在の階と選んだ方向から次の階を参照します。単純な足し算ではなく遷移表を使うと、同じ階でも方向ごとに違う移動先を指定できます。
+現在階・全階の遷移・手数と経路を表示。階番号を進行率と誤認しないようゴール到達を別表示。
 
-1階から上ると3階。下ると2階。3階から下ると4階、4階から上れば5階に着きます。履歴からどの道を選んだかを確認できます。
+[HTML本体](../../docs/demos/papanda-switchback-stairs-route/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-array.prototype.push
-- https://tc39.es/ecma262/#sec-array.prototype.some
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-switchback-stairs-route/test.cjs` — 28項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

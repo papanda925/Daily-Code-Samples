@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-windmill-corridor-rotation/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-windmill-corridor-rotation/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-windmill-corridor-rotation/)
 
-回転通路に乗り、向きが見本の180度になったところで降ります。通路は90度ごとに回ります。次の出口は270度、最後は0度です。
+通路の向きを90度ずつ変え、目標角度との一致で降りる条件を作ろう。
 
-操作：1キー／90°回転、2キー／降りる。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. スタートで0度。90°回転（1）、降りる（2）を使います。
+2. 出口は順に180°、270°、0°。通路と出口の方向が同じときだけ通過。
+3. 角度が違うまま降りて拒否を確認し、3つ通過で成功。もう一度でリセット。
 
 ## 教材の焦点
 
-角度の状態を90度ずつ変化させ、360度で一周させます。移動を許可する条件は通路の角度と目標の角度の一致です。
+現在・目標・次の角度・必要回転数を可視化。終了時の不自然な角度表示を解消。
 
-180度に合わせるには回転を2回押します。90度で降りようとしたときの拒否と比べます。3つの出口を通過します。
+[HTML本体](../../docs/demos/papanda-windmill-corridor-rotation/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-math.sin
-- https://www.w3.org/TR/css-transforms-1/#transform-property
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-windmill-corridor-rotation/test.cjs` — 28項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

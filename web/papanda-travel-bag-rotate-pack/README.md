@@ -2,26 +2,22 @@
 
 ## ライブデモ
 
-[https://papanda925.github.io/Daily-Code-Samples/demos/papanda-travel-bag-rotate-pack/](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-travel-bag-rotate-pack/)
+[その場で遊ぶ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-travel-bag-rotate-pack/)
 
-5×5のかばんに2つのL字形の小物と棒を詰めます。位置を上下左右に動かし、回転してから置く。かばんからはみ出したり重なったりする場所には置けません。
+物の形をマスの集まりで表し、回転した形がはみ出さず重ならないか確かめよう。
 
-操作：1キー／上、2キー／右、3キー／下、4キー／左、5キー／回転、6キー／置く。スタート／もう一度で初期化。別タブの時間は除外。
+## 遊び方
+
+1. 5×5のかばんにL字2個と棒1個を収納。上下左右（1〜4）、回転（5）、置く（6）を使います。
+2. ◇は置く前の形、■は収納済み、×は重なり。盤面外へ出る位置でも置くまでは試せます。
+3. 置く前に候補座標と拒否理由を確認。3個とも収納で成功、もう一度でリセット。
 
 ## 教材の焦点
 
-小物の形を相対座標の配列で表し、90度回転で座標を変換します。絶対位置に足した結果が盤面内か、すでに他の小物があるかを一つずつ調べます。
+候補座標・占有数、はみ出しと重なりの判定を別表示。重なりのマスを×で示し、5列を固定。
 
-最初のL字を回転して形が変わることを見ます。配置後、同じ場所に次の形を置くと拒否され、別の空きマスに移せます。
+[HTML本体](../../docs/demos/papanda-travel-bag-rotate-pack/index.html)。HTML単体で動作、外部通信・保存なし。
 
-## 検証
+## 検査
 
-JavaScriptのロジック、代用DOM・代用時計で開始、入力、休止、再挑戦を検査。実ブラウザー、スマホ実機、Pages配信、WordPress表示は未確認。
-
-## 出典
-
-- https://tc39.es/ecma262/#sec-array.prototype.some
-- https://www.w3.org/TR/css-transforms-1/#transform-property
-- https://www.w3.org/TR/hr-time-3/#dom-performance-now
-
-外部素材・外部ライブラリなし。HTML/CSS/JavaScriptを同じファイルに収録。
+`node web/papanda-travel-bag-rotate-pack/test.cjs` — 37項目合格（実JavaScript、模擬DOM・時計）。実ブラウザー・スマホ・Pages公開表示は未確認。

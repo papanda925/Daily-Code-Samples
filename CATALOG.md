@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [携帯と放送：20分の障害を読み分ける](concepts/mobile-broadcast-incident-evidence-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/mobile-broadcast-incident-evidence-lab/)
+
 - [サイバー被害報告：様式・提出・受付を区別](concepts/cyber-report-form-receipt-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/cyber-report-form-receipt-lab/)
 
 - [予約業務：外部の復旧と自社の再開を分ける](concepts/reservation-dependency-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/reservation-dependency-lab/)

@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [削除と上書きの復元先を見分ける](concepts/windows-11-recycle-bin-file-history-restore-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-11-recycle-bin-file-history-restore-practice/)
+- [メールの置き場所と複数の目印を分ける](concepts/outlook-folders-and-categories-quote-email-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-folders-and-categories-quote-email-practice/)
+- [日本語IMEと英語キーボードを分ける](concepts/windows-ime-input-mode-keyboard-selection-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-ime-input-mode-keyboard-selection-practice/)
+- [PDFのタブ名とファイル名を比べる](concepts/acrobat-pdf-title-metadata-filename-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/acrobat-pdf-title-metadata-filename-practice/)
+- [Outlook予定の時刻と空き時間を区別する](concepts/outlook-calendar-show-as-free-busy-test-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-calendar-show-as-free-busy-test-practice/)
+- [復元ポイントと個別ファイルの回復を分ける](concepts/windows-system-restore-points-vs-personal-file-backup-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-system-restore-points-vs-personal-file-backup-practice/)
+- [Windowsの拡大鏡の表示範囲を選ぶ](concepts/windows-magnifier-lens-local-reading-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-magnifier-lens-local-reading-practice/)
+- [Wordの文書内リンクの行き先を選ぶ](concepts/word-document-link-heading-bookmark-destination-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-document-link-heading-bookmark-destination-practice/)
+- [Edgeの閲覧モードと元ページを使い分ける](concepts/edge-immersive-reader-vs-page-zoom-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/edge-immersive-reader-vs-page-zoom-practice/)
+- [受付表の空欄数を割合に換算する](concepts/excel-countblank-intake-blank-rate-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-countblank-intake-blank-rate-practice/)
+
 - [Web会議カメラの原因を三段階で絞る](concepts/web-meeting-camera-troubleshooting-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/web-meeting-camera-troubleshooting-practice/)
 - [睡眠記録の傾向と診断を区別する](concepts/smartwatch-sleep-record-interpretation-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smartwatch-sleep-record-interpretation-practice/)
 - [ログイン先のアドレスを確認する](concepts/website-login-url-check-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/website-login-url-check-practice/)

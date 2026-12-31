@@ -6,6 +6,13 @@
 
 ## 一般記事の体験教材
 
+- [5月のノート15件を転記と連動で比較する](concepts/excel-transpose-copy-or-live-formula-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-transpose-copy-or-live-formula-practice/)
+- [TOK-SUP-0042の左右を区切りで調べる](concepts/excel-textbefore-second-delimiter-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-textbefore-second-delimiter-practice/)
+- [料金500円と税込注記がいつ表示されるか比較](concepts/powerpoint-animation-on-click-with-previous-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-animation-on-click-with-previous-practice/)
+- [旧版の受付締切17時と現行16時を復元せず比べる](concepts/sharepoint-version-history-compare-before-restore-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sharepoint-version-history-compare-before-restore-practice/)
+- [行末空白の指摘がステージへ移る様子を追う](concepts/git-diff-check-working-tree-and-staged-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-diff-check-working-tree-and-staged-practice/)
+- [最後のピリオドで添付ファイル名を分類する](concepts/excel-textafter-last-dot-file-extension-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-textafter-last-dot-file-extension-practice/)
+
 - [受付表のメモに含まれるカンマを区切りと区別する](concepts/word-table-to-text-choose-column-delimiter-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-table-to-text-choose-column-delimiter-practice/)
 - [同じコミットの14時05分と14時20分を読み分ける](concepts/git-reflog-read-ref-before-timestamp-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-reflog-read-ref-before-timestamp-practice/)
 - [旧版とHEADで同じdocsフォルダーを一覧する](concepts/git-ls-tree-list-files-in-old-commit-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-ls-tree-list-files-in-old-commit-practice/)

@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [受付表のメモに含まれるカンマを区切りと区別する](concepts/word-table-to-text-choose-column-delimiter-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-table-to-text-choose-column-delimiter-practice/)
+- [同じコミットの14時05分と14時20分を読み分ける](concepts/git-reflog-read-ref-before-timestamp-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-reflog-read-ref-before-timestamp-practice/)
+- [旧版とHEADで同じdocsフォルダーを一覧する](concepts/git-ls-tree-list-files-in-old-commit-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-ls-tree-list-files-in-old-commit-practice/)
+- [目安100を実績に足さない集計を作る](concepts/excel-drop-leading-description-rows-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-drop-leading-description-rows-practice/)
+- [青い四角を緑にして本文だけ変わる理由を確かめる](concepts/powerpoint-slide-master-logo-exceptions-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-slide-master-logo-exceptions-practice/)
+- [移動テスト01を見積もりフォルダーへ戻す](concepts/outlook-move-archive-mail-to-original-folder-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-move-archive-mail-to-original-folder-practice/)
+- [品名・数量・品番の順に配布表を作る](concepts/excel-choosecols-reorder-distribution-columns-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-choosecols-reorder-distribution-columns-practice/)
+- [テスト通話と練習会議の聞こえる場所を比べる](concepts/teams-compare-test-call-meeting-speaker-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/teams-compare-test-call-meeting-speaker-practice/)
+- [legacy_modeの回数が変わるコミットを選ぶ](concepts/git-log-s-find-string-count-changes-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-log-s-find-string-count-changes-practice/)
+- [v1とv2の候補版だけをタグ一覧で分ける](concepts/git-tag-list-release-candidate-pattern-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-tag-list-release-candidate-pattern-practice/)
+
 - [外部モニターを縦にする前に画面の番号を確認](concepts/windows-external-display-portrait-reading-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-external-display-portrait-reading-practice/)
 - [AB01に挟んだ文字をCLEANで比較する](concepts/excel-clean-remaining-characters-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-clean-remaining-characters-practice/)
 - [同じMが左と右で何を表すか読む](concepts/git-status-porcelain-v1-read-xy-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-status-porcelain-v1-read-xy-practice/)

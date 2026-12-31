@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [外部モニターを縦にする前に画面の番号を確認](concepts/windows-external-display-portrait-reading-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-external-display-portrait-reading-practice/)
+- [AB01に挟んだ文字をCLEANで比較する](concepts/excel-clean-remaining-characters-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-clean-remaining-characters-practice/)
+- [同じMが左と右で何を表すか読む](concepts/git-status-porcelain-v1-read-xy-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-status-porcelain-v1-read-xy-practice/)
+- [同じ1000円でも数式か手入力かを見分ける](concepts/excel-isformula-formula-cell-percentage-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-isformula-formula-cell-percentage-practice/)
+- [山田 花子の空白を点で見比べる](concepts/excel-trim-multiple-spaces-in-names-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-trim-multiple-spaces-in-names-practice/)
+- [税込商品代の名前を使って送料を検算](concepts/excel-let-name-gross-amount-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-let-name-gross-amount-practice/)
+- [受付番号101から108の両端を抜き出す](concepts/excel-take-last-five-rows-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-take-last-five-rows-practice/)
+- [5行と6行の印刷プレビューを報告に分ける](concepts/github-issue-repro-expected-observed-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/github-issue-repro-expected-observed-practice/)
+- [共有リンクを消してもAが開ける条件を比べる](concepts/onedrive-remove-sharing-link-check-direct-access-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/onedrive-remove-sharing-link-check-direct-access-practice/)
+- [未処理2行の識別番号まで照合する](concepts/excel-copy-visible-rows-verify-count-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-copy-visible-rows-verify-count-practice/)
+
 - [12月だけを集計する二つの境界を試す](concepts/excel-countifs-month-start-inclusive-end-exclusive-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-countifs-month-start-inclusive-end-exclusive-practice/)
 - [地図と飾りを残したまま意味を伝える](concepts/powerpoint-alt-text-or-decorative-picture-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-alt-text-or-decorative-picture-practice/)
 - [佐藤さんの28,000円から有効分を分ける](concepts/excel-sumifs-exclude-cancelled-by-owner-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-sumifs-exclude-cancelled-by-owner-practice/)

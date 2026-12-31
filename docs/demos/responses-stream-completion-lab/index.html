@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>途中表示と完了を区別する</title><style>body{font:1rem/1.6 system-ui,sans-serif;max-width:740px;margin:auto;padding:1rem;background:#eef5fa;color:#16354a}section{background:white;border:1px solid #b8cbd5;border-radius:12px;padding:1rem;margin:1rem 0}button,select{font:inherit;padding:.45rem;margin:.3rem}pre{white-space:pre-wrap;background:#e1eef5;padding:.8rem}output{font-weight:bold}</style></head><body><main><h1>途中表示と完了を区別する</h1><p>架空イベントを一件ずつ受け取り、画面に表示できる文字列と正常完了の条件を比較します。API呼び出し・通信・課金はありません。</p><label>経路 <select id="mode"><option value="normal">正常完了</option><option value="failed">エラー</option><option value="incomplete">不完全終了</option><option value="disconnect">切断（完了イベントなし）</option></select></label><button id="next">次のイベント</button><button id="reset">最初に戻す</button><section><h2>一時表示の文章</h2><pre id="text"></pre><h2>受信イベント</h2><pre id="events"></pre><h2>状態と正式保存の可否</h2><output id="status" aria-live="polite"></output></section><p>完了イベントを受け取っても、業務上の承認や内容の検証は別に必要です。</p></main><script>
+function evaluateEvents(events){
+ let text="",status="generating";
+ for(const event of events){
+  if(status!=="generating") break;
+  switch(event.type){
+   case "response.output_text.delta": if(typeof event.delta==="string")text+=event.delta;break;
+   case "response.completed":status="completed";break;
+   case "response.failed":case "response.incomplete":case "error":status="failed";break;
+  }
+ }
+ return {text,status};
+}
+function finish(events){const r=evaluateEvents(events);return {...r,status:r.status==="generating"?"interrupted":r.status};}
+
+const examples={"normal":[{"type":"response.output_text.delta","delta":"手順を"},{"type":"response.output_text.delta","delta":"確認します。"},{"type":"response.completed"}],"failed":[{"type":"response.output_text.delta","delta":"手順を"},{"type":"response.failed"}],"incomplete":[{"type":"response.output_text.delta","delta":"手順を"},{"type":"response.incomplete"}],"disconnect":[{"type":"response.output_text.delta","delta":"手順を"}]};
+const $=id=>document.getElementById(id);let index=0;
+function render(){const list=examples[$('mode').value];const partial=list.slice(0,index);const r=index>=list.length?finish(partial):evaluateEvents(partial);$('text').textContent=r.text;$('events').textContent=partial.map(e=>e.type).join('\n');$('status').textContent=({generating:'生成中・保存しない',completed:'正常完了・別途内容確認後に保存可',failed:'失敗・未完了',interrupted:'通信終了・完了未確認'})[r.status];$('next').disabled=index>=list.length;}
+$('next').onclick=()=>{index++;render();};$('reset').onclick=$('mode').onchange=()=>{index=0;render();};render();
+</script></body></html>

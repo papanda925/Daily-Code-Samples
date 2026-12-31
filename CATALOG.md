@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [Web会議カメラの原因を三段階で絞る](concepts/web-meeting-camera-troubleshooting-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/web-meeting-camera-troubleshooting-practice/)
+- [睡眠記録の傾向と診断を区別する](concepts/smartwatch-sleep-record-interpretation-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smartwatch-sleep-record-interpretation-practice/)
+- [ログイン先のアドレスを確認する](concepts/website-login-url-check-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/website-login-url-check-practice/)
+- [空き容量の表示を同じ条件で比べる](concepts/pc-free-space-display-differences-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/pc-free-space-display-differences-practice/)
+- [Wordの変更履歴と比較を使い分ける](concepts/word-track-changes-compare-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-track-changes-compare-practice/)
+- [時差で表示される会議時刻を比べる](concepts/outlook-calendar-time-zone-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-calendar-time-zone-practice/)
+- [Windowsの空き容量を確保する判断](concepts/windows-storage-cleanup-safe-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-storage-cleanup-safe-practice/)
+- [スマート家電の接続がどこで止まるか調べる](concepts/smart-home-wifi-device-troubleshooting-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smart-home-wifi-device-troubleshooting-practice/)
+- [ブラウザープロファイルの分離範囲を読む](concepts/browser-work-personal-profiles-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/browser-work-personal-profiles-practice/)
+- [家族へ写真を渡す方法を選ぶ](concepts/smartphone-photo-link-vs-file-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smartphone-photo-link-vs-file-practice/)
+
 - [来客用Wi-Fiで家電に届く経路を調べる](concepts/smart-home-guest-wifi-local-control-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smart-home-guest-wifi-local-control-practice/)
 - [表紙と本文のスライド番号を比較する](concepts/powerpoint-title-slide-number-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-title-slide-number-practice/)
 - [Teamsのファイルの置き場所を選ぶ](concepts/teams-chat-channel-file-location-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/teams-chat-channel-file-location-practice/)

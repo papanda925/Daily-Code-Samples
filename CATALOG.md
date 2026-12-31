@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [読み上げ向けの図と表を比較する](concepts/word-alt-text-table-accessibility-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-alt-text-table-accessibility-practice/)
+- [会議室の二台の音声経路を分ける](concepts/online-meeting-echo-two-devices-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/online-meeting-echo-two-devices-practice/)
+- [写真の作業コピーと保管コピーを選ぶ](concepts/external-ssd-hdd-working-archive-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/external-ssd-hdd-working-archive-practice/)
+- [USBの直結とハブ経由を比較する](concepts/usb-hub-device-not-working-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/usb-hub-device-not-working-practice/)
+- [スマートスピーカーのマイクと出力音を区別](concepts/smart-speaker-microphone-mute-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smart-speaker-microphone-mute-practice/)
+- [アドレスバーの入力と開いたページを比べる](concepts/browser-addressbar-url-search-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/browser-addressbar-url-search-practice/)
+- [OneNoteのノート構成を組み立てる](concepts/onenote-notebook-section-page-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/onenote-notebook-section-page-practice/)
+- [PowerPointの所要時間を計算する](concepts/powerpoint-rehearse-timings-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-rehearse-timings-practice/)
+- [Teamsのカメラ範囲と背景ぼかしを比べる](concepts/teams-video-background-camera-privacy-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/teams-video-background-camera-privacy-practice/)
+- [HEICとJPEGを送り先の条件で選ぶ](concepts/heic-jpeg-sharing-format-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/heic-jpeg-sharing-format-practice/)
+
 - [白い画面の色と明るさを比べる](concepts/windows-night-light-brightness-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-night-light-brightness-lab/)
 - [スキャンPDFの品質と容量の条件を選ぶ](concepts/scanned-pdf-quality-decision-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/scanned-pdf-quality-decision-lab/)
 - [Wordの一括置換と個別置換の違い](concepts/word-find-replace-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-find-replace-scope-lab/)

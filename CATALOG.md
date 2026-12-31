@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [12月だけを集計する二つの境界を試す](concepts/excel-countifs-month-start-inclusive-end-exclusive-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-countifs-month-start-inclusive-end-exclusive-practice/)
+- [地図と飾りを残したまま意味を伝える](concepts/powerpoint-alt-text-or-decorative-picture-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-alt-text-or-decorative-picture-practice/)
+- [佐藤さんの28,000円から有効分を分ける](concepts/excel-sumifs-exclude-cancelled-by-owner-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-sumifs-exclude-cancelled-by-owner-practice/)
+- [写真共有の前に見える情報と付属情報を比べる](concepts/iphone-photos-check-location-before-sharing-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/iphone-photos-check-location-before-sharing-practice/)
+- [同じ集計表で二種類の保護を比べる](concepts/excel-worksheet-protection-vs-file-encryption-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-worksheet-protection-vs-file-encryption-practice/)
+- [部署名がない宛名の区切りを比較する](concepts/excel-textjoin-address-label-ignore-empty-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-textjoin-address-label-ignore-empty-practice/)
+- [午前担当の回答を午後担当に引き継ぐ](concepts/outlook-shared-mailbox-vs-forwarding-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-shared-mailbox-vs-forwarding-practice/)
+- [入室前に内蔵カメラとUSBカメラを見分ける](concepts/meet-camera-selection-preview-check-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/meet-camera-selection-preview-check-practice/)
+- [3,000円の合計から入力セルをたどる](concepts/excel-trace-precedents-payment-total-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-trace-precedents-payment-total-practice/)
+- [同じ品番を大小文字を変えて照合する](concepts/excel-exact-case-sensitive-item-codes-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/excel-exact-case-sensitive-item-codes-practice/)
+
 - [削除と上書きの復元先を見分ける](concepts/windows-11-recycle-bin-file-history-restore-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-11-recycle-bin-file-history-restore-practice/)
 - [メールの置き場所と複数の目印を分ける](concepts/outlook-folders-and-categories-quote-email-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-folders-and-categories-quote-email-practice/)
 - [日本語IMEと英語キーボードを分ける](concepts/windows-ime-input-mode-keyboard-selection-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-ime-input-mode-keyboard-selection-practice/)

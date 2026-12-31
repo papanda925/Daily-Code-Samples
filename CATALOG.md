@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [白い画面の色と明るさを比べる](concepts/windows-night-light-brightness-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-night-light-brightness-lab/)
+- [スキャンPDFの品質と容量の条件を選ぶ](concepts/scanned-pdf-quality-decision-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/scanned-pdf-quality-decision-lab/)
+- [Wordの一括置換と個別置換の違い](concepts/word-find-replace-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-find-replace-scope-lab/)
+- [メールの宛先と受信者に見える範囲](concepts/outlook-to-cc-bcc-visibility-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/outlook-to-cc-bcc-visibility-lab/)
+- [相談と決定事項の置き場所を選ぶ](concepts/teams-chat-channel-audience-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/teams-chat-channel-audience-lab/)
+- [回復キーIDと秘密のキーを区別する](concepts/bitlocker-recovery-key-id-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/bitlocker-recovery-key-id-lab/)
+- [ブックマークの移行対象を選ぶ](concepts/browser-bookmark-migration-scope-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/browser-bookmark-migration-scope-lab/)
+- [海外で使うデータ回線を決める](concepts/iphone-roaming-line-choice-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/iphone-roaming-line-choice-lab/)
+- [縦・横向きと長辺・短辺を比べる](concepts/duplex-print-binding-orientation-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/duplex-print-binding-orientation-lab/)
+- [Power Queryの参照元と変換処理を分ける](concepts/power-query-source-moved-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/power-query-source-moved-lab/)
+
 - [部署別・全社・同順位を比べる](concepts/sqlite-row-number-tie-ranking-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-row-number-tie-ranking-lab/)
 - [関連行の有無と結合件数を比べる](concepts/sqlite-exists-join-rows-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-exists-join-rows-lab/)
 - [コミット・ツリー・blobを区別する](concepts/git-cat-file-type-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/git-cat-file-type-lab/)

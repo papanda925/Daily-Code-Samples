@@ -6,6 +6,8 @@
 
 ## 一般記事の体験教材
 
+- [空き容量とinode不足を見分ける](concepts/linux-df-inode-diagnosis-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/linux-df-inode-diagnosis-lab/)
+
 - [見出しの省略条件を切り替える](concepts/css-text-overflow-ellipsis-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/css-text-overflow-ellipsis-lab/)
 
 - [0とNULLの平均を比較する](concepts/sqlite-nullif-average-lab/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/sqlite-nullif-average-lab/)

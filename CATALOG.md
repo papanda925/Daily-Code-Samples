@@ -6,6 +6,17 @@
 
 ## 一般記事の体験教材
 
+- [来客用Wi-Fiで家電に届く経路を調べる](concepts/smart-home-guest-wifi-local-control-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smart-home-guest-wifi-local-control-practice/)
+- [表紙と本文のスライド番号を比較する](concepts/powerpoint-title-slide-number-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-title-slide-number-practice/)
+- [Teamsのファイルの置き場所を選ぶ](concepts/teams-chat-channel-file-location-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/teams-chat-channel-file-location-practice/)
+- [デバイス名だけで削除せず確認する](concepts/windows-device-manager-unknown-device-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/windows-device-manager-unknown-device-practice/)
+- [Web記事の保存方法を目的から選ぶ](concepts/webpage-pdf-vs-bookmark-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/webpage-pdf-vs-bookmark-practice/)
+- [緊急時に見せる情報の範囲を決める](concepts/smartphone-emergency-information-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/smartphone-emergency-information-practice/)
+- [テレビの再生元と字幕・音声を区別する](concepts/tv-captions-audio-language-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/tv-captions-audio-language-practice/)
+- [AIで文章を短縮しても条件を守る](concepts/word-copilot-shortening-conditions-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-copilot-shortening-conditions-practice/)
+- [スライドの見た目と読み上げ順を比べる](concepts/powerpoint-reading-order-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/powerpoint-reading-order-practice/)
+- [テレビとサウンドバーの音声経路を調べる](concepts/tv-soundbar-hdmi-arc-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/tv-soundbar-hdmi-arc-practice/)
+
 - [読み上げ向けの図と表を比較する](concepts/word-alt-text-table-accessibility-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/word-alt-text-table-accessibility-practice/)
 - [会議室の二台の音声経路を分ける](concepts/online-meeting-echo-two-devices-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/online-meeting-echo-two-devices-practice/)
 - [写真の作業コピーと保管コピーを選ぶ](concepts/external-ssd-hdd-working-archive-practice/README.md) · [体験教材](https://papanda925.github.io/Daily-Code-Samples/demos/external-ssd-hdd-working-archive-practice/)

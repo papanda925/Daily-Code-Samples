@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>papanda925 3D演技ギャラリー｜60パターン</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef6fc;color:#173b5e;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:980px;margin:auto;padding:16px}h1{margin:0;font-size:clamp(20px,5vw,32px);line-height:1.3}header{padding:8px 0 13px}.tag{display:inline-block;background:#d8ecfb;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:8px}.panel{background:#fff;border:1px solid #cbe0f2;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #163e6a0b}.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:14px;align-items:start}.viewport{position:relative}canvas{width:100%;height:clamp(290px,58vw,410px);display:block;touch-action:none;background:#e6f3fe}.info{padding:13px 18px}.info h2{margin:0;color:#194d7b;font-size:21px}.info p{margin:4px 0 8px}.settings{display:grid;gap:6px;margin-top:12px}label{font-size:13px;font-weight:650;display:flex;justify-content:space-between}input[type=range]{width:100%;min-height:28px;accent-color:#286eb2}button{font:inherit;border:1px solid #bcd7e9;background:#fff;color:#173b5e;border-radius:11px;padding:9px 10px;min-height:44px;text-align:center;font-weight:650}button[aria-pressed=true]{background:#23629e;border-color:#23629e;color:white}button:focus-visible,input:focus-visible{outline:3px solid #74aee0;outline-offset:2px}.groupbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px}.actions button{display:flex;flex-direction:column;align-items:flex-start;min-height:58px;text-align:left}.actions small{font-weight:400;font-size:11px;opacity:.85;margin-top:3px}.meta{font-size:12px;color:#496d8c}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button{flex:1}.right h2{font-size:17px;margin:0 12px 5px}.footer{font-size:12px;color:#496d8c;margin:16px 0}a{color:#205e99}#error{padding:15px;color:#a32932;font-weight:700} @media(max-width:700px){.stage{grid-template-columns:1fr}.groupbar{grid-template-columns:repeat(2,1fr)}.right{padding-top:6px}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:10px}.info{padding:12px 14px}canvas{height:300px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<header><span class="tag">Daily Code · WebGL</span><h1>papanda925 3D演技ギャラリー</h1><p class="meta">同じパンダの表情や動きを60通り切り替えて、ゲームに使える演技を試そう。</p></header>
+<div class="stage">
+<section class="panel viewport"><canvas id="canvas" aria-label="演技する3Dパンダ"></canvas><p id="error" role="alert" hidden>WebGLを利用できません。このブラウザーのグラフィックス設定をご確認ください。</p>
+<div class="info"><div class="meta" id="number"></div><h2 id="chosen"></h2><p id="use" aria-live="polite"></p><div class="controls"><button id="pause" aria-pressed="false">停止</button><button id="restart">最初から</button><button id="front">正面</button></div><div class="settings"><label for="angle">見る角度 <output id="angle-value">0°</output></label><input id="angle" type="range" min="-180" max="180" value="0"><label for="rate">速さ <output id="rate-value">1.0倍</output></label><input id="rate" type="range" min=".25" max="2" value="1" step=".25"></div><p class="meta">ドラッグでも回転できます。道具を持つ演技はジェスチャーの練習です。</p></div></section>
+<section class="right"><div class="groupbar" id="groups" aria-label="演技分類"></div><section class="panel"><h2 id="group-title"></h2><div class="actions" id="actions"></div></section></section>
+</div>
+<p class="footer">固定モデルと配色：<a href="../../assets/papanda925-3d-character-sheet-v1.png">3D Character Sheet v1</a> ｜ <a href="../papanda-character-webgl/">基本デモ</a>。すべてパパンダ独自の演技例です。ゲーム本体ではなく、キャラクターの演技素材集です。</p></main>
+<script src="catalog.js"></script><script src="model.js"></script>
+<script>
+(function(){
+ const C=PapandaPerformanceCatalog,canvas=document.getElementById('canvas'),$=id=>document.getElementById(id);
+ let actor;
+ try{actor=PapandaPerformanceModel.create(canvas,{pixelRatio:Math.min(devicePixelRatio||1,2)});}catch(e){$('error').hidden=false;return;}
+ let selection=C.all[0],groupIndex=0,angle=0,rate=1,elapsed=0,last=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null;
+ function updatePause(){$('pause').setAttribute('aria-pressed',String(paused));$('pause').textContent=paused?'再生':'停止'}
+ function renderGroups(){const node=$('groups');node.replaceChildren();C.groups.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.name+' (10)';b.setAttribute('aria-pressed',String(i===groupIndex));b.onclick=()=>{groupIndex=i;choose(g.items[0]);renderGroups()};node.append(b)});}
+ function renderActions(){const g=C.groups[groupIndex],node=$('actions');$('group-title').textContent=g.name;node.replaceChildren();for(const clip of g.items){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');n.textContent=clip.label;s.textContent=clip.use;b.append(n,s);b.setAttribute('aria-pressed',String(clip.id===selection.id));b.onclick=()=>choose(clip);node.append(b)}}
+ function choose(clip){selection=clip;elapsed=0;last=null;$('number').textContent=(C.all.indexOf(clip)+1)+' / 60';$('chosen').textContent=clip.label;$('use').textContent='使い道：'+clip.use;renderActions()}
+ function syncAngle(){let a=((angle*180/Math.PI+180)%360+360)%360-180;angle=a*Math.PI/180;$('angle').value=Math.round(a);$('angle-value').value=Math.round(a)+'°'}
+ $('angle').oninput=()=>{angle=Number($('angle').value)*Math.PI/180;syncAngle()};$('rate').oninput=()=>{rate=Number($('rate').value);$('rate-value').value=rate.toFixed(2).replace(/0$/,'')+'倍'};
+ $('pause').onclick=()=>{paused=!paused;last=null;updatePause()};
+ $('restart').onclick=()=>{elapsed=0;last=null};
+ $('front').onclick=()=>{angle=0;syncAngle()};
+ canvas.addEventListener('pointerdown',e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',e=>{if(drag!==null){angle+=(e.clientX-drag)*.012;drag=e.clientX;syncAngle()}});
+ canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+ function frame(now){if(last!==null&&!paused)elapsed+=Math.min((now-last)/1000,.1)*rate;last=now;try{actor.draw({angle,pose:C.poseAt(selection.id,elapsed)})}catch(e){$('error').hidden=false;return;}requestAnimationFrame(frame)}
+ renderGroups();choose(selection);updatePause();requestAnimationFrame(frame);
+})();
+</script></body></html>

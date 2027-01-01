@@ -293,6 +293,8 @@
 
 ### Web・ブラウザー
 
+- [パパンダ3Dキャラクター｜演技ギャラリー60](web/papanda-performance-gallery/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-performance-gallery/)
+
 - [3Dパンダの手振りと関節アニメーション｜WebGL](web/papanda-character-webgl/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-character-webgl/)
 
 - [JavaScriptで「資料2」を「資料10」より先に並べる](web/locale-number-sort-document-names/README.md)

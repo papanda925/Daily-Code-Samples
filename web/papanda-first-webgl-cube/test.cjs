@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../../docs/demos/papanda-first-webgl-cube/index.html'),'utf8');
+const js=html.match(/<script>([\s\S]+)<\/script>/)[1].replace(/start\(\);\s*$/,'return {geometry,nextAngle};');
+const {geometry,nextAngle}=new Function(js)();
+const {vertices,indices}=geometry();
+assert.equal(vertices.length/6,24);
+assert.equal(indices.length,36);
+assert.ok([...vertices].every(Number.isFinite));
+assert.ok([...indices].every(x=>x<24));
+assert.equal(nextAngle(1,.05,2,true),1);
+assert.equal(nextAngle(1,.05,0,false),1);
+assert.ok(Math.abs(nextAngle(0,.05,2,false)-.1)<1e-10);
+assert.equal(nextAngle(0,10,1,false),.1);
+console.log('PASS: 24 vertices, 12 triangles, valid indices, pause, speed and gap clamp');

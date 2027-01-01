@@ -6,7 +6,7 @@ const gl=new Proxy({}, {get(o,k){
  if(k==='getShaderParameter'||k==='getProgramParameter')return ()=>true;
  if(k==='getAttribLocation')return ()=>1;
  if(k==='getUniformLocation')return (p,n)=>n;
- if(k==='uniformMatrix4fv')return (n,b,v)=>u[n]=Array.from(v);
+ if(k==='uniform1f')return (n,v)=>u[n]=v;if(k==='uniformMatrix4fv')return (n,b,v)=>u[n]=Array.from(v);
  if(k==='uniform3fv')return (n,v)=>u[n]=Array.from(v);
  if(k==='drawElements')return ()=>draws.push({...u});
  if(k==='getError')return ()=>0;
@@ -18,7 +18,7 @@ const canvas=Object.assign(element('canvas'),{getContext:()=>gl,clientWidth:320,
 const ctx={document:{getElementById:element},window:{devicePixelRatio:1},performance:{now:()=>now},matchMedia:()=>({matches:false}),requestAnimationFrame(cb){frame=cb},console,Math,Float32Array,Uint16Array};
 vm.createContext(ctx);vm.runInContext(code,ctx);
 function render(t){now=t;draws=[];frame(t);assert(draws.every(d=>d.mvp.every(Number.isFinite)));return JSON.stringify(draws)}
-const a=render(0),b=render(400);assert.notEqual(a,b,'wave changes matrices');assert.equal(draws.length,34);
+const a=render(0),b=render(400);assert.notEqual(a,b,'wave changes matrices');assert.equal(draws.length,16);
 element('dance').listeners.click();assert.equal(element('dance').attributes['aria-pressed'],'true');const c=render(800),d=render(1000);assert.notEqual(c,d,'dance changes matrices');
 element('stop').listeners.click();const e=render(1100),f=render(1600);assert.equal(e,f,'stop freezes pose');
 element('yaw').value=90;element('yaw').listeners.input();const g=render(1600);assert.notEqual(f,g,'yaw rotates static pose');assert.equal(element('yawValue').value,'90°');
@@ -26,4 +26,4 @@ element('reset').onclick();assert.equal(element('yawValue').value,'0°');
 element('wave').listeners.click();element('speed').value=2;element('speed').listeners.input();assert.equal(element('speedValue').value,'2.0倍');
 assert(html.includes('#FFF8F0')&&html.includes('#4A3425')&&html.includes('#222222')&&html.includes('#FFD7C2')&&html.includes('#E6F3FE'));
 assert(!/<script[^>]+src=/i.test(html));
-console.log('PASS: 34 meshes, wave, dance, freeze, yaw, reset, speed, fixed palette, no external script. WebGL calls mocked; browser rendering test separate.');
+console.log('PASS: 16 meshes, wave, dance, freeze, yaw, reset, speed, fixed palette, no external script. WebGL calls mocked; browser rendering test separate.');

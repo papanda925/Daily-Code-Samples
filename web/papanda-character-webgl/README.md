@@ -18,7 +18,7 @@ https://papanda925.github.io/Daily-Code-Samples/demos/papanda-character-webgl/
 
 ## 仕組み・コード
 
-- [実装HTML](../../docs/demos/papanda-character-webgl/index.html)：外部ライブラリなしのWebGL。球面頂点を34個の楕円体に変換して描画。部品の位置、回転、拡大縮小を行列で扱う。
+- [実装HTML](../../docs/demos/papanda-character-webgl/index.html)：外部ライブラリなしのWebGL。球面頂点を16個の立体部品に変換して描画。顔は丸みのある形状に変形し、表情はフラグメントシェーダーで頭部の表面に描く。部品の位置、回転、拡大縮小を行列で扱う。
 - 腕の付け根の移動→回転→手の移動の順に組み合わせることで、腕全体が肩を中心に動く。
 - JavaScriptのrequestAnimationFrameが時刻に応じた姿勢を計算する。GPUへの描画命令はWebGLに渡す。WebGLが使えない環境では注意表示が出る。
 - サーバー処理、外部スクリプト、ネットワークAPI、権限要求なし。静的ファイルのみ。
@@ -26,9 +26,13 @@ https://papanda925.github.io/Daily-Code-Samples/demos/papanda-character-webgl/
 
 ## 検証
 
-`node web/papanda-character-webgl/test.cjs` で描画命令のモックを使用したJS動作（34部品、手振り、ダンス、停止、角度、速度、色、外部JSなし）を確認。GLSLシェーダーおよび同じ頂点・変換データの48フレームをOpenGL ES/Mesaで描画し、GLエラー0、プレビュー画像を目視確認。実際のPC・スマホブラウザーでのWebGL操作確認は別途必要です。
+`node web/papanda-character-webgl/test.cjs` で描画命令のモックを使用したJS動作（16部品、手振り、ダンス、停止、角度、速度、色、外部JSなし）を確認。GLSLシェーダーおよび同じ頂点・変換データの48フレームをOpenGL ES/Mesaで描画し、GLエラー0、プレビュー画像を目視確認。実際のPC・スマホブラウザーでのWebGL操作確認は別途必要です。
 
 ## 参考
 
 - [Khronos WebGL仕様](https://registry.khronos.org/webgl/specs/latest/1.0/)
 - [パパンダブログのキャラクター設定記事](https://papanda925.com/?p=15447)
+
+### アニメ調の改善
+
+最初の立体試作では目・口なども別の立体を重ねていました。改訂版は顔面の模様・目・ほっぺ・小さな笑顔を表面の描画に変更し、陰影を弱めました。正本に基づく配色を維持しつつ、より柔らかなイラスト調のキャラクターを目指しています。

@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "source_demo_commit": "dd8bb5030dff4830e1c58c4fb5edbac0a080ddcc",
+  "source_demo": "docs/demos/papanda-character-webgl/index.html",
+  "source_character_sheet": "docs/assets/papanda925-character-sheet-v1.png",
+  "model_sha256": "78a87187cca01ec2c78201d854845e511395a937d935bbb8ab013329cdeb2289",
+  "sheet_sha256": "029dd7c0bebe55aa27a7f53d9e932cf28221b1249d82c76907b1b0d842709a52",
+  "palette": {
+    "face": "#FFF8F0",
+    "body": "#4A3425",
+    "eyes": "#222222",
+    "cheeks": "#FFD7C2",
+    "accent": "#E6F3FE"
+  },
+  "draw_meshes": 16,
+  "character_meshes": 14,
+  "expressions": [
+    "smile",
+    "surprised",
+    "thinking",
+    "happy"
+  ],
+  "motions": [
+    "idle",
+    "wave",
+    "dance"
+  ],
+  "immutable_identity": true,
+  "rendered_sheet_views": 8,
+  "public_browser_verified": false
+}

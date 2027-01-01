@@ -293,6 +293,8 @@
 
 ### Web・ブラウザー
 
+- [3Dパンダの手振りと関節アニメーション｜WebGL](web/papanda-character-webgl/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/papanda-character-webgl/)
+
 - [JavaScriptで「資料2」を「資料10」より先に並べる](web/locale-number-sort-document-names/README.md)
 - [scrollbar-gutter：同じ一覧の幅を前後で比べる](web/css-scrollbar-gutter-offline/README.md)
 - [全角と半角の品番をJavaScriptで探す。同じ候補に見えても商品は分ける](web/product-id-normalization-review/README.md)

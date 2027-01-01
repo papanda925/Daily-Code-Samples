@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初めての3D：回る立方体</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px auto;padding:0 16px;max-width:720px;color:#173b5e;background:#eef6fc}
+canvas{display:block;width:100%;height:clamp(220px,60vw,360px);background:#e6f3fe;border:1px solid #9dbbd1;border-radius:14px}
+button{font:inherit;padding:10px 16px;margin:6px 6px 6px 0}label{display:block}input{width:100%}#error{color:#a32932;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>初めての3D：回る立方体</h1>
+<p>速さを変えて立方体の面の見え方を比べよう。「停止」で止め、「最初から」で角度を戻せます。</p>
+<canvas id="stage" width="640" height="360" aria-label="色の違う面を持つ立方体"></canvas>
+<div><button id="pause">停止</button><button id="reset">最初から</button></div>
+<label for="speed">速さ：<output id="speed-value">1.00倍</output></label>
+<input id="speed" type="range" min="0" max="2" step="0.25" value="1">
+<p id="error" role="status" hidden></p>
+<script>
+'use strict';
+/* 面ごとに4頂点と色を置く。数字は x, y, z, r, g, b の順。 */
+const faceData = [
+  {v:[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],c:[.90,.32,.32]},
+  {v:[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],c:[.30,.61,.87]},
+  {v:[[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],c:[.28,.72,.48]},
+  {v:[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],c:[.95,.70,.25]},
+  {v:[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],c:[.62,.45,.82]},
+  {v:[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]],c:[.30,.75,.76]}
+];
+function geometry(){
+  const vertices=[], indices=[];
+  faceData.forEach(({v,c},i)=>{
+    for(const p of v) vertices.push(...p,...c);
+    const n=i*4;
+    indices.push(n,n+1,n+2,n,n+2,n+3); // 四角形の面を2枚の三角形にする。
+  });
+  return {vertices:new Float32Array(vertices),indices:new Uint16Array(indices)};
+}
+function nextAngle(angle,delta,speed,paused){
+  // 時間の差で角度を進める。長い停止のあとに急回転しないよう上限を置く。
+  return paused?angle:(angle+Math.min(Math.max(delta,0),.1)*speed)%(2*Math.PI);
+}
+function start(){
+  const canvas=document.getElementById('stage');
+  const error=document.getElementById('error');
+  const gl=canvas.getContext('webgl',{antialias:true});
+  if(!gl){error.hidden=false;error.textContent='WebGLを利用できません。対応ブラウザーや端末の設定を確認してください。';return;}
+  const vertexSource=`attribute vec3 aPosition;
+attribute vec3 aColor;
+uniform float uAngle;
+uniform float uAspect;
+varying vec3 vColor;
+void main(){
+  float c=cos(uAngle),s=sin(uAngle);
+  vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y,-s*aPosition.x+c*aPosition.z);
+  float cx=cos(0.48),sx=sin(0.48);
+  p=vec3(p.x,cx*p.y-sx*p.z,sx*p.y+cx*p.z);
+  // 画面の縦横比を補正した正投影。遠近法による縮小は行わない。
+  gl_Position=vec4(p.x*0.44*min(1.0,1.0/uAspect),p.y*0.44*min(1.0,uAspect),p.z*0.38,1.0);
+  vColor=aColor;
+}`;
+  const fragmentSource=`precision mediump float;
+varying vec3 vColor;
+void main(){gl_FragColor=vec4(vColor,1.0);}`;
+  function shader(type,source){
+    const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const log=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw Error(log||'シェーダーのコンパイル失敗');}
+    return sh;
+  }
+  let vs,fs,program;
+  try{
+    vs=shader(gl.VERTEX_SHADER,vertexSource);fs=shader(gl.FRAGMENT_SHADER,fragmentSource);
+    program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'リンク失敗');
+  }catch(e){if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);if(program)gl.deleteProgram(program);error.hidden=false;error.textContent='描画を準備できませんでした。';return;}
+  gl.deleteShader(vs);gl.deleteShader(fs);
+  const {vertices,indices}=geometry();
+  const vb=gl.createBuffer(),ib=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+  gl.useProgram(program);
+  const pos=gl.getAttribLocation(program,'aPosition'),col=gl.getAttribLocation(program,'aColor');
+  gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);
+  gl.enableVertexAttribArray(col);gl.vertexAttribPointer(col,3,gl.FLOAT,false,24,12);
+  const angleLoc=gl.getUniformLocation(program,'uAngle'),aspectLoc=gl.getUniformLocation(program,'uAspect');
+  gl.enable(gl.DEPTH_TEST);
+  let angle=0,previous=null,speed=1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frameId=null,disposed=false;
+  const pause=document.getElementById('pause'),slider=document.getElementById('speed');
+  function updatePause(){pause.textContent=paused?'再生':'停止';pause.setAttribute('aria-pressed',String(paused));}
+  updatePause();
+  pause.onclick=()=>{paused=!paused;updatePause();};
+  document.getElementById('reset').onclick=()=>{angle=0;previous=null;};
+  slider.oninput=()=>{speed=Number(slider.value);document.getElementById('speed-value').textContent=speed.toFixed(2)+'倍';};
+  function draw(now){
+    if(disposed)return;
+    if(previous!==null)angle=nextAngle(angle,(now-previous)/1000,speed,paused);
+    previous=now;
+    const d=Math.min(window.devicePixelRatio||1,2);
+    const w=Math.max(1,Math.round(canvas.clientWidth*d)),h=Math.max(1,Math.round(canvas.clientHeight*d));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    gl.viewport(0,0,w,h);
+    gl.clearColor(.90,.95,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(angleLoc,angle);gl.uniform1f(aspectLoc,w/h);
+    gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+    frameId=requestAnimationFrame(draw);
+  }
+  function dispose(){if(disposed)return;disposed=true;if(frameId!==null)cancelAnimationFrame(frameId);gl.deleteBuffer(vb);gl.deleteBuffer(ib);gl.deleteProgram(program);}
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(frameId!==null)cancelAnimationFrame(frameId);disposed=true;error.hidden=false;error.textContent='描画機能が停止しました。ページを開き直してください。';});
+  window.addEventListener('pagehide',dispose,{once:true});
+  frameId=requestAnimationFrame(draw);
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>スライダーの目盛りを比べる | パパンダ Daily Code</title>
+<style>
+:root{color-scheme:light;--ink:#183448;--blue:#13558b;--green:#347054;--paper:#fff;--bg:#edf4f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 system-ui,sans-serif}
+main{max-width:61rem;margin:auto;padding:clamp(.8rem,3vw,2rem)}
+header{background:#12394d;color:#fff;padding:clamp(1rem,4vw,2rem);border-radius:1.25rem}
+h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.3;margin:.2rem 0}.eyebrow{font-size:.8rem;letter-spacing:.1em;font-weight:800}
+h2{font-size:1.25rem;margin:.3rem 0}p{margin:.5rem 0 1rem}
+.panel{background:#fff;border:1px solid #b5c8d4;border-radius:1rem;margin:1rem 0;padding:1rem;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.labelrow{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+output{font-size:1.65rem;font-weight:800;font-variant-numeric:tabular-nums;color:#0b436c}
+input[type=range]{display:block;width:100%;min-height:44px;margin:.5rem 0;accent-color:var(--blue)}
+#coarse{accent-color:var(--green)}.track{height:1.3rem;border-radius:.6rem;overflow:hidden;background:#e8eef3;border:1px solid #8099ab}
+.bar{height:100%;width:0%;background:var(--blue);transition:width .12s ease}#coarseBar{background:var(--green)}
+.ticks{display:flex;justify-content:space-between;font-size:.85rem;color:#3b596c;margin-top:.3rem}
+.buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+button{border:1px solid #7293a8;color:#153c57;border-radius:.55rem;background:#edf7ff;padding:.6rem .8rem;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #985420;outline-offset:3px}#result{background:#fff5d5;padding:.8rem;border-radius:.6rem;font-weight:700}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">PAPANDA DAILY CODE · HTML</div><h1>スライダーの目盛りを比べよう</h1><p>同じ0～100でも、1ずつ選ぶ場合と20ずつ選ぶ場合では、選べる数字が違います。二つの目盛りを動かしてみましょう。</p></header>
+<section class="grid" aria-label="スライダー比較">
+<div class="panel"><h2>細かい調節</h2><div class="labelrow"><label for="fine">1ずつ変える</label><output for="fine" id="fineValue">50</output></div><input id="fine" type="range" min="0" max="100" step="1" value="50"><div class="track" aria-hidden="true"><div id="fineBar" class="bar"></div></div><div class="ticks"><span>0</span><span>50</span><span>100</span></div><p>0、1、2…100から選びます。</p></div>
+<div class="panel"><h2>段階で調節</h2><div class="labelrow"><label for="coarse">20ずつ変える</label><output for="coarse" id="coarseValue">60</output></div><input id="coarse" type="range" min="0" max="100" step="20" value="50"><div class="track" aria-hidden="true"><div id="coarseBar" class="bar"></div></div><div class="ticks"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div><p>6段階の値から選びます。50は目盛りにありません。</p></div>
+</section>
+<section class="panel"><h2>同じ数字を設定してみる</h2><p>ボタンを押すと、両方のスライダーに同じ値を指定します。ブラウザーが選んだ値と、20刻みの計算例を比べます。</p><div class="buttons"><button type="button" data-value="50">50を指定</button><button type="button" data-value="53">53を指定</button><button type="button" data-value="99">99を指定</button><button type="button" data-value="0">0に戻す</button></div><p id="result" role="status">初期値を確認しています。</p></section>
+<section class="panel"><h2>HTMLの設定</h2><p>細かい調節：min=0 max=100 step=1<br>段階で調節：min=0 max=100 step=20</p><p>矢印キーでも動かせます。HTMLが持つ目盛りの制御を利用して、JavaScriptでは現在の値を読むだけにしています。</p></section>
+</main>
+<script>
+"use strict";
+function snap20(requested) {
+  return Math.min(100, Math.max(0, Math.round(requested / 20) * 20));
+}
+const $ = id => document.getElementById(id);
+const fine = $("fine"), coarse = $("coarse");
+function render(requested = null) {
+  const fv = fine.valueAsNumber, cv = coarse.valueAsNumber;
+  $("fineValue").textContent = String(fv);
+  $("coarseValue").textContent = String(cv);
+  $("fineBar").style.width = fv + "%";
+  $("coarseBar").style.width = cv + "%";
+  $("result").textContent = requested === null
+    ? "現在の値：1刻み " + fv + "、20刻み " + cv
+    : "指定 " + requested + " → 1刻み " + fv + "、20刻み " + cv + "（20刻みの計算例：" + snap20(requested) + "）";
+}
+document.querySelectorAll("button[data-value]").forEach(button => {
+  button.addEventListener("click", () => {
+    const requested = Number(button.dataset.value);
+    if (!Number.isFinite(requested)) return;
+    fine.value = String(requested);
+    coarse.value = String(requested);
+    render(requested);
+  });
+});
+fine.addEventListener("input", () => render());
+coarse.addEventListener("input", () => render());
+render(50);
+</script>
+</body>
+</html>

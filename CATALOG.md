@@ -548,6 +548,7 @@
 - [Pyodide：ブラウザーでPythonを実行](web/pyodide-python-playground/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/pyodide-python-playground/)
 - [QRCode.jsでイベント案内QRを作る：入っている文字を見える化](web/qrcodejs-event-invite/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/qrcodejs-event-invite/)
 - [リッチテキストの装飾をDeltaで観察する｜Quill](web/quill-delta-format/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/quill-delta-format/)
+- [スライダーの目盛りを比べる：1刻みと20刻み](web/range-step-scale-comparison/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/range-step-scale-comparison/)
 - [rangeとoutput：同じ写真の余白を比べる](web/range-output-photo-padding/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/range-output-photo-padding/)
 - [処理フローの接続先を切り替える｜React Flow](web/reactflow-edge-switch/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/reactflow-edge-switch/)
 - [電子書籍風の目次とページ内しおり](web/reader-toc-bookmark/README.md) · [ライブデモ](https://papanda925.github.io/Daily-Code-Samples/demos/reader-toc-bookmark/)
